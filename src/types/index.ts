@@ -1,0 +1,397 @@
+export type UserRole = 'patient' | 'doctor' | 'admin';
+
+export interface PatientUser {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  bloodGroup: string;
+  abhaId?: string;
+  age: number;
+  gender: 'Male' | 'Female' | 'Other';
+  avatar: string;
+  status?: 'Active' | 'Suspended';
+  registeredDate?: string;
+  consultationsCount?: number;
+  insuranceHolder?: boolean;
+  dependentsCount?: number;
+}
+
+export interface StaffMember {
+  id: string;
+  name: string;
+  role: 'Doctor' | 'Nurse / Paramedic' | 'Ambulance Paramedic' | 'Lab Phlebotomist' | 'Operations / FinOps';
+  department: string;
+  email: string;
+  phone: string;
+  qualification: string;
+  licenseNo?: string;
+  status: 'Active' | 'On Duty' | 'On Leave' | 'Verification Pending';
+  avatar: string;
+  rating?: number;
+  shiftHours?: string;
+  hospitalAffiliation?: string;
+}
+
+export interface DoctorUser {
+  id: string;
+  name: string;
+  email: string;
+  phone?: string;
+  specialty: string;
+  registrationNo: string;
+  council: string;
+  avatar: string;
+  verificationStatus: 'verified' | 'pending' | 'rejected';
+}
+
+export interface AdminUser {
+  id: string;
+  name: string;
+  email: string;
+  roleTitle: string;
+  accessLevel: 'Super Admin' | 'Compliance Officer' | 'Operations Lead';
+  lastLogin: string;
+  twoFactorEnabled: boolean;
+}
+
+export type PatientScreen = 
+  | 'home' 
+  | 'doctors' 
+  | 'doctor-detail' 
+  | 'appointments' 
+  | 'telehealth'
+  | 'lab-radiology' 
+  | 'pharmacy' 
+  | 'emergency' 
+  | 'blood-bank' 
+  | 'paramedical'
+  | 'clinics'
+  | 'yoga-wellness' 
+  | 'insurance' 
+  | 'records' 
+  | 'profile'
+  | 'payments'
+  | 'referrals';
+
+export interface PaymentRecord {
+  id: string;
+  transactionRef: string;
+  invoiceNo: string;
+  category: 'Doctor Consultation' | 'Diagnostic Labs' | 'Pharmacy Order' | 'Ambulance SOS' | 'Medical Equipment' | 'Refund';
+  serviceTitle: string;
+  providerName: string;
+  date: string;
+  time: string;
+  amount: number;
+  paymentMethod: string;
+  status: 'Successful' | 'Refunded' | 'Pending';
+  taxInvoiceUrl?: string;
+  breakdown: {
+    serviceFee: number;
+    platformFee: number;
+    taxes: number;
+    insuranceCoverage?: number;
+  };
+}
+
+export type DoctorScreen = 
+  | 'dashboard' 
+  | 'consultation' 
+  | 'appointments' 
+  | 'patients' 
+  | 'schedule' 
+  | 'earnings' 
+  | 'pharmacy-referrals'
+  | 'profile';
+
+export interface PharmacyPartner {
+  id: string;
+  name: string;
+  brand: string;
+  address: string;
+  city: string;
+  distanceKm: number;
+  rating: number;
+  reviewCount: number;
+  deliveryTimeMins: number;
+  commissionPerRx: number; // in INR
+  pointsPerReferral: number;
+  verifiedStatus: 'Verified Partner' | 'Preferred Network';
+  phone: string;
+  licensedPharmacist: string;
+  stockStatus: 'Full Stock' | 'High Availability';
+}
+
+export interface PharmacyReferralRecord {
+  id: string;
+  pharmacyName: string;
+  patientName: string;
+  patientPhone: string;
+  rxId: string;
+  date: string;
+  time: string;
+  pointsEarned: number;
+  status: 'Prescription Dispensed' | 'Processing Delivery' | 'Pending Verification';
+  payoutValue: number;
+}
+
+export interface UserReferralRecord {
+  id: string;
+  refereeName: string;
+  refereePhone: string;
+  date: string;
+  status: 'Joined & ABHA Linked' | 'First Booking Completed' | 'Invite Sent';
+  pointsAwarded: number;
+  bonusDiscountGiven: number;
+}
+
+export type AdminScreen = 
+  | 'dashboard' 
+  | 'verifications' 
+  | 'users'
+  | 'payments'
+  | 'staff'
+  | 'reviews'
+  | 'support' 
+  | 'settings';
+
+export interface Doctor {
+  id: string;
+  name: string;
+  avatar: string;
+  specialty: string;
+  subSpecialty?: string;
+  qualification: string;
+  experienceYears: number;
+  rating: number;
+  reviewCount: number;
+  consultationFee: number;
+  hospitalAffiliation: string;
+  clinicAddress: string;
+  languages: string[];
+  bio: string;
+  availability: {
+    nextSlot: string;
+    todaySlots: string[];
+    tomorrowSlots: string[];
+  };
+  verificationStatus: 'verified' | 'pending' | 'rejected';
+  registrationNo: string;
+  council: string;
+  documentsSubmitted?: {
+    licenseDocUrl: string;
+    degreeDocUrl: string;
+    identityProofUrl: string;
+    submissionDate: string;
+  };
+}
+
+export interface Appointment {
+  id: string;
+  doctorId: string;
+  doctorName: string;
+  doctorSpecialty: string;
+  doctorAvatar: string;
+  patientId: string;
+  patientName: string;
+  patientAge: number;
+  patientGender: 'Male' | 'Female' | 'Other';
+  patientRelation: 'Self' | 'Spouse' | 'Child' | 'Parent';
+  date: string;
+  timeSlot: string;
+  type: 'video' | 'in-clinic';
+  status: 'confirmed' | 'in-progress' | 'completed' | 'cancelled';
+  fee: number;
+  paymentStatus: 'paid' | 'pending' | 'refunded';
+  paymentMethod: string;
+  symptoms: string;
+  prescription?: Prescription;
+  notes?: string;
+}
+
+export interface Prescription {
+  id: string;
+  issuedAt: string;
+  doctorName: string;
+  diagnosis: string;
+  medications: {
+    name: string;
+    dosage: string;
+    frequency: string;
+    duration: string;
+    instructions: string;
+  }[];
+  advice: string;
+}
+
+export interface LabTest {
+  id: string;
+  title: string;
+  category: 'Blood tests' | 'Urine tests' | 'Stool tests' | 'Microbiology tests' | 'Routine' | 'Cardiology' | 'Diabetes' | 'Radiology' | 'Women Health';
+  labName: string;
+  rating: number;
+  price: number;
+  originalPrice: number;
+  tatHours: number; // turn around time
+  sampleType: string;
+  fastingRequired: boolean;
+  homeCollectionAvailable: boolean;
+  testsIncludedCount: number;
+  description: string;
+  purpose?: string;
+  examples?: string[];
+}
+
+export interface Medicine {
+  id: string;
+  name: string;
+  manufacturer: string;
+  dosage: string;
+  packageSize: string;
+  price: number;
+  originalPrice: number;
+  requiresPrescription: boolean;
+  category: 'Pain Relief' | 'Cardio' | 'Antibiotics' | 'Vitamins' | 'Diabetes' | 'Respiratory';
+  inStock: boolean;
+  imageUrl: string;
+}
+
+export interface BloodDonor {
+  id: string;
+  name: string;
+  bloodGroup: 'A+' | 'A-' | 'B+' | 'B-' | 'AB+' | 'AB-' | 'O+' | 'O-';
+  age: number;
+  location: string;
+  distanceKm: number;
+  lastDonationDate: string;
+  isAvailable: boolean;
+  verifiedDonor: boolean;
+  phoneMasked: string;
+}
+
+export interface BloodBank {
+  id: string;
+  name: string;
+  location: string;
+  address: string;
+  distanceKm: number;
+  contactNumber: string;
+  inventory: Record<string, number>; // units available per blood group
+  operatingHours: string;
+  isGovernmentCertified: boolean;
+}
+
+export interface Ambulance {
+  id: string;
+  vehicleNumber: string;
+  type: 'Basic Life Support (BLS)' | 'Advanced Cardiac Life Support (ACLS)' | 'Patient Transport' | 'Neonatal Care';
+  provider: string;
+  driverName: string;
+  driverPhone: string;
+  currentLocation: string;
+  etaMinutes: number;
+  status: 'available' | 'dispatched' | 'en-route' | 'arrived';
+  equipment: string[];
+}
+
+export interface SupportTicket {
+  id: string;
+  ticketNumber: string;
+  userName: string;
+  userRole: 'patient' | 'doctor' | 'clinic';
+  userAvatar: string;
+  category: 'Booking & Schedule' | 'Billing & Refund' | 'Prescription Issue' | 'Provider Dispute' | 'Technical';
+  subject: string;
+  priority: 'Urgent' | 'High' | 'Medium' | 'Low';
+  status: 'Open' | 'In Progress' | 'Resolved' | 'Escalated';
+  assignedTo: string;
+  createdAt: string;
+  slaRemainingMinutes: number;
+  description: string;
+}
+
+export interface NotificationItem {
+  id: string;
+  title: string;
+  message: string;
+  time: string;
+  type: 'appointment' | 'prescription' | 'verification' | 'emergency' | 'billing';
+  unread: boolean;
+  roleTarget: 'all' | 'patient' | 'doctor' | 'admin';
+}
+
+export interface InsurancePolicy {
+  policyNo: string;
+  provider: string;
+  policyHolder: string;
+  coverageAmount: number;
+  claimRemaining: number;
+  validTill: string;
+  status: 'Active' | 'Expiring Soon' | 'Under Claim';
+  cashlessHospitalsCount: number;
+}
+
+export interface InsuranceClaim {
+  id: string;
+  claimNumber: string;
+  type: 'Cashless Hospitalization' | 'OPD Diagnostics' | 'Emergency Inpatient' | 'Prescription Reimbursement';
+  patientName: string;
+  hospitalName: string;
+  date: string;
+  claimedAmount: number;
+  approvedAmount: number;
+  status: 'Settled' | 'Under Review' | 'Pre-Auth Approved' | 'Documents Required';
+  eobUrl?: string;
+  description: string;
+}
+
+export interface MedicalEquipment {
+  id: string;
+  name: string;
+  category: 'Oxygen & Airway' | 'Beds & Mobility' | 'Monitoring & ICU' | 'Emergency Cardiac';
+  image: string;
+  specifications: string[];
+  rentPerDay: number;
+  rentPerMonth: number;
+  buyPrice: number;
+  securityDeposit: number;
+  deliveryTime: string;
+  technicianSetup: boolean;
+  inStock: boolean;
+  rating: number;
+  reviewCount: number;
+}
+
+export interface ReviewItem {
+  id: string;
+  targetId: string;
+  targetType: 'doctor' | 'hospital';
+  targetName: string;
+  patientName: string;
+  patientAvatar?: string;
+  rating: number;
+  date: string;
+  consultationType?: string;
+  comment: string;
+  tags: string[];
+  helpfulCount: number;
+  isVerifiedPatient: boolean;
+}
+
+export interface HospitalFacility {
+  id: string;
+  name: string;
+  location: string;
+  address: string;
+  distanceKm: number;
+  rating: number;
+  reviewCount: number;
+  departments: string[];
+  bedCount: number;
+  cashlessTPA: boolean;
+  emergencyOpen24x7: boolean;
+  image: string;
+  accreditation: string;
+  phone: string;
+}

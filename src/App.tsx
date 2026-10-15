@@ -1,0 +1,44 @@
+import React, { useState } from 'react';
+import { PlatformProvider, usePlatform } from './context/PlatformContext';
+import { TopNavBar } from './components/common/TopNavBar';
+import { ToastContainer } from './components/common/ToastContainer';
+import { EcosystemGuideModal } from './components/common/EcosystemGuideModal';
+import { PatientApp } from './components/patient/PatientApp';
+import { DoctorPortal } from './components/doctor/DoctorPortal';
+import { AdminPortal } from './components/admin/AdminPortal';
+
+const PrototypeRoot: React.FC = () => {
+  const { role } = usePlatform();
+  const [isGuideOpen, setIsGuideOpen] = useState(false);
+
+  return (
+    <div className="min-h-screen bg-slate-100 flex flex-col font-sans">
+      {/* Top Header with Role Switcher & Prototype Controls */}
+      <TopNavBar onOpenGuide={() => setIsGuideOpen(true)} />
+
+      {/* Main Dynamic Portal View */}
+      <div className="flex-1">
+        {role === 'patient' && <PatientApp />}
+        {role === 'doctor' && <DoctorPortal />}
+        {role === 'admin' && <AdminPortal />}
+      </div>
+
+      {/* Floating Global Toasts */}
+      <ToastContainer />
+
+      {/* Ecosystem Architecture & Demo Guide Modal */}
+      <EcosystemGuideModal 
+        isOpen={isGuideOpen} 
+        onClose={() => setIsGuideOpen(false)} 
+      />
+    </div>
+  );
+};
+
+export default function App() {
+  return (
+    <PlatformProvider>
+      <PrototypeRoot />
+    </PlatformProvider>
+  );
+}

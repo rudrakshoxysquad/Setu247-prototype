@@ -1,0 +1,356 @@
+import React, { useState } from 'react';
+import { usePlatform } from '../../context/PlatformContext';
+import { 
+  Activity, 
+  Smartphone, 
+  Monitor, 
+  ShieldAlert, 
+  Stethoscope, 
+  User, 
+  RotateCcw, 
+  Bell, 
+  Info, 
+  ChevronRight,
+  ExternalLink,
+  CheckCircle2,
+  Lock,
+  LogOut,
+  LogIn
+} from 'lucide-react';
+
+interface TopNavBarProps {
+  onOpenGuide: () => void;
+}
+
+export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
+  const { 
+    role, 
+    setRole, 
+    patientViewMode, 
+    setPatientViewMode, 
+    notifications, 
+    markNotificationAsRead, 
+    resetAllDemoData,
+    appointments,
+    doctors,
+    tickets,
+    patientAuth,
+    doctorAuth,
+    adminAuth,
+    logoutPatient,
+    logoutDoctor,
+    logoutAdmin,
+    loginPatient,
+    loginDoctor,
+    loginAdmin
+  } = usePlatform();
+
+  const [showNotifications, setShowNotifications] = useState(false);
+
+  const unreadCount = notifications.filter(n => n.unread).length;
+  const pendingDocsCount = doctors.filter(d => d.verificationStatus === 'pending').length;
+  const openTicketsCount = tickets.filter(t => t.status === 'Open').length;
+
+  return (
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 gap-3">
+          
+          {/* Logo & Platform Name */}
+          <div className="flex items-center gap-3">
+            <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-600 to-teal-500 text-white shadow-md shadow-sky-500/20">
+              <Activity className="w-6 h-6 stroke-[2.2]" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="font-extrabold text-xl tracking-tight bg-gradient-to-r from-sky-700 via-sky-600 to-teal-600 bg-clip-text text-transparent">
+                  Prancura
+                </span>
+                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
+                  Interactive Prototype
+                </span>
+              </div>
+              <p className="text-xs text-slate-500 hidden sm:block">
+                Unified Healthcare Ecosystem
+              </p>
+            </div>
+          </div>
+
+          {/* Central Role Switcher with Auth Indicators */}
+          <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+            <button
+              id="role-btn-patient"
+              onClick={() => setRole('patient')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                role === 'patient'
+                  ? 'bg-white text-sky-700 shadow-sm border border-slate-200/80'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <User className="w-3.5 h-3.5" />
+              <span>User App</span>
+              {patientAuth.isAuthenticated ? (
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 ml-0.5" title="User Logged In" />
+              ) : (
+                <span title="User Logged Out" className="inline-flex items-center">
+                  <Lock className="w-2.5 h-2.5 text-slate-400 ml-0.5" />
+                </span>
+              )}
+            </button>
+
+            <button
+              id="role-btn-doctor"
+              onClick={() => setRole('doctor')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                role === 'doctor'
+                  ? 'bg-white text-sky-700 shadow-sm border border-slate-200/80'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <Stethoscope className="w-3.5 h-3.5" />
+              <span>Doctor Portal</span>
+              {doctorAuth.isAuthenticated ? (
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse ml-0.5" title="Doctor Logged In" />
+              ) : (
+                <span title="Doctor Logged Out" className="inline-flex items-center">
+                  <Lock className="w-2.5 h-2.5 text-slate-400 ml-0.5" />
+                </span>
+              )}
+            </button>
+
+            <button
+              id="role-btn-admin"
+              onClick={() => setRole('admin')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                role === 'admin'
+                  ? 'bg-white text-sky-700 shadow-sm border border-slate-200/80'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <ShieldAlert className="w-3.5 h-3.5" />
+              <span>Super Admin</span>
+              {adminAuth.isAuthenticated ? (
+                pendingDocsCount > 0 ? (
+                  <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-amber-500 text-white">
+                    {pendingDocsCount}
+                  </span>
+                ) : (
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 ml-0.5" title="Admin Logged In" />
+                )
+              ) : (
+                <span title="Admin Logged Out" className="inline-flex items-center">
+                  <Lock className="w-2.5 h-2.5 text-slate-400 ml-0.5" />
+                </span>
+              )}
+            </button>
+          </div>
+
+          {/* Right Action Controls */}
+          <div className="flex items-center gap-2">
+            
+            {/* View Mode Toggle when Patient role is active */}
+            {role === 'patient' && (
+              <div className="hidden md:flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-xs text-slate-600">
+                <button
+                  onClick={() => setPatientViewMode('mobile-frame')}
+                  className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-all ${
+                    patientViewMode === 'mobile-frame'
+                      ? 'bg-white text-sky-700 font-semibold shadow-xs'
+                      : 'hover:text-slate-900'
+                  }`}
+                  title="Mobile Device Mockup Frame"
+                >
+                  <Smartphone className="w-3.5 h-3.5" />
+                  <span>Phone</span>
+                </button>
+                <button
+                  onClick={() => setPatientViewMode('responsive')}
+                  className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-all ${
+                    patientViewMode === 'responsive'
+                      ? 'bg-white text-sky-700 font-semibold shadow-xs'
+                      : 'hover:text-slate-900'
+                  }`}
+                  title="Fluid Responsive View"
+                >
+                  <Monitor className="w-3.5 h-3.5" />
+                  <span>Fluid</span>
+                </button>
+              </div>
+            )}
+
+            {/* Active Persona Auth Status Pill */}
+            <div className="hidden lg:flex items-center gap-2 px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+              {role === 'patient' && (
+                patientAuth.isAuthenticated ? (
+                  <div className="flex items-center gap-2">
+                    <img
+                      src={patientAuth.user?.avatar || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=100"}
+                      alt="User"
+                      className="w-5 h-5 rounded-full object-cover border border-sky-300"
+                    />
+                    <span className="font-bold text-slate-800 text-[11px] truncate max-w-[100px]">
+                      {patientAuth.user?.name}
+                    </span>
+                    <button
+                      id="nav-logout-patient-btn"
+                      onClick={logoutPatient}
+                      className="p-1 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                      title="User Logout"
+                    >
+                      <LogOut className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-1.5">
+                    <Lock className="w-3.5 h-3.5 text-amber-500" />
+                    <span className="text-[11px] font-bold text-slate-600">User Logged Out</span>
+                    <button
+                      id="nav-quick-login-patient"
+                      onClick={() => loginPatient()}
+                      className="text-[10px] font-extrabold text-sky-600 hover:underline ml-1 cursor-pointer"
+                    >
+                      User Login
+                    </button>
+                  </div>
+                )
+              )}
+
+              {role === 'doctor' && (
+                doctorAuth.isAuthenticated ? (
+                  <div className="flex items-center gap-2">
+                    <img
+                      src={doctorAuth.user?.avatar || "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=100"}
+                      alt="Doctor"
+                      className="w-5 h-5 rounded-full object-cover border border-sky-300"
+                    />
+                    <span className="font-bold text-slate-800 text-[11px] truncate max-w-[110px]">
+                      {doctorAuth.user?.name}
+                    </span>
+                    <button
+                      id="nav-logout-doctor-btn"
+                      onClick={logoutDoctor}
+                      className="p-1 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                      title="Doctor Logout"
+                    >
+                      <LogOut className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-1.5">
+                    <Lock className="w-3.5 h-3.5 text-amber-500" />
+                    <span className="text-[11px] font-bold text-slate-600">Doctor Logged Out</span>
+                    <button
+                      id="nav-quick-login-doctor"
+                      onClick={() => loginDoctor()}
+                      className="text-[10px] font-extrabold text-sky-600 hover:underline ml-1 cursor-pointer"
+                    >
+                      Doctor Login
+                    </button>
+                  </div>
+                )
+              )}
+
+              {role === 'admin' && (
+                adminAuth.isAuthenticated ? (
+                  <div className="flex items-center gap-2">
+                    <div className="w-4 h-4 rounded bg-sky-600 text-white flex items-center justify-center text-[9px] font-bold">
+                      A
+                    </div>
+                    <span className="font-bold text-slate-800 text-[11px] truncate max-w-[110px]">
+                      {adminAuth.user?.name}
+                    </span>
+                    <button
+                      id="nav-logout-admin-btn"
+                      onClick={logoutAdmin}
+                      className="p-1 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                      title="Admin Logout"
+                    >
+                      <LogOut className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-1.5">
+                    <Lock className="w-3.5 h-3.5 text-red-500" />
+                    <span className="text-[11px] font-bold text-slate-600">Admin Logged Out</span>
+                    <button
+                      id="nav-quick-login-admin"
+                      onClick={() => loginAdmin()}
+                      className="text-[10px] font-extrabold text-sky-600 hover:underline ml-1 cursor-pointer"
+                    >
+                      Admin Login
+                    </button>
+                  </div>
+                )
+              )}
+            </div>
+
+            {/* Ecosystem Guide Modal Button */}
+            <button
+              onClick={onOpenGuide}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-100 border border-slate-200 transition-colors"
+              title="View Ecosystem Architecture & User Journeys"
+            >
+              <Info className="w-3.5 h-3.5 text-sky-600" />
+              <span className="hidden sm:inline">Guide</span>
+            </button>
+
+            {/* Notifications Dropdown */}
+            <div className="relative">
+              <button
+                onClick={() => setShowNotifications(!showNotifications)}
+                className="relative p-2 rounded-lg text-slate-600 hover:bg-slate-100 border border-slate-200 transition-colors"
+                title="Notifications"
+              >
+                <Bell className="w-4 h-4" />
+                {unreadCount > 0 && (
+                  <span className="absolute -top-1 -right-1 w-4 h-4 bg-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-pulse">
+                    {unreadCount}
+                  </span>
+                )}
+              </button>
+
+              {showNotifications && (
+                <div className="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-floating border border-slate-200 p-3 z-50 animate-in fade-in zoom-in-95 duration-150">
+                  <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                    <span className="text-xs font-bold text-slate-800 uppercase tracking-wider">
+                      Demo Notifications
+                    </span>
+                    <span className="text-[11px] text-slate-500">
+                      {unreadCount} unread
+                    </span>
+                  </div>
+                  <div className="max-h-64 overflow-y-auto divide-y divide-slate-100 my-1">
+                    {notifications.map((n) => (
+                      <div 
+                        key={n.id} 
+                        onClick={() => markNotificationAsRead(n.id)}
+                        className={`p-2.5 rounded-xl cursor-pointer transition-colors ${n.unread ? 'bg-sky-50/60' : 'hover:bg-slate-50'}`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-semibold text-slate-900">{n.title}</span>
+                          <span className="text-[10px] text-slate-400">{n.time}</span>
+                        </div>
+                        <p className="text-xs text-slate-600 mt-0.5 line-clamp-2">{n.message}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Reset Demo State Button */}
+            <button
+              onClick={resetAllDemoData}
+              className="p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 border border-slate-200 transition-colors"
+              title="Reset Demo Data to Initial State"
+            >
+              <RotateCcw className="w-4 h-4" />
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+    </header>
+  );
+};
