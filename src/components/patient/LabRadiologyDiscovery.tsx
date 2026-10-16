@@ -401,7 +401,7 @@ export const LabRadiologyDiscovery: React.FC = () => {
                     >
                       <Home className="w-4 h-4 text-tealbrand-600" />
                       <span>Home Sample Collection</span>
-                      <span className="text-[9px] text-emerald-600 font-bold">FREE</span>
+                  
                     </button>
 
                     <button

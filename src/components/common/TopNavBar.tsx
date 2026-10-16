@@ -15,7 +15,9 @@ import {
   CheckCircle2,
   Lock,
   LogOut,
-  LogIn
+  LogIn,
+  Building2,
+  Pill
 } from 'lucide-react';
 
 interface TopNavBarProps {
@@ -116,6 +118,34 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
                   <Lock className="w-2.5 h-2.5 text-slate-400 ml-0.5" />
                 </span>
               )}
+            </button>
+
+            <button
+              id="role-btn-hospital"
+              onClick={() => setRole('hospital')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                role === 'hospital'
+                  ? 'bg-white text-sky-700 shadow-sm border border-slate-200/80'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <Building2 className="w-3.5 h-3.5" />
+              <span>Hospital Interface</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-teal-500 ml-0.5" title="Hospital EHR Portal" />
+            </button>
+
+            <button
+              id="role-btn-pharmacy"
+              onClick={() => setRole('pharmacy')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                role === 'pharmacy'
+                  ? 'bg-white text-sky-700 shadow-sm border border-slate-200/80'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <Pill className="w-3.5 h-3.5 text-indigo-600" />
+              <span>Pharmacy Portal</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 ml-0.5" title="Pharmacy Portal Ready" />
             </button>
 
             <button

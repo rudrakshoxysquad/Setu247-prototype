@@ -207,24 +207,33 @@ export const PatientHamburgerDrawer: React.FC<PatientHamburgerDrawerProps> = ({ 
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 block mb-1.5">
               Switch Prototype Portal
             </span>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-3 gap-1.5">
               <button
                 onClick={() => {
                   setRole('doctor');
                   onClose();
                 }}
-                className="p-2 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 text-[11px] font-bold text-slate-700 text-center"
+                className="p-2 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 text-[10px] font-bold text-slate-700 text-center"
               >
-                Doctor Portal →
+                Doctor →
+              </button>
+              <button
+                onClick={() => {
+                  setRole('hospital');
+                  onClose();
+                }}
+                className="p-2 rounded-xl bg-teal-50 border border-teal-200 hover:bg-teal-100 text-[10px] font-bold text-teal-800 text-center"
+              >
+                Hospital →
               </button>
               <button
                 onClick={() => {
                   setRole('admin');
                   onClose();
                 }}
-                className="p-2 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 text-[11px] font-bold text-slate-700 text-center"
+                className="p-2 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 text-[10px] font-bold text-slate-700 text-center"
               >
-                Super Admin →
+                Admin →
               </button>
             </div>
           </div>

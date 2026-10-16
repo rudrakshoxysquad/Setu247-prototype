@@ -1,21 +1,21 @@
 import React, { useState } from 'react';
 import { usePlatform } from '../../context/PlatformContext';
-import { 
-  Search, 
-  Stethoscope, 
-  FlaskConical, 
-  Pill, 
-  Siren, 
-  Droplet, 
-  Sparkles, 
-  Calendar, 
-  Video, 
-  Building2, 
-  Activity, 
-  HeartPulse, 
-  ChevronRight, 
-  ShieldCheck, 
-  Clock, 
+import {
+  Search,
+  Stethoscope,
+  FlaskConical,
+  Pill,
+  Siren,
+  Droplet,
+  Sparkles,
+  Calendar,
+  Video,
+  Building2,
+  Activity,
+  HeartPulse,
+  ChevronRight,
+  ShieldCheck,
+  Clock,
   ArrowUpRight,
   FileText,
   UserCheck,
@@ -24,20 +24,19 @@ import {
   Gift
 } from 'lucide-react';
 import { DoctorAdCarousel } from './DoctorAdCarousel';
+import { UniversalSearchBar } from '../common/UniversalSearchBar';
 
 export const PatientHome: React.FC = () => {
-  const { 
-    setPatientScreen, 
-    setSelectedDoctorId, 
-    appointments, 
+  const {
+    setPatientScreen,
+    setSelectedDoctorId,
+    appointments,
     setIsAiDrawerOpen,
     setSelectedAppointmentId,
     patientAuth,
     doctors,
     patientRewardPoints
   } = usePlatform();
-
-  const [searchQuery, setSearchQuery] = useState('');
 
   // Find next upcoming appointment
   const nextAppointment = appointments.find(a => a.status === 'confirmed');
@@ -55,18 +54,20 @@ export const PatientHome: React.FC = () => {
 
   return (
     <div className="space-y-4 pb-20">
-      
+
       {/* Patient Greeting & Status Bar */}
-      <div className="bg-gradient-to-br from-sky-600 via-sky-700 to-teal-700 text-white rounded-3xl p-5 shadow-elevated relative overflow-hidden">
-        <div className="absolute -right-10 -bottom-10 w-44 h-44 bg-white/10 rounded-full blur-2xl pointer-events-none" />
+      <div className="bg-gradient-to-br from-sky-600 via-sky-700 to-teal-700 text-white rounded-3xl p-5 shadow-elevated relative z-30">
+        <div className="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none">
+          <div className="absolute -right-10 -bottom-10 w-44 h-44 bg-white/10 rounded-full blur-2xl" />
+        </div>
         <div className="relative z-10">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2.5">
               <div className="w-10 h-10 rounded-full border-2 border-white/60 overflow-hidden bg-sky-200">
-                <img 
-                  src={patientAuth.user?.avatar || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=200"} 
-                  alt={patientAuth.user?.name || "Arjun Sharma"} 
-                  className="w-full h-full object-cover" 
+                <img
+                  src={patientAuth.user?.avatar || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=200"}
+                  alt={patientAuth.user?.name || "Arjun Sharma"}
+                  className="w-full h-full object-cover"
                 />
               </div>
               <div>
@@ -84,25 +85,11 @@ export const PatientHome: React.FC = () => {
             How can Prancura help you today?
           </h2>
 
-          {/* Search Bar */}
-          <div className="mt-3 relative">
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') setPatientScreen('doctors');
-              }}
-              placeholder="Search doctors, symptoms, lab tests, medicines..."
-              className="w-full pl-10 pr-10 py-3 rounded-2xl bg-white text-slate-800 placeholder-slate-400 text-xs shadow-md focus:outline-none focus:ring-2 focus:ring-white/40"
+          {/* Common Universal Search Bar across entire application */}
+          <div className="mt-3 relative z-30">
+            <UniversalSearchBar
+              placeholder="Search doctors, symptoms, lab tests, medicines, or any section..."
             />
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
-            <button
-              onClick={() => setPatientScreen('doctors')}
-              className="absolute right-2 top-2 px-2.5 py-1.5 rounded-xl bg-sky-600 text-white text-[10px] font-bold hover:bg-sky-700 transition-colors"
-            >
-              Search
-            </button>
           </div>
         </div>
       </div>
@@ -116,7 +103,7 @@ export const PatientHome: React.FC = () => {
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
             Healthcare Services
           </h3>
-          <button 
+          <button
             onClick={() => setPatientScreen('doctors')}
             className="text-xs font-semibold text-sky-600 hover:text-sky-700 flex items-center gap-0.5"
           >
@@ -146,7 +133,7 @@ export const PatientHome: React.FC = () => {
       </div>
 
       {/* AI Assistant Banner (Slide 23) */}
-      <div 
+      <div
         onClick={() => setIsAiDrawerOpen(true)}
         className="cursor-pointer bg-gradient-to-r from-slate-900 via-sky-950 to-teal-950 text-white rounded-2xl p-4 shadow-subtle hover:shadow-card transition-all flex items-center justify-between border border-slate-800"
       >
@@ -172,7 +159,7 @@ export const PatientHome: React.FC = () => {
       </div>
 
       {/* Refer Friends & Earn Rewards Promo Banner */}
-      <div 
+      <div
         id="home-refer-earn-banner"
         onClick={() => setPatientScreen('referrals')}
         className="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white rounded-2xl p-3.5 shadow-subtle hover:shadow-card transition-all cursor-pointer flex items-center justify-between relative overflow-hidden"
@@ -214,8 +201,8 @@ export const PatientHome: React.FC = () => {
           </div>
 
           <div className="flex items-start gap-3 mt-3">
-            <img 
-              src={nextAppointment.doctorAvatar} 
+            <img
+              src={nextAppointment.doctorAvatar}
               alt={nextAppointment.doctorName}
               className="w-12 h-12 rounded-2xl object-cover border border-slate-200 flex-shrink-0"
             />
@@ -279,7 +266,7 @@ export const PatientHome: React.FC = () => {
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
             Top Verified Specialists
           </h3>
-          <button 
+          <button
             onClick={() => setPatientScreen('doctors')}
             className="text-xs font-semibold text-sky-600 hover:text-sky-700 flex items-center gap-0.5"
           >
@@ -289,7 +276,7 @@ export const PatientHome: React.FC = () => {
 
         <div className="space-y-3">
           {doctors.slice(0, 3).map((doc) => (
-            <div 
+            <div
               key={doc.id}
               onClick={() => {
                 setSelectedDoctorId(doc.id);
@@ -298,9 +285,9 @@ export const PatientHome: React.FC = () => {
               className="p-3.5 rounded-2xl bg-white border border-slate-200/90 hover:border-sky-300 hover:shadow-card transition-all cursor-pointer flex items-center gap-3.5 group"
             >
               <div className="relative flex-shrink-0">
-                <img 
-                  src={doc.avatar} 
-                  alt={doc.name} 
+                <img
+                  src={doc.avatar}
+                  alt={doc.name}
                   onError={(e) => {
                     (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=400';
                   }}
@@ -317,7 +304,7 @@ export const PatientHome: React.FC = () => {
                     {doc.name}
                   </h4>
                 </div>
-                
+
                 <p className="text-[11px] text-sky-700 font-semibold truncate mt-0.5">
                   {doc.specialty} • {doc.hospitalAffiliation}
                 </p>
@@ -335,7 +322,7 @@ export const PatientHome: React.FC = () => {
                 </div>
               </div>
 
-              <button 
+              <button
                 onClick={(e) => {
                   e.stopPropagation();
                   setSelectedDoctorId(doc.id);

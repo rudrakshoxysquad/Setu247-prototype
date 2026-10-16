@@ -6,6 +6,8 @@ import { EcosystemGuideModal } from './components/common/EcosystemGuideModal';
 import { PatientApp } from './components/patient/PatientApp';
 import { DoctorPortal } from './components/doctor/DoctorPortal';
 import { AdminPortal } from './components/admin/AdminPortal';
+import { HospitalPortal } from './components/hospital/HospitalPortal';
+import { PharmacyPortal } from './components/pharmacy/PharmacyPortal';
 
 const PrototypeRoot: React.FC = () => {
   const { role } = usePlatform();
@@ -20,6 +22,8 @@ const PrototypeRoot: React.FC = () => {
       <div className="flex-1">
         {role === 'patient' && <PatientApp />}
         {role === 'doctor' && <DoctorPortal />}
+        {role === 'hospital' && <HospitalPortal />}
+        {role === 'pharmacy' && <PharmacyPortal />}
         {role === 'admin' && <AdminPortal />}
       </div>
 
