@@ -1,4 +1,4 @@
-export type UserRole = 'patient' | 'doctor' | 'admin' | 'hospital' | 'pharmacy';
+export type UserRole = 'patient' | 'doctor' | 'admin' | 'hospital' | 'pharmacy' | 'bloodbank';
 
 export interface PatientUser {
   id: string;
@@ -395,3 +395,160 @@ export interface HospitalFacility {
   accreditation: string;
   phone: string;
 }
+
+// ==========================================
+// BLOOD BANK MODULE TYPES & DATA MODELS
+// ==========================================
+
+export type BloodGroup = 'A+' | 'A-' | 'B+' | 'B-' | 'AB+' | 'AB-' | 'O+' | 'O-';
+
+export type BloodComponent = 
+  | 'Whole Blood' 
+  | 'Packed Red Blood Cells (PRBC)' 
+  | 'Platelets' 
+  | 'Fresh Frozen Plasma (FFP)' 
+  | 'Cryoprecipitate';
+
+export type BloodRequestPriority = 'Critical' | 'Urgent' | 'Routine';
+
+export type BloodRequestStatus = 
+  | 'New'
+  | 'Under Review'
+  | 'Accepted'
+  | 'Partially Fulfilled'
+  | 'Awaiting Stock'
+  | 'Ready for Dispatch'
+  | 'Dispatched'
+  | 'Completed'
+  | 'Rejected'
+  | 'Cancelled';
+
+export interface BloodRequestTimelineEvent {
+  stage: string;
+  timestamp: string;
+  actor: string;
+  note: string;
+}
+
+export interface BloodRequest {
+  id: string;
+  priority: BloodRequestPriority;
+  hospitalId: string;
+  hospitalName: string;
+  hospitalAddress: string;
+  department: string;
+  doctorId: string;
+  doctorName: string;
+  doctorSpecialty: string;
+  doctorContact: string;
+  doctorRegistration: string;
+  bloodGroup: BloodGroup;
+  component: BloodComponent;
+  unitsRequested: number;
+  unitsAllocated: number;
+  requestedAt: string;
+  requiredBy: string;
+  deadlineMinutesRemaining: number;
+  clinicalIndication: string;
+  deliveryLocation: string;
+  status: BloodRequestStatus;
+  patientRef: {
+    maskedName: string;
+    patientId: string;
+    ageGender: string;
+    bloodGroupConfirmed: BloodGroup;
+    abhaMasked: string;
+    crossmatchStatus: 'Pending' | 'Compatible' | 'In Process' | 'Emergency Uncrossmatched';
+    antibodyScreen: 'Negative' | 'Positive' | 'Not Performed';
+  };
+  specialRequirements?: string[];
+  timeline: BloodRequestTimelineEvent[];
+  dispatchDetails?: {
+    vehicleNumber: string;
+    driverName: string;
+    driverPhone: string;
+    coldBoxTemp: string;
+    dispatchTime: string;
+    handoverConfirmedAt?: string;
+    handoverRecipientName?: string;
+  };
+  rejectionReason?: string;
+}
+
+export interface BloodInventoryItem {
+  id: string;
+  bloodGroup: BloodGroup;
+  component: BloodComponent;
+  availableUnits: number;
+  reservedUnits: number;
+  unitsAvailableForAllocation: number;
+  collectionDate: string;
+  expiryDate: string;
+  storageTemp: string;
+  storageLocation: string;
+  stockStatus: 'Available' | 'Low Stock' | 'Critical Shortage' | 'Near Expiry' | 'Quarantined';
+  quarantinedUnits: number;
+}
+
+export interface BloodBankInstitution {
+  id: string;
+  name: string;
+  type: 'Hospital' | 'Clinic' | 'Trauma Centre';
+  location: string;
+  distanceKm: number;
+  coordinates: { x: number; y: number }; // Simulated percentage on canvas/map
+  authorizedContact: string;
+  contactPhone: string;
+  activeRequestsCount: number;
+  criticalRequestsCount: number;
+  fulfillmentRate: number;
+  lastRequestDate: string;
+}
+
+export interface BloodBankDoctor {
+  id: string;
+  name: string;
+  hospitalName: string;
+  department: string;
+  specialty: string;
+  registrationNumber: string;
+  contactPhone: string;
+  activeRequestsCount: number;
+}
+
+export interface BloodBankAlert {
+  id: string;
+  type: 'critical_request' | 'deadline_approaching' | 'low_stock' | 'status_change';
+  title: string;
+  message: string;
+  timestamp: string;
+  priority: 'critical' | 'high' | 'medium';
+  read: boolean;
+  relatedRequestId?: string;
+}
+
+export interface BloodBankDispatchRecord {
+  id: string;
+  requestId: string;
+  hospitalName: string;
+  bloodGroup: BloodGroup;
+  component: BloodComponent;
+  unitsCount: number;
+  dispatchTime: string;
+  vehicleNumber: string;
+  driverName: string;
+  coldBoxTemperature: string;
+  status: 'In Transit' | 'Delivered' | 'Handover Confirmed';
+  recipientStaff?: string;
+}
+
+export interface BloodBankAuditLog {
+  id: string;
+  timestamp: string;
+  actor: string;
+  action: string;
+  target: string;
+  details: string;
+  severity: 'info' | 'warning' | 'critical';
+}
+

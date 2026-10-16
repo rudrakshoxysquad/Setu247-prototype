@@ -8,6 +8,7 @@ import { DoctorPortal } from './components/doctor/DoctorPortal';
 import { AdminPortal } from './components/admin/AdminPortal';
 import { HospitalPortal } from './components/hospital/HospitalPortal';
 import { PharmacyPortal } from './components/pharmacy/PharmacyPortal';
+import { BloodBankPortal } from './components/bloodbank/BloodBankPortal';
 
 const PrototypeRoot: React.FC = () => {
   const { role } = usePlatform();
@@ -24,6 +25,7 @@ const PrototypeRoot: React.FC = () => {
         {role === 'doctor' && <DoctorPortal />}
         {role === 'hospital' && <HospitalPortal />}
         {role === 'pharmacy' && <PharmacyPortal />}
+        {role === 'bloodbank' && <BloodBankPortal />}
         {role === 'admin' && <AdminPortal />}
       </div>
 

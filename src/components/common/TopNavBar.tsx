@@ -17,7 +17,8 @@ import {
   LogOut,
   LogIn,
   Building2,
-  Pill
+  Pill,
+  Droplet
 } from 'lucide-react';
 
 interface TopNavBarProps {
@@ -146,6 +147,20 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
               <Pill className="w-3.5 h-3.5 text-indigo-600" />
               <span>Pharmacy Portal</span>
               <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 ml-0.5" title="Pharmacy Portal Ready" />
+            </button>
+
+            <button
+              id="role-btn-bloodbank"
+              onClick={() => setRole('bloodbank')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                role === 'bloodbank'
+                  ? 'bg-white text-rose-700 shadow-sm border border-slate-200/80'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <Droplet className="w-3.5 h-3.5 text-rose-600 fill-rose-500/20" />
+              <span>Blood Bank</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse ml-0.5" title="Blood Bank Operational" />
             </button>
 
             <button
