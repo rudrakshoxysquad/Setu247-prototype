@@ -1,4 +1,4 @@
-export type UserRole = 'patient' | 'doctor' | 'admin' | 'hospital' | 'pharmacy' | 'bloodbank';
+export type UserRole = 'patient' | 'doctor' | 'admin' | 'hospital' | 'pharmacy' | 'bloodbank' | 'ambulance';
 
 export interface PatientUser {
   id: string;
@@ -551,4 +551,98 @@ export interface BloodBankAuditLog {
   details: string;
   severity: 'info' | 'warning' | 'critical';
 }
+
+// ==========================================
+// AMBULANCE MODULE TYPES & DATA MODELS
+// ==========================================
+
+export type AmbulanceRequestSource = 'Patient' | 'Hospital' | 'Doctor' | 'Clinic';
+
+export type AmbulancePriority = 'Critical' | 'Urgent' | 'Routine';
+
+export type AmbulanceCategory = 
+  | 'Advanced Life Support (ALS)' 
+  | 'Basic Life Support (BLS)' 
+  | 'Patient Transport Ambulance' 
+  | 'Neonatal Intensive Care (NICU)';
+
+export type AmbulanceTripStatus = 
+  | 'Available'
+  | 'Assigned'
+  | 'En Route to Pickup'
+  | 'Arrived at Scene'
+  | 'Patient Onboard'
+  | 'En Route to Hospital'
+  | 'Handover Completed'
+  | 'Assignment Closed';
+
+export interface AmbulanceTimelineEvent {
+  stage: string;
+  timestamp: string;
+  actor: string;
+  note: string;
+}
+
+export interface AmbulanceMessage {
+  id: string;
+  sender: string;
+  text: string;
+  time: string;
+  isCrew?: boolean;
+}
+
+export interface AmbulanceEmergencyRequest {
+  id: string;
+  source: AmbulanceRequestSource;
+  priority: AmbulancePriority;
+  callerName: string;
+  callerPhone: string;
+  requesterTitle?: string;
+  institutionName?: string;
+  pickupAddress: string;
+  pickupLandmark: string;
+  pickupCoordinates: { x: number; y: number }; // Simulated percentage on map canvas
+  destinationFacility: string;
+  destinationWard: string;
+  destinationAddress: string;
+  destinationCoordinates: { x: number; y: number };
+  emergencyType: string;
+  symptomsDescription: string;
+  patientCount: number;
+  patientRef?: {
+    name: string;
+    ageGender: string;
+    maskedAbha?: string;
+    knownAlerts?: string[];
+    mobility: 'Stretcher Required' | 'Wheelchair' | 'Walking Ambulation';
+  };
+  requiredAmbulanceType: AmbulanceCategory;
+  requiredEquipment: string[];
+  distanceKm: number;
+  etaMinutes: number;
+  requestedAt: string;
+  status: 'Pending' | 'Accepted' | 'En Route to Pickup' | 'Arrived at Scene' | 'Patient Onboard' | 'En Route to Hospital' | 'Handover Completed' | 'Declined' | 'Cancelled';
+  declineReason?: string;
+  assignedAmbulanceId?: string;
+  timeline: AmbulanceTimelineEvent[];
+  messages: AmbulanceMessage[];
+}
+
+export interface AmbulanceVehicleProfile {
+  id: string;
+  registrationNumber: string;
+  category: AmbulanceCategory;
+  equipmentChecklist: { item: string; status: 'Operational' | 'Warning' | 'Checked'; details?: string }[];
+  oxygenPsi: number;
+  fuelLevel: number;
+  driverName: string;
+  driverPhone: string;
+  paramedicName: string;
+  paramedicCert: string;
+  baseStation: string;
+  currentLocationName: string;
+  serviceArea: string;
+  dutyStatus: 'On Duty (Online)' | 'Off Duty (Offline)' | 'On Break';
+}
+
 
