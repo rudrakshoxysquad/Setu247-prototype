@@ -22,7 +22,8 @@ import {
   Siren,
   HeartPulse,
   FlaskConical,
-  Scan
+  Scan,
+  HeartHandshake
 } from 'lucide-react';
 
 interface TopNavBarProps {
@@ -221,6 +222,20 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
               <HeartPulse className="w-3.5 h-3.5 text-teal-600" />
               <span>Paramedic</span>
               <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse ml-0.5" title="Paramedic Mobile Interface Active" />
+            </button>
+
+            <button
+              id="role-btn-equipment"
+              onClick={() => setRole('equipment')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                role === 'equipment'
+                  ? 'bg-white text-emerald-700 shadow-sm border border-slate-200/80'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <HeartHandshake className="w-3.5 h-3.5 text-emerald-600" />
+              <span>Equipment Hub</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse ml-0.5" title="Medical Equipment Hub Active" />
             </button>
 
             <button
