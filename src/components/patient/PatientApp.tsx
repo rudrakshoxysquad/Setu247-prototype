@@ -32,6 +32,7 @@ import { AIChatbotDrawer } from './AIChatbotDrawer';
 import { PatientHamburgerDrawer } from './PatientHamburgerDrawer';
 import { PatientAuth } from './PatientAuth';
 import { PatientReferralRewards } from './PatientReferralRewards';
+import { ShareSettings } from './ShareSettings';
 
 export const PatientApp: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -80,6 +81,8 @@ export const PatientApp: React.FC = () => {
         return <PatientProfile />;
       case 'referrals':
         return <PatientReferralRewards />;
+      case 'share-settings':
+        return <ShareSettings />;
       default:
         return <PatientHome />;
     }

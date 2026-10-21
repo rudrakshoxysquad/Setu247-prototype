@@ -7,6 +7,7 @@ import {
   Calendar, 
   FileText, 
   ShieldCheck, 
+  Shield,
   LifeBuoy, 
   Settings, 
   LogOut, 
@@ -186,6 +187,20 @@ export const PatientHamburgerDrawer: React.FC<PatientHamburgerDrawerProps> = ({ 
                   <span>Digital Health Locker (EHR)</span>
                 </div>
                 <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+              </button>
+
+              <button
+                id="drawer-nav-consent"
+                onClick={() => handleNav('share-settings')}
+                className="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 font-semibold transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <Shield className="w-4 h-4 text-emerald-600" />
+                  <span>Data Sharing & Consent</span>
+                </div>
+                <span className="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-200">
+                  Privacy
+                </span>
               </button>
 
               <button

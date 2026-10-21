@@ -19,7 +19,10 @@ import {
   Building2,
   Pill,
   Droplet,
-  Siren
+  Siren,
+  HeartPulse,
+  FlaskConical,
+  Scan
 } from 'lucide-react';
 
 interface TopNavBarProps {
@@ -137,6 +140,34 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
             </button>
 
             <button
+              id="role-btn-laboratory"
+              onClick={() => setRole('laboratory')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                role === 'laboratory'
+                  ? 'bg-white text-purple-700 shadow-sm border border-slate-200/80'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <FlaskConical className="w-3.5 h-3.5 text-purple-600" />
+              <span>Laboratory</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse ml-0.5" title="Clinical Lab Suite Ready" />
+            </button>
+
+            <button
+              id="role-btn-radiology"
+              onClick={() => setRole('radiology')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                role === 'radiology'
+                  ? 'bg-white text-indigo-700 shadow-sm border border-slate-200/80'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <Scan className="w-3.5 h-3.5 text-indigo-600" />
+              <span>Diagnostic Imaging</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse ml-0.5" title="Radiology & Imaging Suite Active" />
+            </button>
+
+            <button
               id="role-btn-pharmacy"
               onClick={() => setRole('pharmacy')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
@@ -176,6 +207,20 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
               <Siren className="w-3.5 h-3.5 text-amber-600" />
               <span>Ambulance</span>
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500 ml-0.5" title="Ambulance Service Ready" />
+            </button>
+
+            <button
+              id="role-btn-paramedic"
+              onClick={() => setRole('paramedic')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                role === 'paramedic'
+                  ? 'bg-white text-teal-700 shadow-sm border border-slate-200/80'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <HeartPulse className="w-3.5 h-3.5 text-teal-600" />
+              <span>Paramedic</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse ml-0.5" title="Paramedic Mobile Interface Active" />
             </button>
 
             <button

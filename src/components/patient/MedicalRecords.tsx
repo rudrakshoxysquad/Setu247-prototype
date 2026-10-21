@@ -35,6 +35,13 @@ export const MedicalRecords: React.FC = () => {
             <p className="text-[11px] text-slate-500">ABHA & FHIR Compliant Medical Records</p>
           </div>
         </div>
+        <button
+          onClick={() => setPatientScreen('share-settings')}
+          className="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-bold border border-sky-200 flex items-center gap-1.5 transition-colors"
+        >
+          <ShieldCheck className="w-3.5 h-3.5" />
+          <span>Share Settings</span>
+        </button>
       </div>
 
       {/* Tabs */}

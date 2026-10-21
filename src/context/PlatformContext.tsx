@@ -20,7 +20,9 @@ import {
   StaffMember,
   PharmacyPartner,
   PharmacyReferralRecord,
-  UserReferralRecord
+  UserReferralRecord,
+  PatientConsentGrant,
+  RecipientEntity
 } from '../types';
 import { 
   INITIAL_DOCTORS, 
@@ -41,6 +43,10 @@ import {
   INITIAL_PHARMACY_REFERRALS,
   INITIAL_USER_REFERRALS
 } from '../mock/mockData';
+import {
+  DEFAULT_RECIPIENTS,
+  INITIAL_PATIENT_CONSENTS
+} from '../mock/consentMockData';
 
 interface CartItem {
   medicine: Medicine;
@@ -189,6 +195,13 @@ interface PlatformContextType {
   redeemDoctorPoints: (points: number, rewardTitle: string) => void;
   referAppToUser: (friendName: string, friendPhone: string) => void;
   redeemPatientPoints: (points: number, benefitTitle: string) => void;
+
+  // Patient Data Sharing & Consent Management
+  patientConsents: PatientConsentGrant[];
+  availableRecipients: RecipientEntity[];
+  savePatientConsent: (consent: PatientConsentGrant) => void;
+  revokePatientConsent: (recipientIdOrConsentId: string) => void;
+  getConsentForRecipient: (recipientId: string) => PatientConsentGrant | undefined;
 
   // Ecosystem Demo Reset
   resetAllDemoData: () => void;
@@ -700,6 +713,41 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     );
   };
 
+  // Patient Data Sharing & Consent Management State
+  const [patientConsents, setPatientConsents] = useState<PatientConsentGrant[]>(INITIAL_PATIENT_CONSENTS);
+  const [availableRecipients, setAvailableRecipients] = useState<RecipientEntity[]>(DEFAULT_RECIPIENTS);
+
+  const savePatientConsent = (consent: PatientConsentGrant) => {
+    setPatientConsents(prev => {
+      const idx = prev.findIndex(c => c.recipientId === consent.recipientId);
+      if (idx >= 0) {
+        const next = [...prev];
+        next[idx] = consent;
+        return next;
+      }
+      return [consent, ...prev];
+    });
+    showToast('success', 'Consent Settings Saved', `Data sharing permissions updated for ${consent.recipientName}.`);
+  };
+
+  const revokePatientConsent = (recipientIdOrConsentId: string) => {
+    setPatientConsents(prev => prev.map(c => {
+      if (c.id === recipientIdOrConsentId || c.recipientId === recipientIdOrConsentId) {
+        return {
+          ...c,
+          status: 'revoked' as const,
+          lastModifiedAt: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        };
+      }
+      return c;
+    }));
+    showToast('warning', 'Access Revoked Immediately', `Recipient can no longer access revoked patient medical data.`);
+  };
+
+  const getConsentForRecipient = (recipientId: string) => {
+    return patientConsents.find(c => c.recipientId === recipientId && c.status === 'active');
+  };
+
   const resetAllDemoData = () => {
     setDoctors(INITIAL_DOCTORS);
     setAppointments(INITIAL_APPOINTMENTS);
@@ -711,6 +759,8 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setSelectedAppointmentId('apt-101');
     setCart([{ medicine: MOCK_MEDICINES[0], quantity: 1 }]);
     setPaymentRecords(INITIAL_PAYMENT_RECORDS);
+    setPatientConsents(INITIAL_PATIENT_CONSENTS);
+    setAvailableRecipients(DEFAULT_RECIPIENTS);
     setPatientAuth({ isAuthenticated: false, user: null });
     setDoctorAuth({ isAuthenticated: false, user: null });
     setAdminAuth({ isAuthenticated: false, user: null });
@@ -796,6 +846,11 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         toasts,
         showToast,
         removeToast,
+        patientConsents,
+        availableRecipients,
+        savePatientConsent,
+        revokePatientConsent,
+        getConsentForRecipient,
         resetAllDemoData
       }}
     >

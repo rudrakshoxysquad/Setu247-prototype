@@ -4,6 +4,7 @@ import {
   User, 
   Users, 
   ShieldCheck, 
+  Shield,
   Phone, 
   Heart, 
   FileText, 
@@ -148,6 +149,34 @@ export const PatientProfile: React.FC = () => {
         </div>
         <div className="flex items-center gap-1 text-xs font-bold text-amber-700">
           <span>Invite</span>
+          <ChevronRight className="w-4 h-4" />
+        </div>
+      </div>
+
+      {/* Data Sharing & Privacy Settings Card */}
+      <div 
+        id="btn-profile-data-sharing"
+        onClick={() => setPatientScreen('share-settings')}
+        className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 shadow-card hover:border-sky-300 hover:shadow-elevated transition-all cursor-pointer flex items-center justify-between"
+      >
+        <div className="flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 border border-sky-200 flex items-center justify-center flex-shrink-0">
+            <Shield className="w-5 h-5" />
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <h3 className="text-xs sm:text-sm font-bold text-slate-900">Data Sharing & Consent Controls</h3>
+              <span className="text-[10px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200">
+                ABDM Privacy
+              </span>
+            </div>
+            <p className="text-[11px] text-slate-500 mt-0.5">
+              Decide which doctors or hospitals can see your health records
+            </p>
+          </div>
+        </div>
+        <div className="flex items-center gap-1 text-xs font-bold text-sky-600">
+          <span>Manage</span>
           <ChevronRight className="w-4 h-4" />
         </div>
       </div>

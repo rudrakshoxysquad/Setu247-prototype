@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { usePlatform } from '../../context/PlatformContext';
 import { 
   Droplet,
@@ -468,6 +468,22 @@ export const BloodBankPortal: React.FC = () => {
   const addToast = (t: { id?: string; type: 'success' | 'info' | 'warning' | 'error'; title: string; message?: string }) => {
     showToast(t.type, t.title, t.message);
   };
+
+  // Close modals on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsDetailsModalOpen(false);
+        setIsAllocationModalOpen(false);
+        setIsDispatchModalOpen(false);
+        setIsRejectModalOpen(false);
+        setIsAddBatchModalOpen(false);
+        setShowForgotPasswordModal(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   // Authentication State
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(true);
@@ -2613,12 +2629,18 @@ export const BloodBankPortal: React.FC = () => {
       {/* MODAL 1: FULL BLOOD REQUISITION DETAILS & AUDIT */}
       {/* ======================================================== */}
       {isDetailsModalOpen && selectedRequest && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 border border-slate-200 shadow-2xl space-y-6 my-8 animate-in fade-in zoom-in-95 duration-200">
+        <div 
+          className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-hidden animate-in fade-in duration-150"
+          onClick={() => setIsDetailsModalOpen(false)}
+        >
+          <div 
+            className="bg-white rounded-2xl sm:rounded-3xl max-w-3xl w-full border border-slate-200 shadow-2xl flex flex-col max-h-[92vh] sm:max-h-[88vh] overflow-hidden relative animate-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
             
-            {/* Modal Header */}
-            <div className="flex items-start justify-between pb-4 border-b border-slate-200">
-              <div>
+            {/* Modal Header (Pinned at top) */}
+            <div className="flex items-start justify-between p-5 sm:p-6 pb-4 border-b border-slate-200 bg-white flex-shrink-0 z-10">
+              <div className="pr-4">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-mono font-bold text-xs bg-slate-100 text-slate-800 px-2 py-0.5 rounded">
                     {selectedRequest.id}
@@ -2626,7 +2648,7 @@ export const BloodBankPortal: React.FC = () => {
                   {renderPriorityBadge(selectedRequest.priority)}
                   {renderStatusBadge(selectedRequest.status)}
                 </div>
-                <h2 className="text-xl font-extrabold text-slate-900 mt-1">
+                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">
                   Official Blood Requisition Dossier
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -2636,14 +2658,16 @@ export const BloodBankPortal: React.FC = () => {
 
               <button
                 onClick={() => setIsDetailsModalOpen(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer"
+                className="p-2 -mr-1 -mt-1 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer transition-colors"
+                title="Close (Esc)"
+                aria-label="Close modal"
               >
-                <XCircle className="w-5 h-5" />
+                <XCircle className="w-6 h-6" />
               </button>
             </div>
 
-            {/* Requisition Breakdown */}
-            <div className="space-y-4 text-xs">
+            {/* Requisition Breakdown (Scrollable Body) */}
+            <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4 text-xs overscroll-contain">
               
               {/* Institution & Doctor Info */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200">
@@ -2747,17 +2771,25 @@ export const BloodBankPortal: React.FC = () => {
 
             </div>
 
-            {/* Modal Actions */}
-            <div className="pt-4 border-t border-slate-200 flex items-center justify-between flex-wrap gap-2">
-              <button
-                onClick={() => {
-                  window.print();
-                }}
-                className="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs cursor-pointer flex items-center gap-1.5"
-              >
-                <Printer className="w-3.5 h-3.5" />
-                <span>Print Transfusion Slip</span>
-              </button>
+            {/* Modal Actions (Pinned at bottom) */}
+            <div className="p-4 sm:p-5 border-t border-slate-200 bg-slate-50/90 flex items-center justify-between flex-wrap gap-2 flex-shrink-0 z-10">
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => {
+                    window.print();
+                  }}
+                  className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs cursor-pointer flex items-center gap-1.5 transition-colors shadow-xs"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  <span>Print Slip</span>
+                </button>
+                <button
+                  onClick={() => setIsDetailsModalOpen(false)}
+                  className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 font-bold text-xs cursor-pointer transition-colors"
+                >
+                  Close
+                </button>
+              </div>
 
               <div className="flex items-center gap-2">
                 {selectedRequest.status !== 'Completed' && selectedRequest.status !== 'Rejected' && (
@@ -2766,7 +2798,7 @@ export const BloodBankPortal: React.FC = () => {
                       setIsDetailsModalOpen(false);
                       setIsRejectModalOpen(true);
                     }}
-                    className="px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 font-bold text-xs cursor-pointer"
+                    className="px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 font-bold text-xs cursor-pointer transition-colors"
                   >
                     Reject with Reason
                   </button>
@@ -2778,7 +2810,7 @@ export const BloodBankPortal: React.FC = () => {
                       setIsDetailsModalOpen(false);
                       handleOpenAllocation(selectedRequest);
                     }}
-                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 text-white font-bold text-xs hover:shadow-md cursor-pointer flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 text-white font-bold text-xs hover:shadow-md cursor-pointer flex items-center gap-1.5 transition-all"
                   >
                     <PackageCheck className="w-4 h-4" />
                     <span>Allocate Stock</span>
@@ -2789,7 +2821,7 @@ export const BloodBankPortal: React.FC = () => {
                       setIsDetailsModalOpen(false);
                       setIsDispatchModalOpen(true);
                     }}
-                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer flex items-center gap-1.5 transition-all shadow-xs"
                   >
                     <Truck className="w-4 h-4" />
                     <span>Dispatch Carrier</span>
@@ -2800,7 +2832,7 @@ export const BloodBankPortal: React.FC = () => {
                       handleConfirmHandover(selectedRequest);
                       setIsDetailsModalOpen(false);
                     }}
-                    className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs cursor-pointer flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs cursor-pointer flex items-center gap-1.5 transition-all shadow-xs"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Confirm Handover</span>
@@ -2817,9 +2849,15 @@ export const BloodBankPortal: React.FC = () => {
       {/* MODAL 2: ALLOCATE STOCK WORKFLOW */}
       {/* ======================================================== */}
       {isAllocationModalOpen && selectedRequest && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 border border-slate-200 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+        <div 
+          className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-hidden animate-in fade-in duration-150"
+          onClick={() => setIsAllocationModalOpen(false)}
+        >
+          <div 
+            className="bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full border border-slate-200 shadow-2xl flex flex-col max-h-[90vh] overflow-hidden animate-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between p-5 pb-3 border-b border-slate-200 flex-shrink-0 bg-white">
               <div className="flex items-center gap-2.5">
                 <div className="w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center">
                   <PackageCheck className="w-5 h-5" />
@@ -2831,66 +2869,69 @@ export const BloodBankPortal: React.FC = () => {
               </div>
               <button
                 onClick={() => setIsAllocationModalOpen(false)}
-                className="p-1 text-slate-400 hover:text-slate-600"
+                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer transition-colors"
+                title="Close (Esc)"
               >
                 <XCircle className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
-              <div className="flex justify-between">
-                <span className="text-slate-500">Requested Group & Component:</span>
-                <span className="font-black text-rose-700 text-sm font-mono">{selectedRequest.bloodGroup} • {selectedRequest.component}</span>
+            <div className="flex-1 overflow-y-auto p-5 space-y-4 text-xs overscroll-contain">
+              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Requested Group & Component:</span>
+                  <span className="font-black text-rose-700 text-sm font-mono">{selectedRequest.bloodGroup} • {selectedRequest.component}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Total Units Requested:</span>
+                  <span className="font-bold text-slate-800">{selectedRequest.unitsRequested} Units</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Already Allocated:</span>
+                  <span className="font-bold text-slate-800">{selectedRequest.unitsAllocated} Units</span>
+                </div>
+                <div className="flex justify-between pt-1 border-t border-slate-200">
+                  <span className="text-slate-600 font-bold">Unfulfilled Units Needed:</span>
+                  <span className="font-black text-rose-600 font-mono">
+                    {Math.max(0, selectedRequest.unitsRequested - selectedRequest.unitsAllocated)} Units
+                  </span>
+                </div>
               </div>
-              <div className="flex justify-between">
-                <span className="text-slate-500">Total Units Requested:</span>
-                <span className="font-bold text-slate-800">{selectedRequest.unitsRequested} Units</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-500">Already Allocated:</span>
-                <span className="font-bold text-slate-800">{selectedRequest.unitsAllocated} Units</span>
-              </div>
-              <div className="flex justify-between pt-1 border-t border-slate-200">
-                <span className="text-slate-600 font-bold">Unfulfilled Units Needed:</span>
-                <span className="font-black text-rose-600 font-mono">
-                  {Math.max(0, selectedRequest.unitsRequested - selectedRequest.unitsAllocated)} Units
-                </span>
+
+              <div className="space-y-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    Units to Allocate From Cold Storage
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    max={selectedRequest.unitsRequested - selectedRequest.unitsAllocated}
+                    value={allocationUnits}
+                    onChange={(e) => setAllocationUnits(parseInt(e.target.value) || 1)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold font-mono focus:ring-2 focus:ring-rose-500 focus:border-rose-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    Transfusion Crossmatch & Safety Note
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={allocationNote}
+                    onChange={(e) => setAllocationNote(e.target.value)}
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-rose-500 focus:border-rose-500"
+                  />
+                </div>
               </div>
             </div>
 
-            <div className="space-y-3">
-              <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Units to Allocate From Cold Storage
-                </label>
-                <input
-                  type="number"
-                  min="1"
-                  max={selectedRequest.unitsRequested - selectedRequest.unitsAllocated}
-                  value={allocationUnits}
-                  onChange={(e) => setAllocationUnits(parseInt(e.target.value) || 1)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold font-mono focus:ring-2 focus:ring-rose-500 focus:border-rose-500"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Transfusion Crossmatch & Safety Note
-                </label>
-                <textarea
-                  rows={2}
-                  value={allocationNote}
-                  onChange={(e) => setAllocationNote(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-rose-500 focus:border-rose-500"
-                />
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 pt-2 border-t border-slate-200">
+            <div className="flex items-center gap-2 p-4 border-t border-slate-200 bg-slate-50/90 flex-shrink-0">
               <button
                 type="button"
                 onClick={() => setIsAllocationModalOpen(false)}
-                className="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 font-bold text-xs hover:bg-slate-50 cursor-pointer"
+                className="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 bg-white text-slate-700 font-bold text-xs hover:bg-slate-50 cursor-pointer"
               >
                 Cancel
               </button>
@@ -2911,9 +2952,15 @@ export const BloodBankPortal: React.FC = () => {
       {/* MODAL 3: DISPATCH WORKFLOW MODAL */}
       {/* ======================================================== */}
       {isDispatchModalOpen && selectedRequest && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 border border-slate-200 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+        <div 
+          className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-hidden animate-in fade-in duration-150"
+          onClick={() => setIsDispatchModalOpen(false)}
+        >
+          <div 
+            className="bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full border border-slate-200 shadow-2xl flex flex-col max-h-[90vh] overflow-hidden animate-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between p-5 pb-3 border-b border-slate-200 flex-shrink-0 bg-white">
               <div className="flex items-center gap-2.5">
                 <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
                   <Truck className="w-5 h-5" />
@@ -2925,65 +2972,68 @@ export const BloodBankPortal: React.FC = () => {
               </div>
               <button
                 onClick={() => setIsDispatchModalOpen(false)}
-                className="p-1 text-slate-400 hover:text-slate-600"
+                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer transition-colors"
+                title="Close (Esc)"
               >
                 <XCircle className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-1.5 text-xs text-emerald-950">
-              <p className="font-bold flex items-center gap-1.5">
-                <Thermometer className="w-4 h-4 text-emerald-600" />
-                <span>Cold-Chain Preservation Guarantee</span>
-              </p>
-              <p className="text-[11px] text-emerald-800 leading-relaxed">
-                Confirming dispatch transfers custody of {selectedRequest.unitsAllocated} units of {selectedRequest.bloodGroup} {selectedRequest.component} into an insulated transport container.
-              </p>
+            <div className="flex-1 overflow-y-auto p-5 space-y-4 text-xs overscroll-contain">
+              <div className="p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-1.5 text-xs text-emerald-950">
+                <p className="font-bold flex items-center gap-1.5">
+                  <Thermometer className="w-4 h-4 text-emerald-600" />
+                  <span>Cold-Chain Preservation Guarantee</span>
+                </p>
+                <p className="text-[11px] text-emerald-800 leading-relaxed">
+                  Confirming dispatch transfers custody of {selectedRequest.unitsAllocated} units of {selectedRequest.bloodGroup} {selectedRequest.component} into an insulated transport container.
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                <div>
+                  <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    Ambulance / Courier Unit
+                  </label>
+                  <input
+                    type="text"
+                    value={dispatchVehicle}
+                    onChange={(e) => setDispatchVehicle(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-medium"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    Certified Cold-Chain Handler
+                  </label>
+                  <input
+                    type="text"
+                    value={dispatchDriver}
+                    onChange={(e) => setDispatchDriver(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-medium"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    Verified Container Temperature
+                  </label>
+                  <input
+                    type="text"
+                    value={dispatchTemp}
+                    onChange={(e) => setDispatchTemp(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono font-bold text-blue-600"
+                  />
+                </div>
+              </div>
             </div>
 
-            <div className="space-y-3 text-xs">
-              <div>
-                <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Ambulance / Courier Unit
-                </label>
-                <input
-                  type="text"
-                  value={dispatchVehicle}
-                  onChange={(e) => setDispatchVehicle(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-medium"
-                />
-              </div>
-
-              <div>
-                <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Certified Cold-Chain Handler
-                </label>
-                <input
-                  type="text"
-                  value={dispatchDriver}
-                  onChange={(e) => setDispatchDriver(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-medium"
-                />
-              </div>
-
-              <div>
-                <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Verified Container Temperature
-                </label>
-                <input
-                  type="text"
-                  value={dispatchTemp}
-                  onChange={(e) => setDispatchTemp(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono font-bold text-blue-600"
-                />
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 pt-2 border-t border-slate-200">
+            <div className="flex items-center gap-2 p-4 border-t border-slate-200 bg-slate-50/90 flex-shrink-0">
               <button
                 type="button"
                 onClick={() => setIsDispatchModalOpen(false)}
-                className="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 font-bold text-xs hover:bg-slate-50 cursor-pointer"
+                className="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 bg-white text-slate-700 font-bold text-xs hover:bg-slate-50 cursor-pointer"
               >
                 Cancel
               </button>
@@ -3004,16 +3054,31 @@ export const BloodBankPortal: React.FC = () => {
       {/* MODAL 4: REJECTION REASON MODAL */}
       {/* ======================================================== */}
       {isRejectModalOpen && selectedRequest && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 border border-slate-200 shadow-2xl space-y-4 animate-in zoom-in-95 duration-200">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center">
-                <AlertTriangle className="w-5 h-5" />
+        <div 
+          className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-hidden animate-in fade-in duration-150"
+          onClick={() => setIsRejectModalOpen(false)}
+        >
+          <div 
+            className="bg-white rounded-2xl sm:rounded-3xl max-w-md w-full p-6 border border-slate-200 shadow-2xl space-y-4 animate-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center">
+                  <AlertTriangle className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-base font-extrabold text-slate-900">Reject Requisition</h3>
+                  <p className="text-xs text-slate-500">Regulatory reason required for rejection</p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-base font-extrabold text-slate-900">Reject Requisition</h3>
-                <p className="text-xs text-slate-500">Regulatory reason required for rejection</p>
-              </div>
+              <button
+                onClick={() => setIsRejectModalOpen(false)}
+                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer transition-colors"
+                title="Close (Esc)"
+              >
+                <XCircle className="w-5 h-5" />
+              </button>
             </div>
 
             <div>
@@ -3033,7 +3098,7 @@ export const BloodBankPortal: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsRejectModalOpen(false)}
-                className="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 font-bold text-xs hover:bg-slate-50 cursor-pointer"
+                className="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 bg-white text-slate-700 font-bold text-xs hover:bg-slate-50 cursor-pointer"
               >
                 Cancel
               </button>
@@ -3053,9 +3118,15 @@ export const BloodBankPortal: React.FC = () => {
       {/* MODAL 5: ADD BATCH / REPLENISH MODAL */}
       {/* ======================================================== */}
       {isAddBatchModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 border border-slate-200 shadow-2xl space-y-4 animate-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+        <div 
+          className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-hidden animate-in fade-in duration-150"
+          onClick={() => setIsAddBatchModalOpen(false)}
+        >
+          <div 
+            className="bg-white rounded-2xl sm:rounded-3xl max-w-md w-full border border-slate-200 shadow-2xl flex flex-col max-h-[90vh] overflow-hidden animate-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between p-5 pb-3 border-b border-slate-200 flex-shrink-0 bg-white">
               <div className="flex items-center gap-2.5">
                 <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-rose-600 to-red-600 text-white flex items-center justify-center">
                   <Droplet className="w-5 h-5 fill-white/20" />
@@ -3067,13 +3138,14 @@ export const BloodBankPortal: React.FC = () => {
               </div>
               <button
                 onClick={() => setIsAddBatchModalOpen(false)}
-                className="p-1 text-slate-400 hover:text-slate-600"
+                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer transition-colors"
+                title="Close (Esc)"
               >
                 <XCircle className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="space-y-3 text-xs">
+            <div className="flex-1 overflow-y-auto p-5 space-y-3 text-xs overscroll-contain">
               <div>
                 <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1">
                   Blood Group
@@ -3121,11 +3193,11 @@ export const BloodBankPortal: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center gap-2 pt-2 border-t border-slate-200">
+            <div className="flex items-center gap-2 p-4 border-t border-slate-200 bg-slate-50/90 flex-shrink-0">
               <button
                 type="button"
                 onClick={() => setIsAddBatchModalOpen(false)}
-                className="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 font-bold text-xs hover:bg-slate-50 cursor-pointer"
+                className="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 bg-white text-slate-700 font-bold text-xs hover:bg-slate-50 cursor-pointer"
               >
                 Cancel
               </button>
@@ -3146,18 +3218,33 @@ export const BloodBankPortal: React.FC = () => {
       {/* MODAL 6: FORGOT PASSWORD */}
       {/* ======================================================== */}
       {showForgotPasswordModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-sm w-full p-6 border border-slate-200 shadow-2xl space-y-4">
-            <div className="flex items-center gap-2 text-rose-600">
-              <Lock className="w-5 h-5" />
-              <h3 className="font-extrabold text-sm text-slate-900">Password Reset Protocol</h3>
+        <div 
+          className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150"
+          onClick={() => setShowForgotPasswordModal(false)}
+        >
+          <div 
+            className="bg-white rounded-2xl sm:rounded-3xl max-w-sm w-full p-6 border border-slate-200 shadow-2xl space-y-4 animate-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 text-rose-600">
+                <Lock className="w-5 h-5" />
+                <h3 className="font-extrabold text-sm text-slate-900">Password Reset Protocol</h3>
+              </div>
+              <button
+                onClick={() => setShowForgotPasswordModal(false)}
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-600"
+                title="Close (Esc)"
+              >
+                <XCircle className="w-5 h-5" />
+              </button>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
               In this prototype demonstration, staff credentials are pre-configured. Use Staff ID <code className="font-mono bg-slate-100 px-1 py-0.5 rounded text-rose-700 font-bold">STF-BB-402</code> and Password <code className="font-mono bg-slate-100 px-1 py-0.5 rounded text-rose-700 font-bold">demo123</code> or click 1-Click Demo Login.
             </p>
             <button
               onClick={() => setShowForgotPasswordModal(false)}
-              className="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer"
+              className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer transition-colors"
             >
               Return to Login
             </button>

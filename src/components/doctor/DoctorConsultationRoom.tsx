@@ -14,7 +14,11 @@ import {
   Heart, 
   Activity, 
   Clock, 
-  ShieldAlert 
+  ShieldAlert,
+  Lock,
+  ShieldCheck,
+  FlaskConical,
+  AlertTriangle
 } from 'lucide-react';
 import { Prescription } from '../../types';
 
@@ -26,7 +30,10 @@ export const DoctorConsultationRoom: React.FC = () => {
     setDoctorScreen,
     showToast,
     pharmacyPartners,
-    referPharmacyPrescription
+    referPharmacyPrescription,
+    getConsentForRecipient,
+    patientConsents,
+    doctorAuth
   } = usePlatform();
 
   const apt = appointments.find(a => a.id === selectedAppointmentId) || appointments[0];
@@ -144,48 +151,187 @@ export const DoctorConsultationRoom: React.FC = () => {
             </div>
           </div>
 
-          {/* Patient EHR Panel */}
-          <div className="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-card space-y-3">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                Patient Electronic Health Record
-              </h3>
-              <span className="text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded border border-red-200">
-                Blood Group: O+
-              </span>
-            </div>
+          {/* Patient EHR Panel (Enforces Patient Consent) */}
+          {(() => {
+            const doctorRecipientId = doctorAuth.user?.id || (apt.doctorName?.includes('Rajesh') ? 'doc-1' : apt.doctorName?.includes('Priya') ? 'doc-2' : apt.doctorName?.includes('Ayesha') ? 'doc-3' : 'doc-1');
+            const activeConsent = patientConsents.find(c => c.recipientId === doctorRecipientId);
+            const isConsentActive = activeConsent && activeConsent.status === 'active';
+            const isCatAllowed = (catId: string) => isConsentActive && (activeConsent.permittedCategories[catId] ?? false);
+            const isItemAllowed = (catId: string, itemId: string) => {
+              if (!isCatAllowed(catId)) return false;
+              const items = activeConsent?.permittedItems[catId] || [];
+              return items.includes(itemId);
+            };
 
-            {/* Allergy alert */}
-            <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs flex items-center gap-2">
-              <ShieldAlert className="w-4 h-4 text-rose-600 flex-shrink-0" />
-              <span><strong>Drug Allergy Alert:</strong> Penicillin & Ampicillin derivatives</span>
-            </div>
+            return (
+              <div className="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-card space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                  <div>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                      Patient Health Record (EHR)
+                    </h3>
+                    <span className="text-[10px] text-slate-400">ABDM Level 4 Consent Governed</span>
+                  </div>
+                  
+                  {isCatAllowed('basic_info') ? (
+                    <span className="text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded border border-red-200">
+                      Blood Group: O+
+                    </span>
+                  ) : (
+                    <span className="text-[10px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded border border-slate-200 flex items-center gap-1">
+                      <Lock className="w-2.5 h-2.5" /> Blood: Not Shared
+                    </span>
+                  )}
+                </div>
 
-            {/* Patient vitals */}
-            <div className="grid grid-cols-3 gap-2 text-center text-xs">
-              <div className="p-2 rounded-xl bg-slate-50 border border-slate-200/60">
-                <span className="text-[10px] text-slate-400 uppercase font-bold">Pulse</span>
-                <p className="font-bold text-slate-900 mt-0.5">72 bpm</p>
-              </div>
-              <div className="p-2 rounded-xl bg-slate-50 border border-slate-200/60">
-                <span className="text-[10px] text-slate-400 uppercase font-bold">BP</span>
-                <p className="font-bold text-slate-900 mt-0.5">120/80</p>
-              </div>
-              <div className="p-2 rounded-xl bg-slate-50 border border-slate-200/60">
-                <span className="text-[10px] text-slate-400 uppercase font-bold">SpO2</span>
-                <p className="font-bold text-slate-900 mt-0.5">99%</p>
-              </div>
-            </div>
+                {/* Consent Status Indicator */}
+                {isConsentActive ? (
+                  <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs flex items-center justify-between">
+                    <div className="flex items-center gap-1.5 font-bold">
+                      <ShieldCheck className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                      <span>Patient Authorized Access (Read-Only)</span>
+                    </div>
+                    <span className="text-[10px] text-emerald-700 font-semibold">{activeConsent.expiresAt}</span>
+                  </div>
+                ) : (
+                  <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs flex items-start gap-2">
+                    <ShieldAlert className="w-4 h-4 text-rose-600 flex-shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-bold">Access Revoked / Not Authorized</span>
+                      <p className="text-[11px] text-rose-700 mt-0.5">
+                        Patient has revoked or not granted consent to view medical records.
+                      </p>
+                    </div>
+                  </div>
+                )}
 
-            <div>
-              <p className="text-xs text-slate-600">
-                <strong>Chief Complaint:</strong> {apt.symptoms}
-              </p>
-              <p className="text-[11px] text-slate-400 mt-1">
-                Prior Visit: 02 Oct 2026 (Viral Flu, Dr. Ayesha Siddiqui)
-              </p>
-            </div>
-          </div>
+                {/* Allergy alert */}
+                {isCatAllowed('allergies') ? (
+                  <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs space-y-1">
+                    <div className="flex items-center gap-1.5 font-bold">
+                      <ShieldAlert className="w-4 h-4 text-rose-600 flex-shrink-0" />
+                      <span>Documented Drug Allergy Alerts</span>
+                    </div>
+                    <p className="text-[11px] text-rose-800 pl-5">
+                      • Penicillin & Ampicillin derivatives (Severe Anaphylaxis Risk)
+                      {isItemAllowed('allergies', 'alg-sulfa') && ' • Sulfa Antibiotics'}
+                    </p>
+                  </div>
+                ) : (
+                  <div className="p-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-500 text-xs flex items-center gap-1.5">
+                    <Lock className="w-3.5 h-3.5 text-slate-400" />
+                    <span className="italic">Allergies & ADR history: Not shared by patient</span>
+                  </div>
+                )}
+
+                {/* Patient vitals */}
+                {isCatAllowed('basic_info') ? (
+                  <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                    <div className="p-2 rounded-xl bg-slate-50 border border-slate-200/60">
+                      <span className="text-[10px] text-slate-400 uppercase font-bold">Pulse</span>
+                      <p className="font-bold text-slate-900 mt-0.5">72 bpm</p>
+                    </div>
+                    <div className="p-2 rounded-xl bg-slate-50 border border-slate-200/60">
+                      <span className="text-[10px] text-slate-400 uppercase font-bold">BP</span>
+                      <p className="font-bold text-slate-900 mt-0.5">120/80</p>
+                    </div>
+                    <div className="p-2 rounded-xl bg-slate-50 border border-slate-200/60">
+                      <span className="text-[10px] text-slate-400 uppercase font-bold">SpO2</span>
+                      <p className="font-bold text-slate-900 mt-0.5">99%</p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="p-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-500 text-xs flex items-center gap-1.5">
+                    <Lock className="w-3.5 h-3.5 text-slate-400" />
+                    <span className="italic">Baseline vitals: Not shared by patient</span>
+                  </div>
+                )}
+
+                {/* Chronic Conditions & Past History */}
+                {isCatAllowed('conditions') ? (
+                  <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                      Chronic Conditions
+                    </span>
+                    <p className="font-bold text-slate-800">
+                      Primary Essential Hypertension (2023) • Dyslipidemia (2024)
+                    </p>
+                  </div>
+                ) : (
+                  <div className="p-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-500 text-xs flex items-center gap-1.5">
+                    <Lock className="w-3.5 h-3.5 text-slate-400" />
+                    <span className="italic">Chronic conditions / past diagnoses: Not shared by patient</span>
+                  </div>
+                )}
+
+                {/* Medications */}
+                {isCatAllowed('medications') ? (
+                  <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                      Active Medications
+                    </span>
+                    <p className="font-bold text-slate-800">
+                      Metoprolol Tartrate 25mg (1 tab OD) • Atorvastatin 20mg (1 tab HS)
+                    </p>
+                  </div>
+                ) : (
+                  <div className="p-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-500 text-xs flex items-center gap-1.5">
+                    <Lock className="w-3.5 h-3.5 text-slate-400" />
+                    <span className="italic">Current medications: Not shared by patient</span>
+                  </div>
+                )}
+
+                {/* Diagnostic Labs */}
+                {isCatAllowed('labs') ? (
+                  <div className="p-2.5 rounded-xl bg-teal-50/50 border border-teal-200/80 text-xs">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-teal-800">
+                        Shared Diagnostic Labs
+                      </span>
+                      <span className="text-[9px] font-bold text-teal-700 bg-teal-100 px-1.5 py-0.2 rounded">Authorized</span>
+                    </div>
+                    <p className="font-semibold text-slate-800 text-[11px]">
+                      Lipid Panel (10 Oct 2026, Normal) • CBC (15 Sep 2026, Hb 14.8)
+                    </p>
+                  </div>
+                ) : (
+                  <div className="p-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-500 text-xs flex items-center gap-1.5">
+                    <Lock className="w-3.5 h-3.5 text-slate-400" />
+                    <span className="italic">Lab reports and test results: Not shared by patient</span>
+                  </div>
+                )}
+
+                {/* Radiology / Imaging */}
+                {isCatAllowed('imaging') ? (
+                  <div className="p-2.5 rounded-xl bg-violet-50/50 border border-violet-200/80 text-xs">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-violet-800">
+                        Shared Imaging Scans
+                      </span>
+                      <span className="text-[9px] font-bold text-violet-700 bg-violet-100 px-1.5 py-0.2 rounded">Authorized</span>
+                    </div>
+                    <p className="font-semibold text-slate-800 text-[11px]">
+                      12-Lead ECG (04 Oct 2026, Normal Sinus Rhythm at 72 bpm)
+                    </p>
+                  </div>
+                ) : (
+                  <div className="p-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-500 text-xs flex items-center gap-1.5">
+                    <Lock className="w-3.5 h-3.5 text-slate-400" />
+                    <span className="italic">Imaging (X-ray, MRI, scans): Not shared by patient</span>
+                  </div>
+                )}
+
+                <div>
+                  <p className="text-xs text-slate-600">
+                    <strong>Chief Complaint:</strong> {apt.symptoms}
+                  </p>
+                  <p className="text-[11px] text-slate-400 mt-1">
+                    Encounter Mode: Encrypted Tele-Consultation
+                  </p>
+                </div>
+              </div>
+            );
+          })()}
 
         </div>
 

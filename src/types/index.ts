@@ -1,4 +1,4 @@
-export type UserRole = 'patient' | 'doctor' | 'admin' | 'hospital' | 'pharmacy' | 'bloodbank' | 'ambulance';
+export type UserRole = 'patient' | 'doctor' | 'admin' | 'hospital' | 'pharmacy' | 'bloodbank' | 'ambulance' | 'paramedic' | 'laboratory' | 'radiology';
 
 export interface PatientUser {
   id: string;
@@ -72,7 +72,8 @@ export type PatientScreen =
   | 'records' 
   | 'profile'
   | 'payments'
-  | 'referrals';
+  | 'referrals'
+  | 'share-settings';
 
 export interface PaymentRecord {
   id: string;
@@ -644,5 +645,255 @@ export interface AmbulanceVehicleProfile {
   serviceArea: string;
   dutyStatus: 'On Duty (Online)' | 'Off Duty (Offline)' | 'On Break';
 }
+
+// ==========================================
+// PARAMEDIC MOBILE INTERFACE TYPES
+// ==========================================
+
+export type ParamedicDutyStatus = 'On Duty' | 'Off Duty' | 'On Break';
+
+export type ParamedicTab = 'home' | 'assignments' | 'patients' | 'notifications' | 'profile';
+
+export type EmergencyPriority = 'Critical' | 'Urgent' | 'Routine';
+
+export type ParamedicWorkflowStage = 
+  | 'Assignment Received'
+  | 'Assignment Accepted'
+  | 'Arrived at Scene'
+  | 'Patient Assessed'
+  | 'Patient Onboard'
+  | 'En Route to Hospital'
+  | 'Handover Completed'
+  | 'Refused Transport'
+  | 'No Patient Found'
+  | 'Cancelled';
+
+export interface ParamedicProfile {
+  paramedicId: string;
+  staffId: string;
+  name: string;
+  certification: string;
+  licenseNumber: string;
+  organization: string;
+  assignedAmbulanceId: string;
+  ambulanceRegistration: string;
+  shiftHours: string;
+  dutyStatus: ParamedicDutyStatus;
+  avatar: string;
+  phone: string;
+  stationBase: string;
+}
+
+export interface VitalSignReading {
+  id: string;
+  timestamp: string;
+  stageLabel: 'Initial at Scene' | 'During Transport' | 'Pre-Handover' | 'Ad-hoc Assessment';
+  gcsTotal: number;
+  gcsEye: number;
+  gcsVerbal: number;
+  gcsMotor: number;
+  avpu: 'Alert' | 'Voice' | 'Pain' | 'Unresponsive';
+  heartRate: number; // bpm
+  systolicBp: number; // mmHg
+  diastolicBp: number; // mmHg
+  respiratoryRate: number; // breaths/min
+  spo2: number; // %
+  fio2Type: 'Room Air' | 'Nasal Cannula 4L' | 'Non-Rebreather 12-15L' | 'BVM / Ventilator';
+  temperature: number; // Celsius
+  bloodGlucose?: number; // mg/dL
+  painScore: number; // 0 - 10
+  pupils: 'PEARL (Normal)' | 'Sluggish' | 'Pinpoint' | 'Dilated Non-reactive' | 'Unequal';
+  notes?: string;
+  recordedBy: string;
+  isSimulatedDemo?: boolean;
+}
+
+export interface CareIntervention {
+  id: string;
+  timestamp: string;
+  category: 'First Aid' | 'Oxygen Therapy' | 'Wound Care' | 'CPR & Resuscitation' | 'Medication' | 'Monitoring';
+  title: string;
+  details: string;
+  dosageOrFlow?: string;
+  protocolCode?: string;
+  patientResponse: string;
+  staffName: string;
+}
+
+export interface PatientEmergencyAssessment {
+  caseId: string;
+  patientName: string;
+  isIdentityKnown: boolean;
+  age: number;
+  gender: 'Male' | 'Female' | 'Other';
+  presentingComplaint: string;
+  historyOfPresentIllness: string;
+  allergies: string[];
+  chronicConditions: string[];
+  airwayStatus: 'Patent' | 'Obstructed' | 'Adjunct Placed (OPA/NPA)' | 'Endotracheal Tube';
+  breathingObservations: string;
+  circulationObservations: string;
+  traumaFindings?: string;
+  assessmentNotes: string;
+  assessedAt: string;
+  vitalsLog: VitalSignReading[];
+  careInterventions: CareIntervention[];
+}
+
+export interface RestrictedPatientHistory {
+  patientId: string;
+  name: string;
+  ageGender: string;
+  abhaId?: string;
+  knownAllergies: string[];
+  chronicConditions: string[];
+  currentMedications: { name: string; dosage: string; frequency: string }[];
+  pastPrescriptions: { date: string; doctor: string; diagnosis: string; medicines: string[] }[];
+  recentLabReports: { date: string; testName: string; result: string; normalRange: string }[];
+  previousAdmissions: { date: string; hospital: string; dischargeSummary: string }[];
+  emergencyContact: { name: string; relation: string; phone: string };
+  isAuthorized: boolean;
+  authorizationTimestamp?: string;
+}
+
+export interface HospitalHandoverRecord {
+  id: string;
+  incidentId: string;
+  caseId: string;
+  patientName: string;
+  departureTime: string;
+  arrivalTime: string;
+  receivingHospital: string;
+  receivingDepartment: string;
+  receivingProfessionalName: string;
+  receivingProfessionalRole: string;
+  receivingPin: string;
+  sbarSituation: string;
+  sbarBackground: string;
+  sbarAssessment: string;
+  sbarRecommendation: string;
+  conditionChange: 'Significantly Improved' | 'Stable' | 'Critical / Unchanged' | 'Deteriorated';
+  handoverCompletedAt?: string;
+  status: 'Pending Sign-off' | 'Completed' | 'Draft';
+  notes: string;
+}
+
+export interface ParamedicNotification {
+  id: string;
+  incidentId: string;
+  category: 
+    | 'New Assignment'
+    | 'Emergency Update'
+    | 'Hospital Destination Change'
+    | 'Patient Status Update'
+    | 'Dispatcher Message'
+    | 'Handover Reminder'
+    | 'Assignment Cancellation';
+  priority: EmergencyPriority;
+  requestingOrg: string;
+  location: string;
+  patientCount: number;
+  emergencyType: string;
+  assignedAmbulance: string;
+  requiredResponseTime: string;
+  timestamp: string;
+  timeAgo: string;
+  isRead: boolean;
+  isAcknowledged: boolean;
+  message: string;
+}
+
+export interface ParamedicAssignment {
+  id: string; // INC-2026-881
+  incidentId: string;
+  priority: EmergencyPriority;
+  status: ParamedicWorkflowStage;
+  emergencyType: string;
+  reportedDescription: string;
+  requestingOrg: string;
+  callerContact: string;
+  assignedAmbulanceId: string;
+  assignedAmbulanceReg: string;
+  pickupLocation: {
+    address: string;
+    landmark: string;
+    coordinates: { x: number; y: number };
+  };
+  destinationHospital: {
+    name: string;
+    department: string;
+    address: string;
+    coordinates: { x: number; y: number };
+  };
+  etaMinutes: number;
+  distanceKm: number;
+  assignedAt: string;
+  patientAssessment: PatientEmergencyAssessment;
+  restrictedHistory?: RestrictedPatientHistory;
+  handoverRecord: HospitalHandoverRecord;
+  timeline: { stage: ParamedicWorkflowStage; timestamp: string; note: string; actor: string }[];
+  notes: string;
+}
+
+// ==========================================
+// Patient Data Sharing & Consent Management
+// ==========================================
+
+export type ConsentExpiryOption = '24_hours' | '7_days' | '30_days' | 'until_revoked';
+
+export interface DataCategoryItem {
+  id: string;
+  title: string;
+  subtitle?: string;
+  date?: string;
+  summary?: string;
+  badge?: string;
+  badgeColor?: string;
+  details?: Record<string, any>;
+}
+
+export interface DataCategory {
+  id: string;
+  name: string;
+  iconName: string;
+  description: string;
+  isSensitive?: boolean;
+  defaultChecked: boolean;
+  items: DataCategoryItem[];
+}
+
+export interface RecipientEntity {
+  id: string;
+  name: string;
+  type: 'doctor' | 'hospital';
+  specialtyOrType: string;
+  affiliationOrAddress: string;
+  avatar?: string;
+  rating?: number;
+  phone?: string;
+  verified?: boolean;
+  registrationId?: string;
+}
+
+export interface PatientConsentGrant {
+  id: string;
+  patientId: string;
+  recipientId: string;
+  recipientName: string;
+  recipientType: 'doctor' | 'hospital';
+  recipientSpecialty: string;
+  recipientAvatar?: string;
+  grantedAt: string;
+  expiryOption: ConsentExpiryOption;
+  expiresAt: string;
+  status: 'active' | 'revoked' | 'expired';
+  // Map of categoryId -> boolean (whether category is shared)
+  permittedCategories: Record<string, boolean>;
+  // Map of categoryId -> array of itemIds that are permitted
+  permittedItems: Record<string, string[]>;
+  lastModifiedAt: string;
+  confirmedVia: 'OTP' | 'Password';
+}
+
 
 

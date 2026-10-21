@@ -132,6 +132,34 @@ export const PatientHome: React.FC = () => {
         </div>
       </div>
 
+      {/* Patient Data Sharing & Consent Banner */}
+      <div
+        id="home-consent-banner"
+        onClick={() => setPatientScreen('share-settings')}
+        className="bg-gradient-to-r from-teal-900 via-sky-900 to-indigo-950 text-white rounded-2xl p-3.5 shadow-subtle hover:shadow-card transition-all cursor-pointer flex items-center justify-between border border-teal-800/60"
+      >
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-teal-500/20 text-teal-300 border border-teal-400/30 flex items-center justify-center font-bold flex-shrink-0">
+            <ShieldCheck className="w-5 h-5 text-teal-300" />
+          </div>
+          <div>
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs font-extrabold text-white">Data Sharing & Consent Controls</span>
+              <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                ABDM Level 4
+              </span>
+            </div>
+            <p className="text-[11px] text-slate-300 mt-0.5">
+              Control exactly which medical records are visible to doctors & hospitals.
+            </p>
+          </div>
+        </div>
+        <div className="px-3 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold border border-white/20 flex-shrink-0 flex items-center gap-1">
+          <span>Manage</span>
+          <ChevronRight className="w-3.5 h-3.5" />
+        </div>
+      </div>
+
       {/* AI Assistant Banner (Slide 23) */}
       <div
         onClick={() => setIsAiDrawerOpen(true)}
