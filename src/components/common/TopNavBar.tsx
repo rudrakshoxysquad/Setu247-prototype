@@ -23,8 +23,10 @@ import {
   HeartPulse,
   FlaskConical,
   Scan,
-  HeartHandshake
+  HeartHandshake,
+  Menu
 } from 'lucide-react';
+import { MobileNavigationDrawer } from './MobileNavigationDrawer';
 
 interface TopNavBarProps {
   onOpenGuide: () => void;
@@ -54,38 +56,101 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
   } = usePlatform();
 
   const [showNotifications, setShowNotifications] = useState(false);
+  const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
 
   const unreadCount = notifications.filter(n => n.unread).length;
   const pendingDocsCount = doctors.filter(d => d.verificationStatus === 'pending').length;
   const openTicketsCount = tickets.filter(t => t.status === 'Open').length;
 
+  const getRoleBadgeInfo = () => {
+    switch (role) {
+      case 'patient':
+        return { label: 'User App', icon: User, color: 'text-sky-700 bg-sky-50 border-sky-200' };
+      case 'doctor':
+        return { label: 'Doctor', icon: Stethoscope, color: 'text-sky-700 bg-sky-50 border-sky-200' };
+      case 'hospital':
+        return { label: 'Hospital EHR', icon: Building2, color: 'text-teal-700 bg-teal-50 border-teal-200' };
+      case 'laboratory':
+        return { label: 'Laboratory', icon: FlaskConical, color: 'text-purple-700 bg-purple-50 border-purple-200' };
+      case 'radiology':
+        return { label: 'Imaging', icon: Scan, color: 'text-indigo-700 bg-indigo-50 border-indigo-200' };
+      case 'pharmacy':
+        return { label: 'Pharmacy', icon: Pill, color: 'text-indigo-700 bg-indigo-50 border-indigo-200' };
+      case 'bloodbank':
+        return { label: 'Blood Bank', icon: Droplet, color: 'text-rose-700 bg-rose-50 border-rose-200' };
+      case 'ambulance':
+        return { label: 'Ambulance', icon: Siren, color: 'text-amber-800 bg-amber-50 border-amber-200' };
+      case 'paramedic':
+        return { label: 'Paramedic', icon: HeartPulse, color: 'text-teal-700 bg-teal-50 border-teal-200' };
+      case 'equipment':
+        return { label: 'Equipment Hub', icon: HeartHandshake, color: 'text-emerald-700 bg-emerald-50 border-emerald-200' };
+      case 'admin':
+        return { label: 'Super Admin', icon: ShieldAlert, color: 'text-slate-800 bg-slate-100 border-slate-300' };
+      default:
+        return { label: 'Prancura', icon: Activity, color: 'text-sky-700 bg-sky-50 border-sky-200' };
+    }
+  };
+
+  const currentBadge = getRoleBadgeInfo();
+  const CurrentBadgeIcon = currentBadge.icon;
+
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 gap-3">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 gap-2 sm:gap-3">
           
-          {/* Logo & Platform Name */}
-          <div className="flex items-center gap-3">
-            <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-600 to-teal-500 text-white shadow-md shadow-sky-500/20">
-              <Activity className="w-6 h-6 stroke-[2.2]" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl tracking-tight bg-gradient-to-r from-sky-700 via-sky-600 to-teal-600 bg-clip-text text-transparent">
-                  Prancura
-                </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
-                  Interactive Prototype
-                </span>
+          {/* Left: Mobile Hamburger + Logo + Compact Active Portal Badge */}
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            {/* Hamburger Button (☰) on Mobile & Tablets (< xl) */}
+            <button
+              id="mobile-drawer-toggle-btn"
+              onClick={() => setIsMobileDrawerOpen(true)}
+              className="xl:hidden min-w-[44px] min-h-[44px] p-2.5 rounded-xl text-slate-700 hover:text-sky-700 hover:bg-slate-100/90 active:bg-slate-200/80 transition-colors flex items-center justify-center cursor-pointer flex-shrink-0"
+              aria-label="Open portal navigation menu"
+              title="Open Navigation Menu (☰)"
+            >
+              <Menu className="w-5 h-5 stroke-[2.4]" />
+            </button>
+
+            {/* Logo & Platform Name */}
+            <div 
+              onClick={() => setIsMobileDrawerOpen(true)}
+              className="flex items-center gap-2 cursor-pointer select-none flex-shrink-0"
+              title="Open Navigation Menu"
+            >
+              <div className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-sky-600 to-teal-500 text-white shadow-md shadow-sky-500/20">
+                <Activity className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2]" />
               </div>
-              <p className="text-xs text-slate-500 hidden sm:block">
-                Unified Healthcare Ecosystem
-              </p>
+              <div className="hidden xs:block">
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <span className="font-extrabold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-sky-700 via-sky-600 to-teal-600 bg-clip-text text-transparent">
+                    Prancura
+                  </span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 hidden md:inline-block">
+                    Prototype
+                  </span>
+                </div>
+                <p className="text-[11px] text-slate-500 hidden lg:block">
+                  Unified Healthcare Ecosystem
+                </p>
+              </div>
             </div>
+
+            {/* Compact Current Portal Badge on Mobile (< xl) */}
+            <button
+              id="mobile-active-portal-badge"
+              onClick={() => setIsMobileDrawerOpen(true)}
+              className={`xl:hidden flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer truncate max-w-[130px] sm:max-w-[200px] shadow-2xs ${currentBadge.color}`}
+              title="Current portal. Tap to switch departments."
+            >
+              <CurrentBadgeIcon className="w-3.5 h-3.5 flex-shrink-0" />
+              <span className="truncate">{currentBadge.label}</span>
+              <ChevronRight className="w-3 h-3 opacity-60 flex-shrink-0" />
+            </button>
           </div>
 
-          {/* Central Role Switcher with Auth Indicators */}
-          <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+          {/* Central Role Switcher with Auth Indicators (Desktop xl+) */}
+          <div className="hidden xl:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
             <button
               id="role-btn-patient"
               onClick={() => setRole('patient')}
@@ -471,6 +536,13 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
 
         </div>
       </div>
+
+      {/* Slide-In Mobile Navigation Drawer */}
+      <MobileNavigationDrawer
+        isOpen={isMobileDrawerOpen}
+        onClose={() => setIsMobileDrawerOpen(false)}
+        onOpenGuide={onOpenGuide}
+      />
     </header>
   );
 };

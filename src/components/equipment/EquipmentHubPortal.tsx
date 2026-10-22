@@ -122,33 +122,44 @@ export const EquipmentHubPortal: React.FC = () => {
   return (
     <div className="min-h-[calc(100vh-64px)] bg-slate-100 flex flex-col md:flex-row">
       
-      {/* LEFT SIDEBAR NAVIGATION (Consistent with Laboratory & Radiology design) */}
-      <aside className="w-full md:w-64 bg-white border-r border-slate-200/90 p-4 sm:p-5 flex flex-col justify-between flex-shrink-0">
-        <div className="space-y-5">
+      {/* LEFT SIDEBAR NAVIGATION - Responsive Horizontal Tabs on Mobile, Vertical Sidebar on Desktop */}
+      <aside className="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200/90 p-3 sm:p-5 flex flex-col justify-between flex-shrink-0">
+        <div className="space-y-3 sm:space-y-5">
           
           {/* Active User Profile Pill */}
-          <div className="p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 shadow-2xs">
-            <div className="flex items-center gap-2.5">
-              <img
-                src={currentUser.avatar}
-                alt={currentUser.name}
-                className="w-10 h-10 rounded-2xl object-cover border border-emerald-300 shadow-xs flex-shrink-0"
-              />
-              <div className="min-w-0 flex-1">
-                <h3 className="text-xs font-black text-slate-900 truncate">
-                  {currentUser.name}
-                </h3>
-                <div className="flex items-center gap-1 mt-0.5">
-                  <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.2 rounded-full capitalize truncate">
-                    {currentUser.role === 'admin' ? 'Hub Administrator' : currentUser.role}
-                  </span>
+          <div className="p-2.5 sm:p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 shadow-2xs">
+            <div className="flex items-center justify-between md:justify-start gap-2.5">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <img
+                  src={currentUser.avatar}
+                  alt={currentUser.name}
+                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl object-cover border border-emerald-300 shadow-xs flex-shrink-0"
+                />
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-xs font-black text-slate-900 truncate">
+                    {currentUser.name}
+                  </h3>
+                  <div className="flex items-center gap-1 mt-0.5">
+                    <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.2 rounded-full capitalize truncate">
+                      {currentUser.role === 'admin' ? 'Hub Administrator' : currentUser.role}
+                    </span>
+                  </div>
                 </div>
               </div>
+
+              {/* Mobile Logout Quick Trigger */}
+              <button
+                onClick={handleLogout}
+                className="md:hidden p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                title="Sign Out"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
             </div>
 
             {/* Quick Switch Persona helper */}
-            <div className="mt-2.5 pt-2 border-t border-emerald-100/80 flex items-center justify-between text-[11px]">
-              <span className="text-emerald-900/70 font-medium">Quick switch:</span>
+            <div className="mt-2 pt-2 border-t border-emerald-100/80 flex items-center justify-between text-[11px]">
+              <span className="text-emerald-900/70 font-medium">Persona:</span>
               <button
                 onClick={() => setActiveTab('auth')}
                 className="font-bold text-emerald-700 hover:underline flex items-center gap-0.5 cursor-pointer"
@@ -159,8 +170,8 @@ export const EquipmentHubPortal: React.FC = () => {
             </div>
           </div>
 
-          {/* Nav List */}
-          <nav className="space-y-1">
+          {/* Nav List - Swipeable on mobile (< md), vertical on desktop */}
+          <nav className="flex md:flex-col gap-1.5 overflow-x-auto no-scrollbar py-1 md:py-0 md:space-y-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -175,20 +186,20 @@ export const EquipmentHubPortal: React.FC = () => {
                       setSelectedItemForDetails(null);
                     }
                   }}
-                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                     isActive
                       ? 'bg-emerald-600 text-white shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 bg-slate-50 md:bg-transparent'
                   }`}
                 >
-                  <div className="flex items-center gap-2.5 truncate">
+                  <div className="flex items-center gap-2 sm:gap-2.5 truncate">
                     <Icon className={`w-4 h-4 flex-shrink-0 ${isActive ? 'text-white' : 'text-slate-400'}`} />
                     <span className="truncate">{item.name}</span>
                   </div>
 
                   {item.count !== undefined && item.count > 0 && (
                     <span
-                      className={`px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${
+                      className={`px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ml-1 flex-shrink-0 ${
                         item.alert
                           ? 'bg-amber-400 text-slate-900'
                           : isActive
@@ -202,7 +213,7 @@ export const EquipmentHubPortal: React.FC = () => {
 
                   {item.badge && !item.count && (
                     <span
-                      className={`text-[10px] font-semibold ${
+                      className={`text-[10px] font-semibold ml-1 flex-shrink-0 ${
                         isActive ? 'text-emerald-100' : 'text-slate-400'
                       }`}
                     >
@@ -215,8 +226,8 @@ export const EquipmentHubPortal: React.FC = () => {
           </nav>
         </div>
 
-        {/* Sidebar Footer Controls */}
-        <div className="space-y-2 pt-4 border-t border-slate-100 mt-4">
+        {/* Sidebar Footer Controls (Desktop) */}
+        <div className="hidden md:block space-y-2 pt-4 border-t border-slate-100 mt-4">
           <button
             onClick={handleResetData}
             className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
@@ -237,7 +248,7 @@ export const EquipmentHubPortal: React.FC = () => {
       </aside>
 
       {/* RIGHT MAIN VIEWPORT */}
-      <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">
+      <main className="flex-1 p-3.5 sm:p-6 lg:p-8 overflow-y-auto">
         
         {/* Fast Persona Quick Switcher Banner (allows instant switching from any screen) */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 bg-white p-3 rounded-2xl border border-slate-200/80 shadow-2xs">

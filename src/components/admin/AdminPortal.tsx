@@ -107,12 +107,12 @@ export const AdminPortal: React.FC = () => {
   return (
     <div className="min-h-[calc(100vh-64px)] bg-slate-100 flex flex-col md:flex-row w-full">
       
-      {/* Super Admin Sidebar */}
-      <aside className="w-full md:w-72 md:min-w-[280px] md:max-w-[280px] bg-slate-900 text-slate-300 p-5 flex flex-col justify-between flex-shrink-0 border-r border-slate-800 shadow-xl md:sticky md:top-16 md:h-[calc(100vh-64px)] md:overflow-y-auto">
-        <div className="space-y-6">
+      {/* Super Admin Sidebar - Responsive Horizontal Tabs on Mobile, Vertical Sidebar on Desktop */}
+      <aside className="w-full md:w-72 md:min-w-[280px] md:max-w-[280px] bg-slate-900 text-slate-300 p-3 sm:p-5 flex flex-col justify-between flex-shrink-0 border-b md:border-b-0 md:border-r border-slate-800 shadow-xl md:sticky md:top-16 md:h-[calc(100vh-64px)] md:overflow-y-auto">
+        <div className="space-y-3 sm:space-y-6">
           
           {/* Admin User Info Pill */}
-          <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+          <div className="p-2.5 sm:p-3.5 rounded-2xl bg-white/5 border border-white/10">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <ShieldAlert className="w-4 h-4 text-sky-400" />
@@ -120,18 +120,28 @@ export const AdminPortal: React.FC = () => {
                   {adminAuth.user?.accessLevel || 'Super Admin'}
                 </span>
               </div>
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" title="2FA Session Active" />
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" title="2FA Session Active" />
+                {/* Mobile Admin Logout */}
+                <button
+                  onClick={logoutAdmin}
+                  className="md:hidden p-1 text-slate-400 hover:text-rose-400 transition-colors"
+                  title="Admin Logout"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
-            <p className="text-xs font-bold text-slate-200 mt-1.5">
+            <p className="text-xs font-bold text-slate-200 mt-1 truncate">
               {adminAuth.user?.name || 'Vikram Malhotra'}
             </p>
-            <p className="text-[10px] text-slate-400">
+            <p className="text-[10px] text-slate-400 truncate">
               {adminAuth.user?.roleTitle || 'Compliance & Governance Lead'}
             </p>
           </div>
 
-          {/* Nav Items */}
-          <nav className="space-y-1">
+          {/* Nav Items - Swipeable on mobile (< md), vertical on desktop */}
+          <nav className="flex md:flex-col gap-1.5 overflow-x-auto no-scrollbar py-1 md:py-0 md:space-y-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = adminScreen === item.id;
@@ -140,19 +150,19 @@ export const AdminPortal: React.FC = () => {
                   key={item.id}
                   id={`admin-nav-${item.id}`}
                   onClick={() => setAdminScreen(item.id)}
-                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-2xl text-xs font-semibold transition-all cursor-pointer ${
+                  className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                     isActive
                       ? 'bg-sky-600 text-white shadow-sm font-bold'
-                      : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                      : 'text-slate-300 hover:bg-white/10 hover:text-white bg-slate-800/60 md:bg-transparent'
                   }`}
                 >
-                  <div className="flex items-center gap-2.5 truncate">
+                  <div className="flex items-center gap-2 sm:gap-2.5 truncate">
                     <Icon className="w-4 h-4 flex-shrink-0" />
                     <span className="truncate">{item.name}</span>
                   </div>
 
                   {item.badge !== null && (
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold flex-shrink-0 ${item.badgeColor || 'bg-slate-700 text-slate-200'}`}>
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ml-1 flex-shrink-0 ${item.badgeColor || 'bg-slate-700 text-slate-200'}`}>
                       {item.badge}
                     </span>
                   )}
@@ -163,8 +173,8 @@ export const AdminPortal: React.FC = () => {
 
         </div>
 
-        {/* Bottom Switcher & Lock Actions */}
-        <div className="pt-4 border-t border-white/10 mt-6 space-y-2">
+        {/* Bottom Switcher & Lock Actions (Desktop) */}
+        <div className="hidden md:block pt-4 border-t border-white/10 mt-6 space-y-2">
           <button
             id="admin-signout-btn"
             onClick={logoutAdmin}
@@ -192,7 +202,7 @@ export const AdminPortal: React.FC = () => {
       </aside>
 
       {/* Main Admin Content */}
-      <main className="flex-1 p-6 overflow-y-auto w-full min-w-0">
+      <main className="flex-1 p-3.5 sm:p-6 overflow-y-auto w-full min-w-0">
         {adminScreen === 'dashboard' && <AdminDashboard />}
         {adminScreen === 'users' && <UserDirectory />}
         {adminScreen === 'payments' && <PaymentAudit />}

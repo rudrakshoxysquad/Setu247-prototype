@@ -83,36 +83,47 @@ export const RadiologyPortal: React.FC = () => {
   return (
     <div className="min-h-[calc(100vh-64px)] bg-slate-100 flex flex-col md:flex-row">
       
-      {/* Left Sidebar Navigation (Consistent with Platform Design) */}
-      <aside className="w-full md:w-64 bg-white border-r border-slate-200/90 p-4 sm:p-5 flex flex-col justify-between flex-shrink-0">
-        <div className="space-y-5">
+      {/* Left Sidebar Navigation - Responsive Horizontal Tabs on Mobile, Vertical Sidebar on Desktop */}
+      <aside className="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200/90 p-3 sm:p-5 flex flex-col justify-between flex-shrink-0">
+        <div className="space-y-3 sm:space-y-5">
           
           {/* Active Radiology Staff Profile Pill */}
-          <div className="p-3.5 rounded-2xl bg-gradient-to-br from-indigo-50 to-sky-50/70 border border-indigo-100 shadow-2xs">
-            <div className="flex items-center gap-2.5">
-              <img
-                src={currentUser?.avatar || "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=200"}
-                alt={currentUser?.name || "Radiology Staff"}
-                className="w-11 h-11 rounded-2xl object-cover border border-indigo-200 shadow-xs flex-shrink-0"
-              />
-              <div className="min-w-0 flex-1">
-                <h3 className="text-xs font-black text-slate-900 truncate">
-                  {currentUser?.name || 'Dr. Vikramaditya Sen, MD'}
-                </h3>
-                <p className="text-[11px] text-indigo-700 font-bold truncate">
-                  {currentUser?.role || 'Chief Radiologist'}
-                </p>
-                <div className="flex items-center gap-1 text-[10px] text-emerald-600 font-bold mt-0.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>AERB & PACS Online</span>
+          <div className="p-2.5 sm:p-3.5 rounded-2xl bg-gradient-to-br from-indigo-50 to-sky-50/70 border border-indigo-100 shadow-2xs">
+            <div className="flex items-center justify-between md:justify-start gap-2.5">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <img
+                  src={currentUser?.avatar || "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=200"}
+                  alt={currentUser?.name || "Radiology Staff"}
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl object-cover border border-indigo-200 shadow-xs flex-shrink-0"
+                />
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-xs font-black text-slate-900 truncate">
+                    {currentUser?.name || 'Dr. Vikramaditya Sen, MD'}
+                  </h3>
+                  <p className="text-[11px] text-indigo-700 font-bold truncate">
+                    {currentUser?.role || 'Chief Radiologist'}
+                  </p>
+                  <div className="flex items-center gap-1 text-[10px] text-emerald-600 font-bold mt-0.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span>AERB & PACS Online</span>
+                  </div>
                 </div>
               </div>
+
+              {/* Mobile Logout Quick Trigger */}
+              <button
+                onClick={handleLogout}
+                className="md:hidden p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                title="Lock Workstation"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
             </div>
           </div>
 
           {/* Sidebar Navigation Links */}
-          <nav className="space-y-1">
-            <span className="text-[10px] uppercase tracking-wider font-extrabold text-slate-400 px-3.5 block mb-1.5">
+          <nav className="flex md:flex-col gap-1.5 overflow-x-auto no-scrollbar py-1 md:py-0 md:space-y-1">
+            <span className="hidden md:block text-[10px] uppercase tracking-wider font-extrabold text-slate-400 px-3.5 mb-1.5">
               Diagnostic Imaging Suite
             </span>
             {navItems.map((item) => {
@@ -122,19 +133,19 @@ export const RadiologyPortal: React.FC = () => {
                 <button
                   key={item.id}
                   onClick={() => setActiveTab(item.id)}
-                  className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all text-left cursor-pointer ${
+                  className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all text-left cursor-pointer whitespace-nowrap md:whitespace-normal ${
                     isActive
                       ? 'bg-indigo-600 text-white shadow-xs font-bold'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
                   }`}
                 >
-                  <div className="flex items-center gap-2.5 truncate">
+                  <div className="flex items-center gap-2 sm:gap-2.5 truncate">
                     <Icon className="w-4 h-4 stroke-[2.2] flex-shrink-0" />
                     <span className="truncate">{item.name}</span>
                   </div>
 
                   {item.badge && (
-                    <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ${
+                    <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ml-1 flex-shrink-0 ${
                       isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
                     }`}>
                       {item.badge}
@@ -142,7 +153,7 @@ export const RadiologyPortal: React.FC = () => {
                   )}
 
                   {typeof item.count === 'number' && item.count > 0 && (
-                    <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ${
+                    <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ml-1 flex-shrink-0 ${
                       isActive
                         ? 'bg-white/20 text-white'
                         : item.id === 'worklist'
@@ -160,8 +171,8 @@ export const RadiologyPortal: React.FC = () => {
           </nav>
         </div>
 
-        {/* Sidebar Bottom Actions: Demo Reset, Session Lock & Role Switching */}
-        <div className="pt-4 border-t border-slate-100 mt-6 space-y-2">
+        {/* Sidebar Bottom Actions (Desktop) */}
+        <div className="hidden md:block pt-4 border-t border-slate-100 mt-6 space-y-2">
           {stats.urgentQueueCount > 0 && (
             <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs flex items-center justify-between">
               <span className="flex items-center gap-1.5 font-bold">
@@ -209,7 +220,7 @@ export const RadiologyPortal: React.FC = () => {
       </aside>
 
       {/* Main Diagnostic Imaging Workspace */}
-      <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto max-w-7xl mx-auto w-full">
+      <main className="flex-1 p-3.5 sm:p-6 lg:p-8 overflow-y-auto max-w-7xl mx-auto w-full">
         {/* 1. Department Dashboard */}
         {activeTab === 'dashboard' && (
           <ImagingDashboard

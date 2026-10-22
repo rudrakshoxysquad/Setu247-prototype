@@ -884,34 +884,43 @@ export const PharmacyPortal: React.FC = () => {
           {/* ======================================================== */}
           {/* 8. PHARMACY NAVIGATION SIDEBAR (Collapsible) */}
           {/* ======================================================== */}
-          <aside className={`bg-white border-r border-slate-200 flex flex-col justify-between flex-shrink-0 transition-all duration-200 ${
-            isSidebarCollapsed ? 'w-16' : 'w-64'
+          <aside className={`w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200 flex flex-col justify-between flex-shrink-0 transition-all duration-200 ${
+            isSidebarCollapsed ? 'md:w-16' : 'md:w-64'
           }`}>
-            <div className="p-4 space-y-4">
+            <div className="p-3 sm:p-4 space-y-3 sm:space-y-4">
               
               {/* Pharmacy Identity in Sidebar */}
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                {!isSidebarCollapsed && (
-                  <div className="min-w-0">
-                    <span className="text-[10px] font-extrabold text-teal-700 uppercase tracking-wider block">
-                      Pharmacy Terminal
-                    </span>
-                    <h3 className="font-bold text-xs text-slate-900 truncate">
-                      {selectedPharmacy.name}
-                    </h3>
-                  </div>
-                )}
+              <div className="flex items-center justify-between pb-2 sm:pb-3 border-b border-slate-100">
+                <div className="min-w-0">
+                  <span className="text-[9px] sm:text-[10px] font-extrabold text-teal-700 uppercase tracking-wider block">
+                    Pharmacy Terminal
+                  </span>
+                  <h3 className="font-bold text-xs sm:text-sm text-slate-900 truncate">
+                    {selectedPharmacy.name}
+                  </h3>
+                </div>
+
+                {/* Mobile Logout Quick Trigger */}
+                <button
+                  onClick={handleLogout}
+                  className="md:hidden p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                  title="Logout"
+                >
+                  <LogOut className="w-4 h-4" />
+                </button>
+
+                {/* Desktop Collapse Toggle */}
                 <button
                   onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
-                  className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 ml-auto"
+                  className="hidden md:flex p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 ml-auto"
                   title="Toggle sidebar collapse"
                 >
                   <SlidersHorizontal className="w-4 h-4" />
                 </button>
               </div>
 
-              {/* Navigation Items */}
-              <nav className="space-y-1">
+              {/* Navigation Items - Swipeable on mobile (< md), vertical on desktop */}
+              <nav className="flex md:flex-col gap-1 overflow-x-auto no-scrollbar py-1 md:py-0 md:space-y-1">
                 {[
                   { id: 'dashboard', label: 'Dashboard', icon: Layers },
                   { id: 'find-patient', label: 'Find Patient (OTP)', icon: Search, badge: isOtpVerified ? 'Verified' : undefined },
@@ -929,28 +938,28 @@ export const PharmacyPortal: React.FC = () => {
                     <button
                       key={item.id}
                       onClick={() => setActiveNav(item.id as any)}
-                      className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                      className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                         isActive
                           ? 'bg-teal-600 text-white shadow-xs'
-                          : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                          : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
                       }`}
                       title={item.label}
                     >
-                      <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
                         <Icon className={`w-4 h-4 flex-shrink-0 ${isActive ? 'text-white' : 'text-slate-500'}`} />
-                        {!isSidebarCollapsed && <span className="truncate">{item.label}</span>}
+                        <span className="truncate">{item.label}</span>
                       </div>
 
-                      {!isSidebarCollapsed && item.count !== undefined && (
-                        <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                      {item.count !== undefined && (
+                        <span className={`text-[10px] px-1.5 py-0.2 rounded-full ml-1 flex-shrink-0 ${
                           isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
                         }`}>
                           {item.count}
                         </span>
                       )}
 
-                      {!isSidebarCollapsed && item.badge && (
-                        <span className="text-[9px] px-1.5 py-0.2 rounded font-extrabold uppercase bg-emerald-100 text-emerald-800">
+                      {item.badge && (
+                        <span className="text-[9px] px-1.5 py-0.2 rounded font-extrabold uppercase bg-emerald-100 text-emerald-800 ml-1 flex-shrink-0">
                           {item.badge}
                         </span>
                       )}
@@ -961,8 +970,8 @@ export const PharmacyPortal: React.FC = () => {
 
             </div>
 
-            {/* Sidebar Footer with Logged In Pharmacist & Logout */}
-            <div className="p-4 border-t border-slate-100 space-y-3">
+            {/* Sidebar Footer with Logged In Pharmacist & Logout (Desktop) */}
+            <div className="hidden md:block p-4 border-t border-slate-100 space-y-3">
               {!isSidebarCollapsed && (
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-full bg-teal-100 text-teal-800 flex items-center justify-center font-bold text-xs flex-shrink-0">

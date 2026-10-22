@@ -92,9 +92,9 @@ export const PatientApp: React.FC = () => {
     <div className={`relative flex flex-col bg-slate-50 text-slate-800 ${patientViewMode === 'mobile-frame' ? 'h-full overflow-hidden' : 'min-h-[780px]'
       }`}>
 
-      {/* Mobile Top Status Bar (Only in phone mockup frame) */}
+      {/* Mobile Top Status Bar (Only in phone mockup frame on tablets/desktop) */}
       {patientViewMode === 'mobile-frame' && (
-        <div className="pt-3 px-6 pb-2 flex items-center justify-between text-slate-800 text-xs font-semibold select-none flex-shrink-0 bg-white">
+        <div className="hidden sm:flex pt-3 px-6 pb-2 items-center justify-between text-slate-800 text-xs font-semibold select-none flex-shrink-0 bg-white">
           <span>9:41</span>
           <div className="w-20 h-4 bg-slate-900 rounded-full mx-auto" />
           <div className="flex items-center gap-1.5 text-slate-700">
@@ -178,81 +178,81 @@ export const PatientApp: React.FC = () => {
           )}
 
           {/* Bottom Navigation Bar */}
-          <nav className="flex-shrink-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-2 py-1.5 flex items-center justify-around shadow-sm">
+          <nav className="flex-shrink-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-1 py-1.5 flex items-center justify-around shadow-sm overflow-x-auto no-scrollbar">
             <button
               onClick={() => setPatientScreen('home')}
-              className={`flex flex-col items-center gap-1 p-1 rounded-xl transition-colors ${patientScreen === 'home' ? 'text-sky-600 font-bold' : 'text-slate-400 hover:text-slate-600'
+              className={`flex-1 min-w-0 flex flex-col items-center gap-0.5 p-1 rounded-xl transition-colors ${patientScreen === 'home' ? 'text-sky-600 font-bold' : 'text-slate-400 hover:text-slate-600'
                 }`}
             >
-              <Home className="w-5 h-5" />
-              <span className="text-[10px]">Home</span>
+              <Home className="w-4 sm:w-5 h-4 sm:h-5 flex-shrink-0" />
+              <span className="text-[9px] sm:text-[10px] truncate">Home</span>
             </button>
 
             <button
               onClick={() => setPatientScreen('doctors')}
-              className={`flex flex-col items-center gap-1 p-1 rounded-xl transition-colors ${patientScreen === 'doctors' || patientScreen === 'doctor-detail'
+              className={`flex-1 min-w-0 flex flex-col items-center gap-0.5 p-1 rounded-xl transition-colors ${patientScreen === 'doctors' || patientScreen === 'doctor-detail'
                   ? 'text-sky-600 font-bold'
                   : 'text-slate-400 hover:text-slate-600'
                 }`}
             >
-              <Stethoscope className="w-5 h-5" />
-              <span className="text-[10px]">Doctors</span>
+              <Stethoscope className="w-4 sm:w-5 h-4 sm:h-5 flex-shrink-0" />
+              <span className="text-[9px] sm:text-[10px] truncate">Doctors</span>
             </button>
 
             <button
               onClick={() => setPatientScreen('appointments')}
-              className={`relative flex flex-col items-center gap-1 p-1 rounded-xl transition-colors ${patientScreen === 'appointments' || patientScreen === 'telehealth'
+              className={`flex-1 min-w-0 relative flex flex-col items-center gap-0.5 p-1 rounded-xl transition-colors ${patientScreen === 'appointments' || patientScreen === 'telehealth'
                   ? 'text-sky-600 font-bold'
                   : 'text-slate-400 hover:text-slate-600'
                 }`}
             >
-              <Calendar className="w-5 h-5" />
-              <span className="text-[10px]">Visits</span>
+              <Calendar className="w-4 sm:w-5 h-4 sm:h-5 flex-shrink-0" />
+              <span className="text-[9px] sm:text-[10px] truncate">Visits</span>
               {confirmedCount > 0 && (
-                <span className="absolute top-0 right-1 w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="absolute top-0 right-2 w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               )}
             </button>
 
             <button
               id="nav-emergency"
               onClick={() => setPatientScreen('emergency')}
-              className={`relative flex flex-col items-center gap-1 p-1 rounded-xl transition-colors ${patientScreen === 'emergency' || patientScreen === 'blood-bank'
+              className={`flex-1 min-w-0 relative flex flex-col items-center gap-0.5 p-1 rounded-xl transition-colors ${patientScreen === 'emergency' || patientScreen === 'blood-bank'
                   ? 'text-rose-600 font-bold'
                   : 'text-slate-400 hover:text-rose-600'
                 }`}
             >
               <div className="relative">
-                <Siren className="w-5 h-5" />
+                <Siren className="w-4 sm:w-5 h-4 sm:h-5 flex-shrink-0" />
                 <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
               </div>
-              <span className="text-[10px]">Emergency</span>
+              <span className="text-[9px] sm:text-[10px] truncate">Emergency</span>
             </button>
 
             <button
               onClick={() => setPatientScreen('lab-radiology')}
-              className={`flex flex-col items-center gap-1 p-1 rounded-xl transition-colors ${patientScreen === 'lab-radiology' ? 'text-sky-600 font-bold' : 'text-slate-400 hover:text-slate-600'
+              className={`flex-1 min-w-0 flex flex-col items-center gap-0.5 p-1 rounded-xl transition-colors ${patientScreen === 'lab-radiology' ? 'text-sky-600 font-bold' : 'text-slate-400 hover:text-slate-600'
                 }`}
             >
-              <FlaskConical className="w-5 h-5" />
-              <span className="text-[10px]">Labs</span>
+              <FlaskConical className="w-4 sm:w-5 h-4 sm:h-5 flex-shrink-0" />
+              <span className="text-[9px] sm:text-[10px] truncate">Labs</span>
             </button>
 
             <button
               onClick={() => setPatientScreen('pharmacy')}
-              className={`flex flex-col items-center gap-1 p-1 rounded-xl transition-colors ${patientScreen === 'pharmacy' ? 'text-sky-600 font-bold' : 'text-slate-400 hover:text-slate-600'
+              className={`flex-1 min-w-0 flex flex-col items-center gap-0.5 p-1 rounded-xl transition-colors ${patientScreen === 'pharmacy' ? 'text-sky-600 font-bold' : 'text-slate-400 hover:text-slate-600'
                 }`}
             >
-              <Pill className="w-5 h-5" />
-              <span className="text-[10px]">Pharmacy</span>
+              <Pill className="w-4 sm:w-5 h-4 sm:h-5 flex-shrink-0" />
+              <span className="text-[9px] sm:text-[10px] truncate">Pharmacy</span>
             </button>
 
             <button
               onClick={() => setPatientScreen('records')}
-              className={`flex flex-col items-center gap-1 p-1 rounded-xl transition-colors ${patientScreen === 'records' ? 'text-sky-600 font-bold' : 'text-slate-400 hover:text-slate-600'
+              className={`flex-1 min-w-0 flex flex-col items-center gap-0.5 p-1 rounded-xl transition-colors ${patientScreen === 'records' ? 'text-sky-600 font-bold' : 'text-slate-400 hover:text-slate-600'
                 }`}
             >
-              <FileText className="w-5 h-5" />
-              <span className="text-[10px]">Records</span>
+              <FileText className="w-4 sm:w-5 h-4 sm:h-5 flex-shrink-0" />
+              <span className="text-[9px] sm:text-[10px] truncate">Records</span>
             </button>
           </nav>
         </>
@@ -271,11 +271,11 @@ export const PatientApp: React.FC = () => {
 
   if (patientViewMode === 'mobile-frame') {
     return (
-      <div className="h-[calc(100vh-64px)] w-full flex flex-col items-center justify-center bg-slate-200/50 p-2 sm:p-3 overflow-hidden select-none">
+      <div className="h-[calc(100vh-64px)] w-full flex flex-col items-center justify-center bg-slate-100 sm:bg-slate-200/50 p-0 sm:p-3 overflow-hidden select-none">
 
-        {/* Device frame container - STATIC, fits inside window without outer page scrolling */}
-        <div className="w-full max-w-[410px] h-full max-h-[760px] rounded-[48px] bg-slate-900 p-2.5 sm:p-3 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)] border-4 border-slate-800 flex flex-col flex-shrink-0">
-          <div className="w-full h-full rounded-[38px] overflow-hidden bg-slate-50 border border-slate-700/40 relative flex flex-col">
+        {/* Device frame container - Seamless edge-to-edge on small mobile, framed simulator on tablet/desktop */}
+        <div className="w-full h-full sm:max-w-[410px] sm:max-h-[760px] sm:rounded-[48px] sm:bg-slate-900 sm:p-2.5 sm:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)] sm:border-4 sm:border-slate-800 flex flex-col flex-shrink-0">
+          <div className="w-full h-full sm:rounded-[38px] overflow-hidden bg-slate-50 sm:border sm:border-slate-700/40 relative flex flex-col">
             {content}
           </div>
         </div>

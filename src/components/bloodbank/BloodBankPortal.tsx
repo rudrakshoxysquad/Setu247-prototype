@@ -1353,59 +1353,68 @@ export const BloodBankPortal: React.FC = () => {
           {/* ====================================================== */}
           {/* SIDEBAR NAVIGATION */}
           {/* ====================================================== */}
-          <aside className={`bg-white border-r border-slate-200 flex flex-col transition-all duration-300 ${
-            sidebarCollapsed ? 'w-16' : 'w-64'
+          <aside className={`w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200 flex flex-col transition-all duration-300 ${
+            sidebarCollapsed ? 'md:w-16' : 'md:w-64'
           }`}>
             {/* Blood Bank Identity Header */}
-            <div className="p-4 border-b border-slate-200 flex items-center justify-between">
-              {!sidebarCollapsed && (
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-rose-600 to-red-600 flex items-center justify-center text-white shadow-md shadow-rose-500/20 flex-shrink-0">
-                    <Droplet className="w-5 h-5 fill-white/20" />
-                  </div>
-                  <div className="overflow-hidden">
-                    <h2 className="text-sm font-extrabold text-slate-900 truncate">Prancura Central BB</h2>
-                    <p className="text-[10px] text-slate-500 font-mono">DL-BB-2022-0994</p>
-                  </div>
+            <div className="p-3 sm:p-4 border-b border-slate-200 flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-rose-600 to-red-600 flex items-center justify-center text-white shadow-md shadow-rose-500/20 flex-shrink-0">
+                  <Droplet className="w-4 h-4 sm:w-5 sm:h-5 fill-white/20" />
                 </div>
-              )}
+                <div className="overflow-hidden">
+                  <h2 className="text-xs sm:text-sm font-extrabold text-slate-900 truncate">Prancura Central BB</h2>
+                  <p className="text-[9px] sm:text-[10px] text-slate-500 font-mono">DL-BB-2022-0994</p>
+                </div>
+              </div>
+
+              {/* Mobile Logout Button */}
+              <button
+                onClick={handleLogout}
+                className="md:hidden p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
+                title="Sign Out"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+
+              {/* Desktop Sidebar Collapse Toggle */}
               <button
                 onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+                className="hidden md:flex p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
                 title={sidebarCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
               >
                 <ChevronLeft className={`w-4 h-4 transition-transform ${sidebarCollapsed ? 'rotate-180' : ''}`} />
               </button>
             </div>
 
-            {/* Navigation Menu */}
-            <nav className="p-2 space-y-1 flex-1 overflow-y-auto text-xs font-semibold">
+            {/* Navigation Menu - Swipeable on mobile (< md), vertical on desktop */}
+            <nav className="p-2 flex md:flex-col gap-1 overflow-x-auto no-scrollbar flex-1 md:overflow-y-auto text-xs font-semibold">
               <button
                 onClick={() => setActiveTab('dashboard')}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all cursor-pointer ${
+                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                   activeTab === 'dashboard'
                     ? 'bg-rose-600 text-white shadow-sm'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
                 }`}
               >
                 <Activity className="w-4 h-4 flex-shrink-0" />
-                {!sidebarCollapsed && <span>Dashboard Overview</span>}
+                <span>Dashboard</span>
               </button>
 
               <button
                 onClick={() => setActiveTab('urgent-requests')}
-                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition-all cursor-pointer ${
+                className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                   activeTab === 'urgent-requests'
                     ? 'bg-rose-600 text-white shadow-sm'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
                 }`}
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 sm:gap-3">
                   <Flame className="w-4 h-4 flex-shrink-0 text-amber-300" />
-                  {!sidebarCollapsed && <span>Urgent Blood Requests</span>}
+                  <span>Urgent Requests</span>
                 </div>
-                {!sidebarCollapsed && stats.criticalRequests > 0 && (
-                  <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-white text-rose-700">
+                {stats.criticalRequests > 0 && (
+                  <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-white text-rose-700 ml-1 flex-shrink-0">
                     {stats.criticalRequests}
                   </span>
                 )}
@@ -1413,35 +1422,33 @@ export const BloodBankPortal: React.FC = () => {
 
               <button
                 onClick={() => setActiveTab('all-requests')}
-                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition-all cursor-pointer ${
+                className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                   activeTab === 'all-requests'
                     ? 'bg-rose-600 text-white shadow-sm'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
                 }`}
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 sm:gap-3">
                   <FileText className="w-4 h-4 flex-shrink-0" />
-                  {!sidebarCollapsed && <span>All Requisitions</span>}
+                  <span>All Requisitions</span>
                 </div>
-                {!sidebarCollapsed && (
-                  <span className="text-[11px] font-mono text-slate-400">{requests.length}</span>
-                )}
+                <span className="text-[11px] font-mono text-slate-400 ml-1 flex-shrink-0">{requests.length}</span>
               </button>
 
               <button
                 onClick={() => setActiveTab('inventory')}
-                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition-all cursor-pointer ${
+                className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                   activeTab === 'inventory'
                     ? 'bg-rose-600 text-white shadow-sm'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
                 }`}
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 sm:gap-3">
                   <Boxes className="w-4 h-4 flex-shrink-0" />
-                  {!sidebarCollapsed && <span>Blood Inventory</span>}
+                  <span>Blood Inventory</span>
                 </div>
-                {!sidebarCollapsed && stats.lowStockCount > 0 && (
-                  <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
+                {stats.lowStockCount > 0 && (
+                  <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 ml-1 flex-shrink-0">
                     {stats.lowStockCount} Low
                   </span>
                 )}
@@ -1449,108 +1456,106 @@ export const BloodBankPortal: React.FC = () => {
 
               <button
                 onClick={() => setActiveTab('institutions')}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all cursor-pointer ${
+                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                   activeTab === 'institutions'
                     ? 'bg-rose-600 text-white shadow-sm'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
                 }`}
               >
                 <Building2 className="w-4 h-4 flex-shrink-0" />
-                {!sidebarCollapsed && <span>Accredited Hospitals</span>}
+                <span>Accredited Hospitals</span>
               </button>
 
               <button
                 onClick={() => setActiveTab('doctors')}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all cursor-pointer ${
+                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                   activeTab === 'doctors'
                     ? 'bg-rose-600 text-white shadow-sm'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
                 }`}
               >
                 <Stethoscope className="w-4 h-4 flex-shrink-0" />
-                {!sidebarCollapsed && <span>Requesting Doctors</span>}
+                <span>Requesting Doctors</span>
               </button>
 
               <button
                 onClick={() => setActiveTab('dispatch')}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all cursor-pointer ${
+                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                   activeTab === 'dispatch'
                     ? 'bg-rose-600 text-white shadow-sm'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
                 }`}
               >
                 <Truck className="w-4 h-4 flex-shrink-0" />
-                {!sidebarCollapsed && <span>Dispatch & Transport</span>}
+                <span>Dispatch & Transport</span>
               </button>
 
               <button
                 onClick={() => setActiveTab('geo-map')}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all cursor-pointer ${
+                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                   activeTab === 'geo-map'
                     ? 'bg-rose-600 text-white shadow-sm'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
                 }`}
               >
                 <MapPin className="w-4 h-4 flex-shrink-0" />
-                {!sidebarCollapsed && <span>Geographic Map</span>}
+                <span>Geographic Map</span>
               </button>
 
               <button
                 onClick={() => setActiveTab('notifications')}
-                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition-all cursor-pointer ${
+                className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                   activeTab === 'notifications'
                     ? 'bg-rose-600 text-white shadow-sm'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
                 }`}
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 sm:gap-3">
                   <ShieldAlert className="w-4 h-4 flex-shrink-0" />
-                  {!sidebarCollapsed && <span>Emergency Alerts</span>}
+                  <span>Emergency Alerts</span>
                 </div>
-                {!sidebarCollapsed && (
-                  <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
-                )}
+                <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping ml-1 flex-shrink-0" />
               </button>
 
               <button
                 onClick={() => setActiveTab('analytics')}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all cursor-pointer ${
+                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                   activeTab === 'analytics'
                     ? 'bg-rose-600 text-white shadow-sm'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
                 }`}
               >
                 <BarChart2 className="w-4 h-4 flex-shrink-0" />
-                {!sidebarCollapsed && <span>Reports & Analytics</span>}
+                <span>Reports & Analytics</span>
               </button>
 
               <button
                 onClick={() => setActiveTab('audit-logs')}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all cursor-pointer ${
+                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                   activeTab === 'audit-logs'
                     ? 'bg-rose-600 text-white shadow-sm'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
                 }`}
               >
                 <CheckSquare className="w-4 h-4 flex-shrink-0" />
-                {!sidebarCollapsed && <span>Audit & Compliance Log</span>}
+                <span>Audit Log</span>
               </button>
 
               <button
                 onClick={() => setActiveTab('profile')}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all cursor-pointer ${
+                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                   activeTab === 'profile'
                     ? 'bg-rose-600 text-white shadow-sm'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
                 }`}
               >
                 <Award className="w-4 h-4 flex-shrink-0" />
-                {!sidebarCollapsed && <span>Depot Profile & Certs</span>}
+                <span>Depot Profile</span>
               </button>
             </nav>
 
-            {/* Operator Info & Logout */}
-            <div className="p-3 border-t border-slate-200">
+            {/* Operator Info & Logout (Desktop) */}
+            <div className="hidden md:block p-3 border-t border-slate-200">
               {!sidebarCollapsed ? (
                 <div className="space-y-2">
                   <div className="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-200">

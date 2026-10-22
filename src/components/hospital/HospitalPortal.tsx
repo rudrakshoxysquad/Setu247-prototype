@@ -874,25 +874,25 @@ export const HospitalPortal: React.FC = () => {
       </header>
 
       {/* Main Container with Sidebar + Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-1 flex flex-col md:flex-row gap-6">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 w-full flex-1 flex flex-col md:flex-row gap-4 sm:gap-6">
         
         {/* ======================================================== */}
         {/* SIDEBAR NAVIGATION */}
         {/* ======================================================== */}
-        <aside className="w-full md:w-64 flex-shrink-0 space-y-4">
+        <aside className="w-full md:w-64 flex-shrink-0 space-y-3 sm:space-y-4">
           
           {/* Staff Quick Profile Card */}
-          <div className="bg-white rounded-3xl p-4 border border-slate-200 shadow-xs space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-teal-600 to-cyan-600 text-white font-bold flex items-center justify-center text-sm shadow-xs">
+          <div className="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-4 border border-slate-200 shadow-xs space-y-2 sm:space-y-3">
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-tr from-teal-600 to-cyan-600 text-white font-bold flex items-center justify-center text-xs sm:text-sm shadow-xs flex-shrink-0">
                 RS
               </div>
               <div className="overflow-hidden">
-                <h3 className="font-extrabold text-sm text-slate-900 truncate">{hospitalProfile.staffName}</h3>
-                <p className="text-[11px] text-slate-500 font-mono">{hospitalProfile.staffId}</p>
+                <h3 className="font-extrabold text-xs sm:text-sm text-slate-900 truncate">{hospitalProfile.staffName}</h3>
+                <p className="text-[10px] sm:text-[11px] text-slate-500 font-mono">{hospitalProfile.staffId}</p>
               </div>
             </div>
-            <div className="p-2.5 rounded-2xl bg-slate-50 border border-slate-100 text-[11px] space-y-1">
+            <div className="p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-100 text-[10px] sm:text-[11px] space-y-1">
               <div className="flex justify-between">
                 <span className="text-slate-400">Hospital ID:</span>
                 <span className="font-mono font-bold text-slate-700">{hospitalProfile.hospitalId}</span>
@@ -904,37 +904,37 @@ export const HospitalPortal: React.FC = () => {
             </div>
           </div>
 
-          {/* Nav List */}
-          <nav className="bg-white rounded-3xl p-2.5 border border-slate-200 shadow-xs space-y-1 text-xs font-semibold">
+          {/* Nav List - Swipeable on Mobile (< md), Vertical on Desktop */}
+          <nav className="bg-white rounded-2xl sm:rounded-3xl p-1.5 sm:p-2.5 border border-slate-200 shadow-xs flex md:flex-col gap-1 overflow-x-auto no-scrollbar text-xs font-semibold">
             
             <button
               onClick={() => setActiveNavTab('dashboard')}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition-all cursor-pointer ${
+              className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                 activeNavTab === 'dashboard'
                   ? 'bg-teal-600 text-white font-bold shadow-xs'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
-              <div className="flex items-center gap-2.5">
-                <Activity className="w-4 h-4" />
+              <div className="flex items-center gap-2 sm:gap-2.5">
+                <Activity className="w-4 h-4 flex-shrink-0" />
                 <span>Dashboard Overview</span>
               </div>
             </button>
 
             <button
               onClick={() => setActiveNavTab('verify-otp')}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition-all cursor-pointer ${
+              className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                 activeNavTab === 'verify-otp'
                   ? 'bg-teal-600 text-white font-bold shadow-xs'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
-              <div className="flex items-center gap-2.5">
-                <KeyRound className="w-4 h-4" />
+              <div className="flex items-center gap-2 sm:gap-2.5">
+                <KeyRound className="w-4 h-4 flex-shrink-0" />
                 <span>Patient Verification (OTP)</span>
               </div>
               {otpSent && !isUnlocked && (
-                <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
+                <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping ml-1 flex-shrink-0" />
               )}
             </button>
 
@@ -947,7 +947,7 @@ export const HospitalPortal: React.FC = () => {
                   setActiveNavTab('patient-ehr');
                 }
               }}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition-all cursor-pointer ${
+              className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                 activeNavTab === 'patient-ehr'
                   ? 'bg-teal-600 text-white font-bold shadow-xs'
                   : isUnlocked
@@ -955,114 +955,114 @@ export const HospitalPortal: React.FC = () => {
                   : 'text-slate-400 hover:bg-slate-50'
               }`}
             >
-              <div className="flex items-center gap-2.5">
-                <FileText className="w-4 h-4" />
+              <div className="flex items-center gap-2 sm:gap-2.5">
+                <FileText className="w-4 h-4 flex-shrink-0" />
                 <span>Active Patient EHR</span>
               </div>
               {isUnlocked && (
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span className="w-2 h-2 rounded-full bg-emerald-500 ml-1 flex-shrink-0" />
               )}
             </button>
 
             <button
               onClick={() => setActiveNavTab('recent-patients')}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition-all cursor-pointer ${
+              className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                 activeNavTab === 'recent-patients'
                   ? 'bg-teal-600 text-white font-bold shadow-xs'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
-              <div className="flex items-center gap-2.5">
-                <Users className="w-4 h-4" />
+              <div className="flex items-center gap-2 sm:gap-2.5">
+                <Users className="w-4 h-4 flex-shrink-0" />
                 <span>Recent Patients</span>
               </div>
-              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-600">3</span>
+              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-600 ml-1 flex-shrink-0">3</span>
             </button>
 
             <button
               onClick={() => setActiveNavTab('lab-directory')}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition-all cursor-pointer ${
+              className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                 activeNavTab === 'lab-directory'
                   ? 'bg-teal-600 text-white font-bold shadow-xs'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
-              <div className="flex items-center gap-2.5">
-                <FlaskConical className="w-4 h-4" />
+              <div className="flex items-center gap-2 sm:gap-2.5">
+                <FlaskConical className="w-4 h-4 flex-shrink-0" />
                 <span>Laboratory Directory</span>
               </div>
-              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-600">{labReports.length}</span>
+              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-600 ml-1 flex-shrink-0">{labReports.length}</span>
             </button>
 
             <button
               onClick={() => setActiveNavTab('prescriptions-dir')}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition-all cursor-pointer ${
+              className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                 activeNavTab === 'prescriptions-dir'
                   ? 'bg-teal-600 text-white font-bold shadow-xs'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
-              <div className="flex items-center gap-2.5">
-                <Pill className="w-4 h-4" />
+              <div className="flex items-center gap-2 sm:gap-2.5">
+                <Pill className="w-4 h-4 flex-shrink-0" />
                 <span>Prescriptions Directory</span>
               </div>
-              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-600">{prescriptions.length}</span>
+              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-600 ml-1 flex-shrink-0">{prescriptions.length}</span>
             </button>
 
             <button
               onClick={() => setActiveNavTab('timeline')}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition-all cursor-pointer ${
+              className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                 activeNavTab === 'timeline'
                   ? 'bg-teal-600 text-white font-bold shadow-xs'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
-              <div className="flex items-center gap-2.5">
-                <History className="w-4 h-4" />
+              <div className="flex items-center gap-2 sm:gap-2.5">
+                <History className="w-4 h-4 flex-shrink-0" />
                 <span>Medical Timeline</span>
               </div>
             </button>
 
             <button
               onClick={() => setActiveNavTab('add-record')}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition-all cursor-pointer ${
+              className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                 activeNavTab === 'add-record'
                   ? 'bg-teal-600 text-white font-bold shadow-xs'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
-              <div className="flex items-center gap-2.5">
-                <FilePlus2 className="w-4 h-4" />
-                <span>Add New Medical Record</span>
+              <div className="flex items-center gap-2 sm:gap-2.5">
+                <FilePlus2 className="w-4 h-4 flex-shrink-0" />
+                <span>Add Record</span>
               </div>
-              <span className="w-1.5 h-1.5 rounded-full bg-teal-500" />
+              <span className="w-1.5 h-1.5 rounded-full bg-teal-500 ml-1 flex-shrink-0" />
             </button>
 
             <button
               onClick={() => setActiveNavTab('audit-log')}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition-all cursor-pointer ${
+              className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                 activeNavTab === 'audit-log'
                   ? 'bg-teal-600 text-white font-bold shadow-xs'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
-              <div className="flex items-center gap-2.5">
-                <ShieldAlert className="w-4 h-4" />
-                <span>Audit &amp; Compliance Log</span>
+              <div className="flex items-center gap-2 sm:gap-2.5">
+                <ShieldAlert className="w-4 h-4 flex-shrink-0" />
+                <span>Compliance Log</span>
               </div>
             </button>
 
             <button
               onClick={() => setActiveNavTab('profile-certs')}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition-all cursor-pointer ${
+              className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                 activeNavTab === 'profile-certs'
                   ? 'bg-teal-600 text-white font-bold shadow-xs'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
-              <div className="flex items-center gap-2.5">
-                <Hospital className="w-4 h-4" />
-                <span>Hospital Profile &amp; Certs</span>
+              <div className="flex items-center gap-2 sm:gap-2.5">
+                <Hospital className="w-4 h-4 flex-shrink-0" />
+                <span>Hospital Profile</span>
               </div>
             </button>
 
