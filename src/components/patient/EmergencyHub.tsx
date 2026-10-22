@@ -26,7 +26,8 @@ import {
   Check, 
   ChevronRight,
   Sparkles,
-  Info
+  Info,
+  Ban
 } from 'lucide-react';
 import { MOCK_BLOOD_BANKS, MOCK_BLOOD_DONORS, MOCK_EQUIPMENTS } from '../../mock/mockData';
 import { MedicalEquipment } from '../../types';
@@ -56,10 +57,14 @@ export const EmergencyHub: React.FC<EmergencyHubProps> = ({ initialTab = 'ambula
   const [hospital, setHospital] = useState('Apollo Emergency Trauma Center (2.1 km)');
   const [location] = useState('12th Main, 100ft Road, Indiranagar, Bengaluru');
 
-  // Blood Need State
+  // Blood Need State (Statutory Hospital Reference Required - Clinics Prohibited)
   const [selectedGroup, setSelectedGroup] = useState<string>('O+');
   const [requestedUnits, setRequestedUnits] = useState<number>(2);
-  const [bloodHospital, setBloodHospital] = useState<string>('Apollo Hospital Blood Bank & ICU');
+  const [bloodHospital, setBloodHospital] = useState<string>('Apollo Multispecialty Hospital & ICU');
+  const [bloodIpdNumber, setBloodIpdNumber] = useState<string>('IPD-APOLLO-2026-9182');
+  const [bloodDoctorName, setBloodDoctorName] = useState<string>('Dr. Vikram Anand');
+  const [bloodDoctorReg, setBloodDoctorReg] = useState<string>('MCI-DL-2012-4091');
+  const [bloodSlipVerified, setBloodSlipVerified] = useState<boolean>(true);
   const [urgentReason, setUrgentReason] = useState<string>('Emergency Surgery / Trauma');
 
   // Donate State
@@ -103,8 +108,8 @@ export const EmergencyHub: React.FC<EmergencyHubProps> = ({ initialTab = 'ambula
   };
 
   const handleBroadcastBlood = () => {
-    createBloodRequest(selectedGroup, requestedUnits, bloodHospital);
-    showToast('warning', 'Emergency Blood Request Broadcasted', `Notified certified blood banks and ${filteredDonors.length} nearby ${selectedGroup} donors.`);
+    createBloodRequest(selectedGroup, requestedUnits, `${bloodHospital} (Ref: ${bloodIpdNumber}, Dr. ${bloodDoctorName})`);
+    showToast('warning', 'Hospital-Referred Blood Requisition Broadcasted', `Patient requisition authenticated under ${bloodHospital} reference (${bloodIpdNumber}). Verified blood banks notified.`);
   };
 
   const handlePledgeDonation = () => {
@@ -522,7 +527,7 @@ export const EmergencyHub: React.FC<EmergencyHubProps> = ({ initialTab = 'ambula
         <div className="space-y-4">
           
           {/* Blood Broadcast Card */}
-          <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-card space-y-3">
+          <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-card space-y-3.5">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
@@ -531,8 +536,21 @@ export const EmergencyHub: React.FC<EmergencyHubProps> = ({ initialTab = 'ambula
                 <p className="text-[11px] text-slate-500">Notifies verified blood banks & registered volunteer donors</p>
               </div>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-50 text-red-700 border border-red-200">
-                Urgent Priority
+                Hospital-Referred Request
               </span>
+            </div>
+
+            {/* Regulatory Protocol Banner: Clinics Strictly Prohibited */}
+            <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-2.5 text-amber-950">
+              <Ban className="w-4 h-4 text-rose-600 flex-shrink-0 mt-0.5" />
+              <div className="text-[11px] space-y-0.5">
+                <p className="font-bold text-amber-900">
+                  Regulatory Mandate: Clinics Cannot Request Blood
+                </p>
+                <p className="text-amber-800 leading-relaxed text-[10px]">
+                  Under National Blood Transfusion Council (NBTC) regulations, standalone clinics are prohibited from requesting blood. Only accredited hospitals can request blood directly for admitted patients, and patients can request blood with a verified hospital reference.
+                </p>
+              </div>
             </div>
 
             {/* Blood Group Select Chips */}
@@ -545,7 +563,7 @@ export const EmergencyHub: React.FC<EmergencyHubProps> = ({ initialTab = 'ambula
                   <button
                     key={bg}
                     onClick={() => setSelectedGroup(bg)}
-                    className={`py-2 rounded-xl text-xs font-bold transition-all ${
+                    className={`py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                       selectedGroup === bg
                         ? 'bg-red-600 text-white shadow-xs scale-105'
                         : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -566,7 +584,7 @@ export const EmergencyHub: React.FC<EmergencyHubProps> = ({ initialTab = 'ambula
                 <div className="flex items-center gap-2">
                   <button 
                     onClick={() => setRequestedUnits(Math.max(1, requestedUnits - 1))}
-                    className="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 font-bold hover:bg-slate-200"
+                    className="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 font-bold hover:bg-slate-200 cursor-pointer"
                   >
                     -
                   </button>
@@ -575,7 +593,7 @@ export const EmergencyHub: React.FC<EmergencyHubProps> = ({ initialTab = 'ambula
                   </span>
                   <button 
                     onClick={() => setRequestedUnits(Math.min(6, requestedUnits + 1))}
-                    className="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 font-bold hover:bg-slate-200"
+                    className="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 font-bold hover:bg-slate-200 cursor-pointer"
                   >
                     +
                   </button>
@@ -584,7 +602,7 @@ export const EmergencyHub: React.FC<EmergencyHubProps> = ({ initialTab = 'ambula
 
               <div>
                 <label className="block text-[11px] font-semibold text-slate-700 mb-1">
-                  Clinical Reason
+                  Clinical Indication
                 </label>
                 <select
                   value={urgentReason}
@@ -599,27 +617,87 @@ export const EmergencyHub: React.FC<EmergencyHubProps> = ({ initialTab = 'ambula
               </div>
             </div>
 
-            {/* Hospital Input */}
-            <div>
-              <label className="block text-[11px] font-semibold text-slate-700 mb-1">
-                Hospital & Ward Destination
+            {/* MANDATORY HOSPITAL REFERENCE DOSSIER */}
+            <div className="p-3.5 rounded-xl bg-purple-50/70 border border-purple-200 space-y-2.5">
+              <div className="flex items-center gap-1.5">
+                <Building2 className="w-3.5 h-3.5 text-purple-700" />
+                <span className="text-[10px] font-bold text-purple-950 uppercase tracking-wider">
+                  Mandatory Treating Hospital Reference
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block text-[10px] font-semibold text-slate-700 mb-1">
+                    Admitting Hospital & Ward
+                  </label>
+                  <input
+                    type="text"
+                    value={bloodHospital}
+                    onChange={(e) => setBloodHospital(e.target.value)}
+                    placeholder="e.g. Apollo Multispecialty Hospital, ICU Bed 4"
+                    className="w-full p-2 rounded-lg border border-purple-200 bg-white text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500/30 font-medium"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[10px] font-semibold text-slate-700 mb-1">
+                    Inpatient / IPD Case File No.
+                  </label>
+                  <input
+                    type="text"
+                    value={bloodIpdNumber}
+                    onChange={(e) => setBloodIpdNumber(e.target.value)}
+                    placeholder="e.g. IPD-APOLLO-2026-9182"
+                    className="w-full p-2 rounded-lg border border-purple-200 bg-white text-xs font-mono font-bold text-purple-950 focus:outline-none focus:ring-2 focus:ring-purple-500/30"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[10px] font-semibold text-slate-700 mb-1">
+                    Treating Doctor / Surgeon
+                  </label>
+                  <input
+                    type="text"
+                    value={bloodDoctorName}
+                    onChange={(e) => setBloodDoctorName(e.target.value)}
+                    placeholder="e.g. Dr. Vikram Anand"
+                    className="w-full p-2 rounded-lg border border-purple-200 bg-white text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500/30 font-semibold"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[10px] font-semibold text-slate-700 mb-1">
+                    Doctor Medical Council Reg No.
+                  </label>
+                  <input
+                    type="text"
+                    value={bloodDoctorReg}
+                    onChange={(e) => setBloodDoctorReg(e.target.value)}
+                    placeholder="e.g. MCI-DL-2012-4091"
+                    className="w-full p-2 rounded-lg border border-purple-200 bg-white text-xs font-mono text-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-500/30"
+                  />
+                </div>
+              </div>
+
+              <label className="flex items-center gap-2 text-[11px] font-medium text-purple-950 pt-1 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={bloodSlipVerified}
+                  onChange={(e) => setBloodSlipVerified(e.target.checked)}
+                  className="rounded text-purple-600 focus:ring-purple-500 w-3.5 h-3.5 cursor-pointer"
+                />
+                <span>I have an official signed & stamped blood requisition slip from the treating hospital</span>
               </label>
-              <input
-                type="text"
-                value={bloodHospital}
-                onChange={(e) => setBloodHospital(e.target.value)}
-                placeholder="Enter hospital name & ICU/Ward number"
-                className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-red-500/30"
-              />
             </div>
 
             <button
               id="btn-broadcast-blood-need"
               onClick={handleBroadcastBlood}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-bold text-xs shadow-xs flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-bold text-xs shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-[0.99]"
             >
               <Send className="w-4 h-4" />
-              <span>Broadcast Emergency Blood Need ({selectedGroup})</span>
+              <span>Broadcast Emergency Blood Need ({selectedGroup}) with Hospital Reference</span>
             </button>
           </div>
 

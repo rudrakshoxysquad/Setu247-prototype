@@ -431,8 +431,21 @@ export interface BloodRequestTimelineEvent {
   note: string;
 }
 
+export interface BloodRequestHospitalRef {
+  hospitalName: string;
+  hospitalAddress?: string;
+  department?: string;
+  ipdOrCaseNumber: string;
+  doctorName: string;
+  doctorRegistration: string;
+  doctorContact?: string;
+  prescriptionVerified: boolean;
+  referenceNotes?: string;
+}
+
 export interface BloodRequest {
   id: string;
+  requesterType: 'Hospital' | 'Patient (Hospital Referred)';
   priority: BloodRequestPriority;
   hospitalId: string;
   hospitalName: string;
@@ -461,7 +474,10 @@ export interface BloodRequest {
     abhaMasked: string;
     crossmatchStatus: 'Pending' | 'Compatible' | 'In Process' | 'Emergency Uncrossmatched';
     antibodyScreen: 'Negative' | 'Positive' | 'Not Performed';
+    attendantName?: string;
+    attendantContact?: string;
   };
+  hospitalReference?: BloodRequestHospitalRef;
   specialRequirements?: string[];
   timeline: BloodRequestTimelineEvent[];
   dispatchDetails?: {
@@ -494,7 +510,7 @@ export interface BloodInventoryItem {
 export interface BloodBankInstitution {
   id: string;
   name: string;
-  type: 'Hospital' | 'Clinic' | 'Trauma Centre';
+  type: 'Hospital' | 'Trauma Centre';
   location: string;
   distanceKm: number;
   coordinates: { x: number; y: number }; // Simulated percentage on canvas/map
@@ -504,6 +520,7 @@ export interface BloodBankInstitution {
   criticalRequestsCount: number;
   fulfillmentRate: number;
   lastRequestDate: string;
+  accreditationStatus?: string;
 }
 
 export interface BloodBankDoctor {

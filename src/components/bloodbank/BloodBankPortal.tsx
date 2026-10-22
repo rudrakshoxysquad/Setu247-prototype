@@ -51,7 +51,9 @@ import {
   Printer,
   Boxes,
   Send,
-  Timer
+  Timer,
+  Plus,
+  Ban
 } from 'lucide-react';
 import { 
   BloodGroup, 
@@ -105,6 +107,7 @@ const INITIAL_BLOOD_INVENTORY: BloodInventoryItem[] = [
 const INITIAL_BLOOD_REQUESTS: BloodRequest[] = [
   {
     id: 'BLD-REQ-2026-901',
+    requesterType: 'Hospital',
     priority: 'Critical',
     hospitalId: 'hosp-1',
     hospitalName: 'Apollo Multispecialty Hospital',
@@ -136,12 +139,13 @@ const INITIAL_BLOOD_REQUESTS: BloodRequest[] = [
     },
     specialRequirements: ['Leukoreduced', 'Rapid Thawing Not Required', 'Emergency High-Flow Transfusion Line'],
     timeline: [
-      { stage: 'Requisition Submitted', timestamp: '11:45 AM', actor: 'Dr. Vikram Anand (Apollo Trauma OT)', note: 'STAT critical request submitted via Prancura EHR emergency bridge.' },
+      { stage: 'Hospital Requisition Submitted', timestamp: '11:45 AM', actor: 'Dr. Vikram Anand (Apollo Trauma OT)', note: 'STAT critical request submitted via Prancura EHR emergency hospital bridge.' },
       { stage: 'Automated Triaging', timestamp: '11:46 AM', actor: 'System Gateway', note: 'Priority escalated to CRITICAL (<60 min deadline). SMS & Audio alerts triggered.' }
     ]
   },
   {
     id: 'BLD-REQ-2026-902',
+    requesterType: 'Hospital',
     priority: 'Critical',
     hospitalId: 'hosp-2',
     hospitalName: 'Fortis Escorts Heart Institute',
@@ -173,7 +177,7 @@ const INITIAL_BLOOD_REQUESTS: BloodRequest[] = [
     },
     specialRequirements: ['Leukoreduced', 'Irradiated Unit', 'Pre-warmed Cold Box Required'],
     timeline: [
-      { stage: 'Requisition Submitted', timestamp: '10:30 AM', actor: 'Dr. Priya Sharma (CTVS)', note: 'Requisition placed during elective-turned-emergency bypass.' },
+      { stage: 'Hospital Requisition Submitted', timestamp: '10:30 AM', actor: 'Dr. Priya Sharma (CTVS)', note: 'Direct hospital requisition placed during elective-turned-emergency bypass.' },
       { stage: 'Request Accepted', timestamp: '10:35 AM', actor: 'Dr. Devendra Roy (Transfusion Dir)', note: 'Verified 4 units B+ PRBC batch compatibility.' },
       { stage: 'Stock Allocated', timestamp: '10:42 AM', actor: 'Staff Tech A. Verma', note: 'Allocated units #B-PRBC-881, #882, #883, #884 from Cold Room Alpha.' },
       { stage: 'Packed for Dispatch', timestamp: '11:15 AM', actor: 'Cold-Chain Dispatch Desk', note: 'Insulated container verified at 3.6°C with barcoded transport seals.' }
@@ -188,10 +192,11 @@ const INITIAL_BLOOD_REQUESTS: BloodRequest[] = [
   },
   {
     id: 'BLD-REQ-2026-903',
+    requesterType: 'Patient (Hospital Referred)',
     priority: 'Critical',
-    hospitalId: 'hosp-5',
-    hospitalName: 'City Maternity & Surgical Care',
-    hospitalAddress: 'DLF Phase IV, Sector 28, Gurugram',
+    hospitalId: 'hosp-2',
+    hospitalName: 'Fortis Memorial Research Institute',
+    hospitalAddress: 'Sector 44, Gurugram, Haryana',
     department: 'Obstetrics & High-Risk Delivery Room',
     doctorId: 'doc-ananya',
     doctorName: 'Dr. Ananya Roy',
@@ -205,8 +210,8 @@ const INITIAL_BLOOD_REQUESTS: BloodRequest[] = [
     requestedAt: '2026-10-16 11:10 AM',
     requiredBy: '2026-10-16 01:15 PM',
     deadlineMinutesRemaining: 54,
-    clinicalIndication: 'Severe Postpartum Hemorrhage (PPH) following emergency Cesarean section with Uterine Atony. Estimated blood loss > 1800mL. Disseminated Intravascular Coagulation (DIC) risk.',
-    deliveryLocation: 'Labor Room Red Section, Ground Floor',
+    clinicalIndication: 'Severe Postpartum Hemorrhage (PPH) following emergency Cesarean section with Uterine Atony. Estimated blood loss > 1800mL. Disseminated Intravascular Coagulation (DIC) risk. Requisition placed by patient family with verified treating hospital reference slip.',
+    deliveryLocation: 'Labor Room Red Section, Bed OB-04',
     status: 'Partially Fulfilled',
     patientRef: {
       maskedName: 'Po*** Sh****',
@@ -215,16 +220,30 @@ const INITIAL_BLOOD_REQUESTS: BloodRequest[] = [
       bloodGroupConfirmed: 'AB-',
       abhaMasked: '91-3829-****-9102',
       crossmatchStatus: 'In Process',
-      antibodyScreen: 'Negative'
+      antibodyScreen: 'Negative',
+      attendantName: 'Rohit Sharma (Spouse)',
+      attendantContact: '+91 99100 22319'
+    },
+    hospitalReference: {
+      hospitalName: 'Fortis Memorial Research Institute',
+      department: 'Obstetrics & High-Risk Delivery Room',
+      ipdOrCaseNumber: 'IPD-FMRI-2026-8812',
+      doctorName: 'Dr. Ananya Roy',
+      doctorRegistration: 'MCI-HR-2016-7782',
+      doctorContact: '+91 99100 22319',
+      prescriptionVerified: true,
+      referenceNotes: 'Signed hospital requisition form & blood sample tube verified with barcode #BAR-FMRI-9912. Verified by Transfusion Intake Desk.'
     },
     specialRequirements: ['Rapid Thawing Bath 37°C Required', 'Single-Donor Plasma Preferred'],
     timeline: [
-      { stage: 'Requisition Submitted', timestamp: '11:10 AM', actor: 'Dr. Ananya Roy (Obstetrics)', note: 'Urgent PPH call-out.' },
+      { stage: 'Patient Requisition (Hospital Ref) Ingested', timestamp: '11:10 AM', actor: 'Rohit Sharma (Patient Attendant) / Intake Tech', note: 'Patient attendant presented signed hospital requisition slip from Fortis Memorial (IPD-FMRI-2026-8812).' },
+      { stage: 'Hospital Reference Verification', timestamp: '11:14 AM', actor: 'Immunohematology Officer', note: 'Doctor registration MCI-HR-2016-7782 authenticated. Patient hospital admission confirmed.' },
       { stage: 'Partial Allocation', timestamp: '11:22 AM', actor: 'Dr. Devendra Roy', note: '1 Unit AB- FFP allocated. 1 unit awaiting secondary deep freezer check.' }
     ]
   },
   {
     id: 'BLD-REQ-2026-904',
+    requesterType: 'Hospital',
     priority: 'Urgent',
     hospitalId: 'hosp-3',
     hospitalName: 'Max Super Speciality Saket',
@@ -256,12 +275,13 @@ const INITIAL_BLOOD_REQUESTS: BloodRequest[] = [
     },
     specialRequirements: ['Single Donor Apheresis Platelets (SDAP)', 'Irradiated', 'CMV Seronegative'],
     timeline: [
-      { stage: 'Requisition Submitted', timestamp: '09:15 AM', actor: 'Dr. Rajesh Khanna (BMT)', note: 'Planned prophylactic platelet transfusion.' },
+      { stage: 'Hospital Requisition Submitted', timestamp: '09:15 AM', actor: 'Dr. Rajesh Khanna (BMT)', note: 'Direct hospital requisition for planned prophylactic platelet transfusion.' },
       { stage: 'Accepted by Blood Bank', timestamp: '09:40 AM', actor: 'Staff Tech M. Joshi', note: 'Apheresis Unit #SDAP-A-901 and #902 reserved from Flatbed Agitator 1.' }
     ]
   },
   {
     id: 'BLD-REQ-2026-905',
+    requesterType: 'Patient (Hospital Referred)',
     priority: 'Routine',
     hospitalId: 'hosp-4',
     hospitalName: 'AIIMS Trauma & Emergency Centre',
@@ -279,7 +299,7 @@ const INITIAL_BLOOD_REQUESTS: BloodRequest[] = [
     requestedAt: '2026-10-16 08:30 AM',
     requiredBy: '2026-10-16 04:00 PM',
     deadlineMinutesRemaining: 219,
-    clinicalIndication: 'Elective Craniotomy for Right Cerebellopontine Angle Schwannoma Excision. Crossmatched reserve required for elective surgical blood loss coverage.',
+    clinicalIndication: 'Elective Craniotomy for Right Cerebellopontine Angle Schwannoma Excision. Crossmatched reserve required. Patient family submitted requisition with certified AIIMS hospital reference.',
     deliveryLocation: 'Neuro OT-2, 4th Floor',
     status: 'Dispatched',
     patientRef: {
@@ -289,12 +309,24 @@ const INITIAL_BLOOD_REQUESTS: BloodRequest[] = [
       bloodGroupConfirmed: 'O+',
       abhaMasked: '91-1192-****-8842',
       crossmatchStatus: 'Compatible',
-      antibodyScreen: 'Negative'
+      antibodyScreen: 'Negative',
+      attendantName: 'Amit Mehta (Son)',
+      attendantContact: '+91 98112 00331'
+    },
+    hospitalReference: {
+      hospitalName: 'AIIMS Trauma & Emergency Centre',
+      department: 'Neurosurgery & Spine Operating Suite',
+      ipdOrCaseNumber: 'IPD-AIIMS-7729',
+      doctorName: 'Dr. Kunal Singhania',
+      doctorRegistration: 'MCI-DL-2017-8821',
+      doctorContact: '+91 98180 99401',
+      prescriptionVerified: true,
+      referenceNotes: 'Certified AIIMS elective surgery blood requisition letter stamped by Neurosurgery Dept.'
     },
     specialRequirements: ['Standard Leukoreduced PRBC'],
     timeline: [
-      { stage: 'Requisition Submitted', timestamp: '08:30 AM', actor: 'Dr. Kunal Singhania', note: 'Routine elective surgery reserve.' },
-      { stage: 'Stock Allocated', timestamp: '09:00 AM', actor: 'Staff Tech A. Verma', note: '2 Units O+ PRBC allocated.' },
+      { stage: 'Patient Requisition (Hospital Ref) Ingested', timestamp: '08:30 AM', actor: 'Amit Mehta (Patient Attendant)', note: 'Requisition submitted with verified AIIMS hospital reference & signed surgical slip.' },
+      { stage: 'Stock Allocated', timestamp: '09:00 AM', actor: 'Staff Tech A. Verma', note: '2 Units O+ PRBC allocated against crossmatched sample.' },
       { stage: 'Dispatched', timestamp: '11:00 AM', actor: 'Courier Express Dispatch', note: 'Transported via Blood-Courier Van DL-04-C-4410.' }
     ],
     dispatchDetails: {
@@ -307,6 +339,7 @@ const INITIAL_BLOOD_REQUESTS: BloodRequest[] = [
   },
   {
     id: 'BLD-REQ-2026-906',
+    requesterType: 'Hospital',
     priority: 'Routine',
     hospitalId: 'hosp-1',
     hospitalName: 'Apollo Multispecialty Hospital',
@@ -338,7 +371,7 @@ const INITIAL_BLOOD_REQUESTS: BloodRequest[] = [
     },
     specialRequirements: ['Fresh Unit (< 14 days post collection)'],
     timeline: [
-      { stage: 'Requisition Submitted', timestamp: '15 Oct 04:00 PM', actor: 'Dr. Sunil Bansal', note: 'Non-emergency supportive transfusion.' },
+      { stage: 'Hospital Requisition Submitted', timestamp: '15 Oct 04:00 PM', actor: 'Dr. Sunil Bansal', note: 'Direct hospital supportive transfusion requisition.' },
       { stage: 'Allocated & Dispatched', timestamp: '15 Oct 06:30 PM', actor: 'Blood Bank Desk', note: '1 Unit B- PRBC dispatched.' },
       { stage: 'Transfusion Completed', timestamp: '16 Oct 10:15 AM', actor: 'Apollo Staff Nurse M. George', note: 'Transfusion completed with no adverse reaction recorded.' }
     ],
@@ -370,7 +403,8 @@ const CONNECTED_INSTITUTIONS: BloodBankInstitution[] = [
     activeRequestsCount: 2,
     criticalRequestsCount: 1,
     fulfillmentRate: 98.2,
-    lastRequestDate: 'Today, 11:45 AM'
+    lastRequestDate: 'Today, 11:45 AM',
+    accreditationStatus: 'NABH Accredited Tertiary Care'
   },
   {
     id: 'hosp-2',
@@ -381,10 +415,11 @@ const CONNECTED_INSTITUTIONS: BloodBankInstitution[] = [
     coordinates: { x: 60, y: 30 },
     authorizedContact: 'Col. (Dr.) Arvind Bahl',
     contactPhone: '+91 11 4713 5000',
-    activeRequestsCount: 1,
-    criticalRequestsCount: 1,
+    activeRequestsCount: 2,
+    criticalRequestsCount: 2,
     fulfillmentRate: 99.0,
-    lastRequestDate: 'Today, 10:30 AM'
+    lastRequestDate: 'Today, 11:10 AM',
+    accreditationStatus: 'NABH Accredited Cardiac Centre'
   },
   {
     id: 'hosp-3',
@@ -398,7 +433,8 @@ const CONNECTED_INSTITUTIONS: BloodBankInstitution[] = [
     activeRequestsCount: 1,
     criticalRequestsCount: 0,
     fulfillmentRate: 97.5,
-    lastRequestDate: 'Today, 09:15 AM'
+    lastRequestDate: 'Today, 09:15 AM',
+    accreditationStatus: 'JCI & NABH Accredited Hospital'
   },
   {
     id: 'hosp-4',
@@ -412,21 +448,23 @@ const CONNECTED_INSTITUTIONS: BloodBankInstitution[] = [
     activeRequestsCount: 1,
     criticalRequestsCount: 0,
     fulfillmentRate: 95.8,
-    lastRequestDate: 'Today, 08:30 AM'
+    lastRequestDate: 'Today, 08:30 AM',
+    accreditationStatus: 'Apex Government Trauma Centre'
   },
   {
     id: 'hosp-5',
-    name: 'City Maternity & Surgical Care',
-    type: 'Clinic',
-    location: 'DLF Phase IV, Gurugram',
+    name: 'Medanta The Medicity Hospital',
+    type: 'Hospital',
+    location: 'CH Bakhtawar Singh Rd, Sector 38, Gurugram',
     distanceKm: 18.5,
     coordinates: { x: 80, y: 75 },
-    authorizedContact: 'Dr. Ananya Roy (Director)',
-    contactPhone: '+91 124 402 9911',
+    authorizedContact: 'Dr. Yatin Mehta (Director, Critical Care)',
+    contactPhone: '+91 124 414 1414',
     activeRequestsCount: 1,
-    criticalRequestsCount: 1,
-    fulfillmentRate: 92.4,
-    lastRequestDate: 'Today, 11:10 AM'
+    criticalRequestsCount: 0,
+    fulfillmentRate: 98.4,
+    lastRequestDate: 'Today, 11:10 AM',
+    accreditationStatus: 'NABH & NABL Multi-Organ Centre'
   }
 ];
 
@@ -436,7 +474,7 @@ const CONNECTED_INSTITUTIONS: BloodBankInstitution[] = [
 const CONNECTED_DOCTORS: BloodBankDoctor[] = [
   { id: 'doc-vikram', name: 'Dr. Vikram Anand', hospitalName: 'Apollo Multispecialty Hospital', department: 'Trauma & Orthopedic Surgery', specialty: 'MS (Ortho), FNB Trauma', registrationNumber: 'MCI-DL-2012-4091', contactPhone: '+91 98111 88201', activeRequestsCount: 1 },
   { id: 'doc-priya', name: 'Dr. Priya Sharma', hospitalName: 'Fortis Escorts Heart Institute', department: 'Cardiothoracic Surgery', specialty: 'M.Ch (CTVS), Senior Consultant', registrationNumber: 'MCI-DL-2014-9921', contactPhone: '+91 98710 44321', activeRequestsCount: 1 },
-  { id: 'doc-ananya', name: 'Dr. Ananya Roy', hospitalName: 'City Maternity & Surgical Care', department: 'Obstetrics & High-Risk Delivery', specialty: 'MD (OBGYN), DGO', registrationNumber: 'MCI-HR-2016-7782', contactPhone: '+91 99100 22319', activeRequestsCount: 1 },
+  { id: 'doc-ananya', name: 'Dr. Ananya Roy', hospitalName: 'Fortis Memorial Research Institute', department: 'Obstetrics & High-Risk Delivery', specialty: 'MD (OBGYN), DGO', registrationNumber: 'MCI-HR-2016-7782', contactPhone: '+91 99100 22319', activeRequestsCount: 1 },
   { id: 'doc-rajesh', name: 'Dr. Rajesh Khanna', hospitalName: 'Max Super Speciality Saket', department: 'Medical Oncology & BMT', specialty: 'DM (Clinical Hematology)', registrationNumber: 'MCI-DL-2009-3120', contactPhone: '+91 98101 55677', activeRequestsCount: 1 },
   { id: 'doc-kunal', name: 'Dr. Kunal Singhania', hospitalName: 'AIIMS Trauma & Emergency Centre', department: 'Neurosurgery & Spine', specialty: 'M.Ch (Neurosurgery)', registrationNumber: 'MCI-DL-2017-8821', contactPhone: '+91 98180 99401', activeRequestsCount: 1 }
 ];
@@ -448,7 +486,7 @@ const INITIAL_ALERTS: BloodBankAlert[] = [
   { id: 'ALT-01', type: 'critical_request', title: 'STAT Critical Request: O- Negative PRBC Needed', message: 'Apollo Emergency Trauma OT-3 submitted STAT requisition for 3 units O- PRBC. Patient in hemorrhagic shock. Deadline in 24 mins.', timestamp: '11:45 AM', priority: 'critical', read: false, relatedRequestId: 'BLD-REQ-2026-901' },
   { id: 'ALT-02', type: 'low_stock', title: 'Critical Stock Alert: O- Negative Inventory', message: 'Only 1 unit of O- Negative PRBC remains unreserved. Universal donor reserves below safety buffer (minimum threshold: 4 units).', timestamp: '11:46 AM', priority: 'critical', read: false },
   { id: 'ALT-03', type: 'deadline_approaching', title: 'Deadline Approaching: Fortis CTVS OT-1', message: 'Requisition BLD-REQ-2026-902 (4 units B+ PRBC) scheduled for surgery handover in 39 minutes. Cold container packed and waiting for courier dispatch.', timestamp: '11:15 AM', priority: 'high', read: true, relatedRequestId: 'BLD-REQ-2026-902' },
-  { id: 'ALT-04', type: 'status_change', title: 'Partial Fulfillment: City Maternity Clinic', message: '1 unit AB- FFP allocated for maternal PPH emergency. 1 unit pending crossmatch verification.', timestamp: '11:22 AM', priority: 'medium', read: true, relatedRequestId: 'BLD-REQ-2026-903' }
+  { id: 'ALT-04', type: 'status_change', title: 'Partial Fulfillment: Patient Requisition (Fortis Ref)', message: '1 unit AB- FFP allocated for patient Poonam Sharma (Referred by Fortis Memorial Research Institute). 1 unit pending crossmatch verification.', timestamp: '11:22 AM', priority: 'medium', read: true, relatedRequestId: 'BLD-REQ-2026-903' }
 ];
 
 // ==========================================
@@ -456,7 +494,7 @@ const INITIAL_ALERTS: BloodBankAlert[] = [
 // ==========================================
 const INITIAL_AUDIT_LOGS: BloodBankAuditLog[] = [
   { id: 'LOG-8801', timestamp: 'Today • 11:46 AM', actor: 'System Gateway (ABDM-EHR)', action: 'REQUISITION_INGESTED', target: 'BLD-REQ-2026-901 (Apollo Trauma)', details: 'Received 3 units O- PRBC emergency trauma order via HL7 FHIR BloodRequisition resource.', severity: 'critical' },
-  { id: 'LOG-8802', timestamp: 'Today • 11:22 AM', actor: 'Dr. Devendra Roy (Transfusion Dir)', action: 'PARTIAL_STOCK_ALLOCATED', target: 'BLD-REQ-2026-903 (City Maternity)', details: 'Allocated 1 unit AB- FFP from Cryo-Freezer 01. Second unit marked awaiting stock verification.', severity: 'warning' },
+  { id: 'LOG-8802', timestamp: 'Today • 11:22 AM', actor: 'Dr. Devendra Roy (Transfusion Dir)', action: 'PARTIAL_STOCK_ALLOCATED', target: 'BLD-REQ-2026-903 (Patient: Poonam Sharma / Fortis Ref)', details: 'Allocated 1 unit AB- FFP from Cryo-Freezer 01 against verified hospital requisition slip #FMRI-OBG-441. Second unit marked awaiting stock verification.', severity: 'warning' },
   { id: 'LOG-8803', timestamp: 'Today • 10:42 AM', actor: 'Tech A. Verma (Immunohematology)', action: 'STOCK_RESERVED_CROSSMATCHED', target: 'BLD-REQ-2026-902 (Fortis CTVS)', details: 'Crossmatched and reserved 4 units B+ PRBC (#881, #882, #883, #884). Cold box calibrated to 3.6°C.', severity: 'info' },
   { id: 'LOG-8804', timestamp: 'Today • 09:40 AM', actor: 'Tech M. Joshi (Apheresis Lab)', action: 'APHERESIS_UNITS_RESERVED', target: 'BLD-REQ-2026-904 (Max Saket BMT)', details: 'Reserved 2 units single-donor apheresis platelets (SDAP) on Agitator 1. Irradiated label attached.', severity: 'info' },
   { id: 'LOG-8805', timestamp: 'Today • 08:00 AM', actor: 'Dr. Devendra Roy (Director)', action: 'DAILY_INVENTORY_RECONCILIATION', target: 'Depot Stock Register', details: 'Morning physical stock audit confirmed 198 total blood and component units. Cold chain integrity certified.', severity: 'info' }
@@ -478,6 +516,7 @@ export const BloodBankPortal: React.FC = () => {
         setIsDispatchModalOpen(false);
         setIsRejectModalOpen(false);
         setIsAddBatchModalOpen(false);
+        setIsCreateRequisitionModalOpen(false);
         setShowForgotPasswordModal(false);
       }
     };
@@ -485,8 +524,8 @@ export const BloodBankPortal: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Authentication State
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(true);
+  // Authentication State (Requires login first before entering dashboard)
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [loginStaffId, setLoginStaffId] = useState('STF-BB-402');
   const [loginPassword, setLoginPassword] = useState('demo123');
   const [showForgotPasswordModal, setShowForgotPasswordModal] = useState(false);
@@ -522,6 +561,7 @@ export const BloodBankPortal: React.FC = () => {
   const [selectedPriorityFilter, setSelectedPriorityFilter] = useState<string>('all');
   const [selectedStatusFilter, setSelectedStatusFilter] = useState<string>('all');
   const [selectedInstitutionFilter, setSelectedInstitutionFilter] = useState<string>('all');
+  const [selectedRequesterFilter, setSelectedRequesterFilter] = useState<'all' | 'Hospital' | 'Patient (Hospital Referred)'>('all');
   const [sortBy, setSortBy] = useState<'deadline' | 'priority' | 'time'>('deadline');
 
   // Modals & Workflows
@@ -546,6 +586,32 @@ export const BloodBankPortal: React.FC = () => {
   const [batchGroup, setBatchGroup] = useState<BloodGroup>('O-');
   const [batchComponent, setBatchComponent] = useState<BloodComponent>('Packed Red Blood Cells (PRBC)');
   const [batchQuantity, setBatchQuantity] = useState(4);
+
+  // New Requisition Intake Modal States
+  const [isCreateRequisitionModalOpen, setIsCreateRequisitionModalOpen] = useState(false);
+  const [newReqType, setNewReqType] = useState<'Hospital' | 'Patient (Hospital Referred)'>('Hospital');
+  const [newReqHospital, setNewReqHospital] = useState('Apollo Multispecialty Hospital');
+  const [newReqDept, setNewReqDept] = useState('Emergency Trauma Care');
+  const [newReqDoctor, setNewReqDoctor] = useState('Dr. Vikram Anand');
+  const [newReqDoctorReg, setNewReqDoctorReg] = useState('MCI-DL-2012-4091');
+  const [newReqDoctorContact, setNewReqDoctorContact] = useState('+91 98111 88201');
+  const [newReqPatientName, setNewReqPatientName] = useState('Rameshwar Singh');
+  const [newReqPatientAge, setNewReqPatientAge] = useState('45 Yrs • Male');
+  const [newReqBloodGroup, setNewReqBloodGroup] = useState<BloodGroup>('O-');
+  const [newReqComponent, setNewReqComponent] = useState<BloodComponent>('Packed Red Blood Cells (PRBC)');
+  const [newReqUnits, setNewReqUnits] = useState(2);
+  const [newReqPriority, setNewReqPriority] = useState<BloodRequestPriority>('Critical');
+  const [newReqIndication, setNewReqIndication] = useState('Acute hemorrhagic shock post road traffic accident.');
+  const [newReqLocation, setNewReqLocation] = useState('Trauma ICU Bay 3, Bed 108');
+
+  // Patient Requisition with Hospital Ref specifics
+  const [newReqAttendantName, setNewReqAttendantName] = useState('Sunita Singh (Wife)');
+  const [newReqAttendantContact, setNewReqAttendantContact] = useState('+91 98711 00293');
+  const [newReqRefHospital, setNewReqRefHospital] = useState('Max Super Speciality Saket');
+  const [newReqRefCaseNo, setNewReqRefCaseNo] = useState('IPD-MAX-2026-9041');
+  const [newReqRefDoctor, setNewReqRefDoctor] = useState('Dr. Rajesh Khanna');
+  const [newReqRefDoctorReg, setNewReqRefDoctorReg] = useState('MCI-DL-2009-3120');
+  const [newReqSlipVerified, setNewReqSlipVerified] = useState(true);
 
   // Selected Map Marker
   const [selectedMapInstitution, setSelectedMapInstitution] = useState<BloodBankInstitution | null>(null);
@@ -599,7 +665,10 @@ export const BloodBankPortal: React.FC = () => {
         req.hospitalName.toLowerCase().includes(searchQuery.toLowerCase()) ||
         req.doctorName.toLowerCase().includes(searchQuery.toLowerCase()) ||
         req.clinicalIndication.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        req.department.toLowerCase().includes(searchQuery.toLowerCase());
+        req.department.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (req.patientRef?.maskedName && req.patientRef.maskedName.toLowerCase().includes(searchQuery.toLowerCase())) ||
+        (req.hospitalReference?.hospitalName && req.hospitalReference.hospitalName.toLowerCase().includes(searchQuery.toLowerCase())) ||
+        (req.hospitalReference?.ipdOrCaseNumber && req.hospitalReference.ipdOrCaseNumber.toLowerCase().includes(searchQuery.toLowerCase()));
 
       // Filters
       const matchesGroup = selectedBloodGroupFilter === 'all' || req.bloodGroup === selectedBloodGroupFilter;
@@ -607,8 +676,9 @@ export const BloodBankPortal: React.FC = () => {
       const matchesPriority = selectedPriorityFilter === 'all' || req.priority === selectedPriorityFilter;
       const matchesStatus = selectedStatusFilter === 'all' || req.status === selectedStatusFilter;
       const matchesInstitution = selectedInstitutionFilter === 'all' || req.hospitalId === selectedInstitutionFilter;
+      const matchesRequester = selectedRequesterFilter === 'all' || req.requesterType === selectedRequesterFilter;
 
-      return matchesSearch && matchesGroup && matchesComponent && matchesPriority && matchesStatus && matchesInstitution;
+      return matchesSearch && matchesGroup && matchesComponent && matchesPriority && matchesStatus && matchesInstitution && matchesRequester;
     }).sort((a, b) => {
       if (sortBy === 'deadline') {
         return a.deadlineMinutesRemaining - b.deadlineMinutesRemaining;
@@ -619,7 +689,7 @@ export const BloodBankPortal: React.FC = () => {
       }
       return 0;
     });
-  }, [requests, searchQuery, selectedBloodGroupFilter, selectedComponentFilter, selectedPriorityFilter, selectedStatusFilter, selectedInstitutionFilter, sortBy]);
+  }, [requests, searchQuery, selectedBloodGroupFilter, selectedComponentFilter, selectedPriorityFilter, selectedStatusFilter, selectedInstitutionFilter, selectedRequesterFilter, sortBy]);
 
   // -------------------------------------------------------------
   // ACTIONS & WORKFLOW HANDLERS
@@ -887,13 +957,143 @@ export const BloodBankPortal: React.FC = () => {
     });
   };
 
-  const handleQuickDemoLogin = () => {
+  const handleCreateRequisition = () => {
+    const randomSuffix = Math.floor(910 + Math.random() * 80);
+    const reqId = `BLD-REQ-2026-${randomSuffix}`;
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    const newReq: BloodRequest = {
+      id: reqId,
+      requesterType: newReqType,
+      priority: newReqPriority,
+      hospitalId: newReqType === 'Hospital' ? 'hosp-1' : 'hosp-3',
+      hospitalName: newReqType === 'Hospital' ? newReqHospital : `${newReqRefHospital} (Patient Requisition)`,
+      hospitalAddress: newReqType === 'Hospital' ? 'Sarita Vihar, South Delhi' : 'Press Enclave Marg, Saket, New Delhi',
+      department: newReqType === 'Hospital' ? newReqDept : 'Inpatient Care Unit',
+      doctorId: newReqType === 'Hospital' ? 'doc-vikram' : 'doc-rajesh',
+      doctorName: newReqType === 'Hospital' ? newReqDoctor : newReqRefDoctor,
+      doctorSpecialty: newReqType === 'Hospital' ? 'Attending Specialist' : 'Treating Physician',
+      doctorContact: newReqType === 'Hospital' ? newReqDoctorContact : '+91 98101 55677',
+      doctorRegistration: newReqType === 'Hospital' ? newReqDoctorReg : newReqRefDoctorReg,
+      bloodGroup: newReqBloodGroup,
+      component: newReqComponent,
+      unitsRequested: Number(newReqUnits),
+      unitsAllocated: 0,
+      requestedAt: `Today, ${timeStr}`,
+      requiredBy: newReqPriority === 'Critical' ? 'Within 45 Mins' : newReqPriority === 'Urgent' ? 'Within 2 Hours' : 'Within 6 Hours',
+      deadlineMinutesRemaining: newReqPriority === 'Critical' ? 45 : newReqPriority === 'Urgent' ? 120 : 360,
+      clinicalIndication: newReqIndication,
+      deliveryLocation: newReqLocation,
+      status: 'New',
+      patientRef: {
+        maskedName: newReqPatientName.length > 4 ? `${newReqPatientName.slice(0, 2)}*** ${newReqPatientName.slice(-2)}` : `${newReqPatientName}*`,
+        patientId: `pat-${Math.floor(110 + Math.random() * 800)}`,
+        ageGender: newReqPatientAge,
+        bloodGroupConfirmed: newReqBloodGroup,
+        abhaMasked: '91-5521-****-4419',
+        crossmatchStatus: 'In Process',
+        antibodyScreen: 'Negative',
+        attendantName: newReqType === 'Patient (Hospital Referred)' ? newReqAttendantName : undefined,
+        attendantContact: newReqType === 'Patient (Hospital Referred)' ? newReqAttendantContact : undefined
+      },
+      hospitalReference: newReqType === 'Patient (Hospital Referred)' ? {
+        hospitalName: newReqRefHospital,
+        department: 'Treating Inpatient Ward',
+        ipdOrCaseNumber: newReqRefCaseNo,
+        doctorName: newReqRefDoctor,
+        doctorRegistration: newReqRefDoctorReg,
+        doctorContact: '+91 98101 55677',
+        prescriptionVerified: newReqSlipVerified,
+        referenceNotes: 'Hospital requisition slip signed by treating physician authenticated at depot intake.'
+      } : undefined,
+      specialRequirements: ['Standard Leukoreduced PRBC'],
+      timeline: [
+        {
+          stage: newReqType === 'Hospital' ? 'Hospital Direct Requisition Submitted' : 'Patient Requisition (Hospital Ref) Ingested',
+          timestamp: timeStr,
+          actor: newReqType === 'Hospital' ? `${newReqDoctor} (${newReqHospital})` : `${newReqAttendantName} (Patient Attendant)`,
+          note: newReqType === 'Hospital' 
+            ? 'STAT emergency requisition placed directly by hospital clinical team.' 
+            : `Requisition submitted with verified hospital reference from ${newReqRefHospital} (${newReqRefCaseNo}).`
+        }
+      ]
+    };
+
+    setRequests(prev => [newReq, ...prev]);
+
+    const newLog: BloodBankAuditLog = {
+      id: `LOG-${Date.now()}`,
+      timestamp: `Today • ${timeStr}`,
+      actor: newReqType === 'Hospital' ? `${newReqHospital} (EHR Bridge)` : `Intake Officer (Patient: ${newReqPatientName})`,
+      action: 'REQUISITION_INGESTED',
+      target: `${reqId} (${newReqType === 'Hospital' ? newReqHospital : `Patient with ${newReqRefHospital} Ref`})`,
+      details: `${newReqUnits} units ${newReqBloodGroup} ${newReqComponent} queued. Channel: ${newReqType}. Direct clinic requests restricted under NBTC regulations.`,
+      severity: newReqPriority === 'Critical' ? 'critical' : 'info'
+    };
+    setAuditLogs(prev => [newLog, ...prev]);
+
+    setIsCreateRequisitionModalOpen(false);
+
+    addToast({
+      id: `toast-new-${Date.now()}`,
+      type: 'success',
+      title: 'Blood Requisition Successfully Queued',
+      message: `${newReqType} order for ${newReqUnits} units of ${newReqBloodGroup} ${newReqComponent} is now active.`
+    });
+  };
+
+  const handleFormLogin = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (!loginStaffId.trim()) {
+      addToast({
+        id: `toast-err-${Date.now()}`,
+        type: 'error',
+        title: 'Staff ID Required',
+        message: 'Please provide your Blood Bank Staff ID (e.g. STF-BB-402).'
+      });
+      return;
+    }
+    if (!loginPassword.trim()) {
+      addToast({
+        id: `toast-err-${Date.now()}`,
+        type: 'error',
+        title: 'Password Required',
+        message: 'Please provide your password credentials.'
+      });
+      return;
+    }
+
     setIsAuthenticated(true);
+    setActiveTab('dashboard');
+    addToast({
+      id: `toast-auth-${Date.now()}`,
+      type: 'success',
+      title: 'Blood Bank Terminal Unlocked',
+      message: `Signed in as ${loginStaffId}. Central Transfusion Operations Dashboard active.`
+    });
+  };
+
+  const handleQuickDemoLogin = () => {
+    setLoginStaffId('STF-BB-402');
+    setLoginPassword('demo123');
+    setIsAuthenticated(true);
+    setActiveTab('dashboard');
     addToast({
       id: `toast-auth-${Date.now()}`,
       type: 'success',
       title: 'Authenticated as Transfusion Director',
       message: 'Access granted to Prancura Central Blood & Biologics Bank.'
+    });
+  };
+
+  const handleLogout = () => {
+    setIsAuthenticated(false);
+    addToast({
+      id: `toast-logout-${Date.now()}`,
+      type: 'info',
+      title: 'Signed Out from Terminal',
+      message: 'Blood bank session closed. Please log in to access the dashboard.'
     });
   };
 
@@ -1034,7 +1234,7 @@ export const BloodBankPortal: React.FC = () => {
               </div>
             </div>
 
-            <form onSubmit={(e) => { e.preventDefault(); setIsAuthenticated(true); }} className="space-y-4">
+            <form onSubmit={handleFormLogin} className="space-y-4">
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                   Blood Bank Depot / Registration ID
@@ -1080,6 +1280,46 @@ export const BloodBankPortal: React.FC = () => {
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:ring-2 focus:ring-rose-500 focus:border-rose-500"
                   placeholder="••••••••"
                 />
+              </div>
+
+              {/* Quick Demo Credentials Pill Selection */}
+              <div className="space-y-1.5 pt-1">
+                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                  Quick Preset Staff Credentials
+                </span>
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLoginStaffId('STF-BB-402');
+                      setLoginPassword('demo123');
+                    }}
+                    className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
+                      loginStaffId === 'STF-BB-402'
+                        ? 'border-rose-300 bg-rose-50/70 text-rose-900 font-bold shadow-xs'
+                        : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                    }`}
+                  >
+                    <p className="font-bold text-[11px] truncate">Dr. Devendra Roy</p>
+                    <p className="text-[10px] text-slate-500 font-mono">STF-BB-402 (Director)</p>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLoginStaffId('STF-BB-308');
+                      setLoginPassword('demo123');
+                    }}
+                    className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
+                      loginStaffId === 'STF-BB-308'
+                        ? 'border-rose-300 bg-rose-50/70 text-rose-900 font-bold shadow-xs'
+                        : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                    }`}
+                  >
+                    <p className="font-bold text-[11px] truncate">Pooja Deshmukh</p>
+                    <p className="text-[10px] text-slate-500 font-mono">STF-BB-308 (Technician)</p>
+                  </button>
+                </div>
               </div>
 
               <button
@@ -1216,7 +1456,7 @@ export const BloodBankPortal: React.FC = () => {
                 }`}
               >
                 <Building2 className="w-4 h-4 flex-shrink-0" />
-                {!sidebarCollapsed && <span>Hospitals & Clinics</span>}
+                {!sidebarCollapsed && <span>Accredited Hospitals</span>}
               </button>
 
               <button
@@ -1323,7 +1563,7 @@ export const BloodBankPortal: React.FC = () => {
                     </div>
                   </div>
                   <button
-                    onClick={() => setIsAuthenticated(false)}
+                    onClick={handleLogout}
                     className="w-full py-2 px-3 rounded-lg text-rose-600 hover:bg-rose-50 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <LogOut className="w-3.5 h-3.5" />
@@ -1332,7 +1572,7 @@ export const BloodBankPortal: React.FC = () => {
                 </div>
               ) : (
                 <button
-                  onClick={() => setIsAuthenticated(false)}
+                  onClick={handleLogout}
                   className="w-full p-2 text-rose-600 hover:bg-rose-50 rounded-lg flex justify-center cursor-pointer"
                   title="Sign Out"
                 >
@@ -1554,24 +1794,50 @@ export const BloodBankPortal: React.FC = () => {
                             </span>
                             {renderPriorityBadge(req.priority)}
                             {renderStatusBadge(req.status)}
+                            {req.requesterType === 'Hospital' ? (
+                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-50 text-sky-800 border border-sky-200 flex items-center gap-1">
+                                <Building2 className="w-3 h-3 text-sky-600" />
+                                <span>Hospital Direct</span>
+                              </span>
+                            ) : (
+                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-50 text-purple-800 border border-purple-200 flex items-center gap-1">
+                                <UserCheck className="w-3 h-3 text-purple-600" />
+                                <span>Patient (Hospital Ref)</span>
+                              </span>
+                            )}
                             <span className="text-xs text-slate-400 font-mono">
                               Deadline: {req.requiredBy} ({req.deadlineMinutesRemaining}m left)
                             </span>
                           </div>
 
-                          <div className="flex items-center gap-2">
-                            <span className="font-extrabold text-sm text-slate-900">{req.hospitalName}</span>
-                            <span className="text-xs text-slate-500">• {req.department}</span>
-                          </div>
+                          {req.requesterType === 'Hospital' ? (
+                            <div className="flex items-center gap-2">
+                              <span className="font-extrabold text-sm text-slate-900">{req.hospitalName}</span>
+                              <span className="text-xs text-slate-500">• {req.department}</span>
+                            </div>
+                          ) : (
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span className="font-extrabold text-sm text-purple-950 flex items-center gap-1">
+                                <User className="w-3.5 h-3.5 text-purple-600" />
+                                <span>Patient: {req.patientRef.maskedName}</span>
+                              </span>
+                              {req.hospitalReference && (
+                                <span className="text-xs text-purple-700 bg-purple-50 px-2 py-0.5 rounded font-semibold border border-purple-200 flex items-center gap-1">
+                                  <Building2 className="w-3 h-3 text-purple-600" />
+                                  <span>Ref: {req.hospitalReference.hospitalName} ({req.hospitalReference.ipdOrCaseNumber})</span>
+                                </span>
+                              )}
+                            </div>
+                          )}
 
                           <p className="text-xs text-slate-600 line-clamp-1 italic">
                             &ldquo;{req.clinicalIndication}&rdquo;
                           </p>
 
-                          <div className="flex items-center gap-4 text-xs text-slate-500 pt-0.5">
+                          <div className="flex items-center gap-4 text-xs text-slate-500 pt-0.5 flex-wrap">
                             <span className="flex items-center gap-1 text-slate-700 font-semibold">
                               <User className="w-3.5 h-3.5 text-slate-400" />
-                              {req.doctorName} ({req.doctorSpecialty})
+                              {req.requesterType === 'Hospital' ? req.doctorName : `Attendant: ${req.patientRef.attendantName || req.doctorName}`} ({req.doctorSpecialty})
                             </span>
                             <span className="flex items-center gap-1 font-mono font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
                               <Droplet className="w-3 h-3 fill-rose-600 text-rose-600" />
@@ -1634,20 +1900,55 @@ export const BloodBankPortal: React.FC = () => {
             {(activeTab === 'urgent-requests' || activeTab === 'all-requests') && (
               <div className="space-y-5">
                 
+                {/* Regulatory Policy Banner */}
+                <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-900 via-rose-950 to-slate-900 text-white border border-rose-500/30 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-rose-600/30 border border-rose-500/40 flex items-center justify-center text-rose-300 flex-shrink-0 mt-0.5">
+                      <ShieldAlert className="w-5 h-5 text-rose-400" />
+                    </div>
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-[10px] font-extrabold uppercase tracking-wider bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded border border-rose-500/30">
+                          Transfusion Governance Protocol
+                        </span>
+                        <span className="text-xs font-bold text-white">NBTC & CDSCO Compliance Rule</span>
+                      </div>
+                      <p className="text-xs text-slate-300 leading-relaxed">
+                        <strong className="text-white">Hospital Direct Requisitions:</strong> Only accredited tertiary hospitals can directly request blood for admitted patients. <strong className="text-white">Patients</strong> can request blood by presenting a certified <strong className="text-rose-300">Hospital Reference</strong>. <span className="text-rose-300 font-semibold underline">Clinics are prohibited from requesting blood</span> under national transfusion regulations.
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => setIsCreateRequisitionModalOpen(true)}
+                    className="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center gap-2 flex-shrink-0 self-start md:self-auto cursor-pointer shadow-md transition-all"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>+ Ingest Requisition</span>
+                  </button>
+                </div>
+
                 {/* Search & Filter Header */}
                 <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                     <div>
                       <h2 className="text-lg font-extrabold text-slate-900">
-                        {activeTab === 'urgent-requests' ? 'Urgent Blood Requisitions Queue' : 'All Hospital Blood Requisitions'}
+                        {activeTab === 'urgent-requests' ? 'Urgent Blood Requisitions Queue' : 'All Blood Requisitions'}
                       </h2>
                       <p className="text-xs text-slate-500">
-                        Filter, allocate stock, and dispatch blood bags with strict cold-chain verification
+                        Filter, allocate stock, and dispatch blood bags with strict hospital & reference verification
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-slate-500">Sort by:</span>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <button
+                        onClick={() => setIsCreateRequisitionModalOpen(true)}
+                        className="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                        <span>+ Ingest Requisition</span>
+                      </button>
+
+                      <span className="text-xs font-bold text-slate-500 ml-1">Sort by:</span>
                       <select
                         value={sortBy}
                         onChange={(e) => setSortBy(e.target.value as any)}
@@ -1661,17 +1962,27 @@ export const BloodBankPortal: React.FC = () => {
                   </div>
 
                   {/* Filter Controls */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
                     <div className="relative">
                       <Search className="w-3.5 h-3.5 absolute left-3 top-3 text-slate-400" />
                       <input
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="Search hospital, doctor, ID..."
+                        placeholder="Search hospital, ref, doctor..."
                         className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-rose-500 focus:border-rose-500"
                       />
                     </div>
+
+                    <select
+                      value={selectedRequesterFilter}
+                      onChange={(e) => setSelectedRequesterFilter(e.target.value as any)}
+                      className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold bg-white text-slate-800 cursor-pointer"
+                    >
+                      <option value="all">Channel: All Requesters</option>
+                      <option value="Hospital">Hospital Direct Requisitions</option>
+                      <option value="Patient (Hospital Referred)">Patient Requests (Hospital Ref)</option>
+                    </select>
 
                     <select
                       value={selectedBloodGroupFilter}
@@ -1737,6 +2048,7 @@ export const BloodBankPortal: React.FC = () => {
                       <button
                         onClick={() => {
                           setSearchQuery('');
+                          setSelectedRequesterFilter('all');
                           setSelectedBloodGroupFilter('all');
                           setSelectedComponentFilter('all');
                           setSelectedPriorityFilter('all');
@@ -1770,20 +2082,66 @@ export const BloodBankPortal: React.FC = () => {
                                 </span>
                                 {renderPriorityBadge(req.priority)}
                                 {renderStatusBadge(req.status)}
+
+                                {/* Requester Channel Badge */}
+                                {req.requesterType === 'Hospital' ? (
+                                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-50 text-sky-800 border border-sky-200 flex items-center gap-1">
+                                    <Building2 className="w-3 h-3 text-sky-600" />
+                                    <span>Hospital Direct Order</span>
+                                  </span>
+                                ) : (
+                                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-50 text-purple-800 border border-purple-200 flex items-center gap-1">
+                                    <UserCheck className="w-3 h-3 text-purple-600" />
+                                    <span>Patient Requisition (Hospital Referred)</span>
+                                  </span>
+                                )}
+
                                 <span className="text-xs font-mono font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-200 flex items-center gap-1">
                                   <Timer className="w-3 h-3" />
                                   <span>Needed By {req.requiredBy} ({req.deadlineMinutesRemaining} mins remaining)</span>
                                 </span>
                               </div>
 
-                              <div className="flex items-baseline gap-2 flex-wrap">
-                                <h3 className="text-base font-black text-slate-900">{req.hospitalName}</h3>
-                                <span className="text-xs text-slate-500">Dept: <strong className="text-slate-700">{req.department}</strong></span>
-                              </div>
+                              {/* Requester Identity Details */}
+                              {req.requesterType === 'Hospital' ? (
+                                <div className="flex items-baseline gap-2 flex-wrap">
+                                  <h3 className="text-base font-black text-slate-900">{req.hospitalName}</h3>
+                                  <span className="text-xs text-slate-500">Dept: <strong className="text-slate-700">{req.department}</strong></span>
+                                </div>
+                              ) : (
+                                <div className="space-y-1.5">
+                                  <div className="flex items-center gap-2 flex-wrap">
+                                    <h3 className="text-base font-black text-purple-950 flex items-center gap-1.5">
+                                      <User className="w-4 h-4 text-purple-600" />
+                                      <span>Patient: {req.patientRef.maskedName} ({req.patientRef.ageGender})</span>
+                                    </h3>
+                                    {req.patientRef.attendantName && (
+                                      <span className="text-xs text-slate-500">Attendant: <strong className="text-slate-700">{req.patientRef.attendantName}</strong></span>
+                                    )}
+                                  </div>
+                                  {req.hospitalReference && (
+                                    <div className="p-2.5 rounded-xl bg-purple-50/80 border border-purple-200 text-xs flex items-center justify-between flex-wrap gap-2 text-purple-950">
+                                      <div className="flex items-center gap-2">
+                                        <Building2 className="w-3.5 h-3.5 text-purple-600 flex-shrink-0" />
+                                        <span>Referring Hospital: <strong>{req.hospitalReference.hospitalName}</strong></span>
+                                        <span className="font-mono text-purple-700 bg-white/80 px-1.5 py-0.5 rounded border border-purple-200 text-[11px]">
+                                          {req.hospitalReference.ipdOrCaseNumber}
+                                        </span>
+                                      </div>
+                                      <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                                        <span>Verified Stamped Slip ({req.hospitalReference.doctorName})</span>
+                                      </div>
+                                    </div>
+                                  )}
+                                </div>
+                              )}
 
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-100">
                                 <div>
-                                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Requesting Physician</span>
+                                  <span className="text-slate-400 block text-[10px] uppercase font-bold">
+                                    {req.requesterType === 'Hospital' ? 'Authorized Clinician' : 'Certified Referring Doctor'}
+                                  </span>
                                   <span className="font-bold text-slate-800">{req.doctorName}</span>
                                   <span className="text-slate-500 block text-[11px]">{req.doctorSpecialty} • Reg: {req.doctorRegistration}</span>
                                 </div>
@@ -2014,18 +2372,66 @@ export const BloodBankPortal: React.FC = () => {
             )}
 
             {/* ==================================================== */}
-            {/* VIEW 5: CONNECTED HOSPITALS & CLINICS */}
+            {/* VIEW 5: ACCREDITED HOSPITALS & REFERRAL NETWORK */}
             {/* ==================================================== */}
             {activeTab === 'institutions' && (
               <div className="space-y-5">
-                <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
-                  <h2 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
-                    <Building2 className="w-5 h-5 text-rose-600" />
-                    <span>Connected Hospital & Clinic Network</span>
-                  </h2>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    Authorized medical institutions linked to Prancura Central Transfusion Depot for emergency dispatch
-                  </p>
+                <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                      <Building2 className="w-5 h-5 text-rose-600" />
+                      <span>Accredited Hospital Network & Referral Centers</span>
+                    </h2>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Authorized tertiary hospitals and trauma centers licensed to requisition and receive blood bank components. Clinics cannot request blood directly.
+                    </p>
+                  </div>
+                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 flex items-center gap-1.5 self-start md:self-auto">
+                    <ShieldCheck className="w-4 h-4 text-rose-600" />
+                    <span>NBTC Accredited Network</span>
+                  </span>
+                </div>
+
+                {/* Regulatory Requisition Guidelines Banner */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <div className="p-4 rounded-2xl bg-sky-50/80 border border-sky-200 space-y-1.5">
+                    <div className="flex items-center gap-2 text-sky-900 font-bold text-xs">
+                      <Building2 className="w-4 h-4 text-sky-600" />
+                      <span>Accredited Hospitals</span>
+                    </div>
+                    <p className="text-[11px] text-sky-800 leading-relaxed">
+                      Authorized for direct institutional requisitions for surgical OT suites, ICUs, and emergency trauma bays via digital hospital EHR bridge.
+                    </p>
+                    <span className="inline-block mt-1 text-[10px] font-bold text-sky-700 bg-sky-100 px-2 py-0.5 rounded">
+                      Direct Requisition Allowed
+                    </span>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-purple-50/80 border border-purple-200 space-y-1.5">
+                    <div className="flex items-center gap-2 text-purple-900 font-bold text-xs">
+                      <UserCheck className="w-4 h-4 text-purple-600" />
+                      <span>Patient / Attendant Requests</span>
+                    </div>
+                    <p className="text-[11px] text-purple-800 leading-relaxed">
+                      Patients and families can requisition blood components by providing an authenticated treating hospital reference slip and doctor council ID.
+                    </p>
+                    <span className="inline-block mt-1 text-[10px] font-bold text-purple-700 bg-purple-100 px-2 py-0.5 rounded">
+                      With Hospital Ref Only
+                    </span>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-1.5">
+                    <div className="flex items-center gap-2 text-amber-950 font-bold text-xs">
+                      <Ban className="w-4 h-4 text-rose-600" />
+                      <span>Clinics Strictly Prohibited</span>
+                    </div>
+                    <p className="text-[11px] text-amber-900 leading-relaxed">
+                      Under CDSCO and National Blood Transfusion Council mandates, standalone clinics cannot request blood products. Patients must be routed through admitting hospitals.
+                    </p>
+                    <span className="inline-block mt-1 text-[10px] font-bold text-rose-800 bg-rose-100 px-2 py-0.5 rounded">
+                      Clinics Ineligible
+                    </span>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -2033,9 +2439,17 @@ export const BloodBankPortal: React.FC = () => {
                     <div key={inst.id} className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs hover:shadow-md transition-all space-y-3">
                       <div className="flex items-start justify-between">
                         <div>
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 uppercase font-mono">
-                            {inst.type}
-                          </span>
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700 uppercase font-mono">
+                              {inst.type}
+                            </span>
+                            {inst.accreditationStatus && (
+                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
+                                <ShieldCheck className="w-3 h-3 text-emerald-600" />
+                                {inst.accreditationStatus}
+                              </span>
+                            )}
+                          </div>
                           <h3 className="text-base font-extrabold text-slate-900 mt-1">{inst.name}</h3>
                           <p className="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
                             <MapPin className="w-3.5 h-3.5 text-slate-400" />
@@ -2645,6 +3059,17 @@ export const BloodBankPortal: React.FC = () => {
                   <span className="font-mono font-bold text-xs bg-slate-100 text-slate-800 px-2 py-0.5 rounded">
                     {selectedRequest.id}
                   </span>
+                  {selectedRequest.requesterType === 'Hospital' ? (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-200">
+                      <Building2 className="w-3 h-3 text-blue-700" />
+                      Hospital Direct Order
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-800 border border-purple-200">
+                      <UserCheck className="w-3 h-3 text-purple-700" />
+                      Patient (Hospital Ref)
+                    </span>
+                  )}
                   {renderPriorityBadge(selectedRequest.priority)}
                   {renderStatusBadge(selectedRequest.status)}
                 </div>
@@ -2652,7 +3077,9 @@ export const BloodBankPortal: React.FC = () => {
                   Official Blood Requisition Dossier
                 </h2>
                 <p className="text-xs text-slate-500">
-                  Transfusion request authorized by {selectedRequest.doctorName} for {selectedRequest.hospitalName}
+                  {selectedRequest.requesterType === 'Patient (Hospital Referred)'
+                    ? `Patient requisition validated via certified hospital reference (${selectedRequest.hospitalReference?.hospitalName || selectedRequest.hospitalName})`
+                    : `Direct hospital institutional requisition authorized by ${selectedRequest.doctorName} for ${selectedRequest.hospitalName}`}
                 </p>
               </div>
 
@@ -2669,24 +3096,94 @@ export const BloodBankPortal: React.FC = () => {
             {/* Requisition Breakdown (Scrollable Body) */}
             <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4 text-xs overscroll-contain">
               
-              {/* Institution & Doctor Info */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <div>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Requesting Facility</span>
-                  <p className="font-black text-slate-900 text-sm mt-0.5">{selectedRequest.hospitalName}</p>
-                  <p className="text-slate-600 mt-0.5">{selectedRequest.department}</p>
-                  <p className="text-slate-500 text-[11px]">{selectedRequest.hospitalAddress}</p>
-                  <p className="text-slate-600 font-semibold mt-1">Target Ward: {selectedRequest.deliveryLocation}</p>
-                </div>
+              {/* Requester Profile & Hospital Reference Dossier */}
+              {selectedRequest.requesterType === 'Patient (Hospital Referred)' ? (
+                <div className="space-y-3">
+                  <div className="p-4 rounded-2xl bg-purple-50/70 border border-purple-200 space-y-3">
+                    <div className="flex items-center justify-between flex-wrap gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="w-6 h-6 rounded-full bg-purple-600 text-white flex items-center justify-center font-bold text-xs">
+                          <Building2 className="w-3.5 h-3.5" />
+                        </span>
+                        <div>
+                          <h4 className="font-extrabold text-purple-950 text-xs uppercase tracking-wide">
+                            Mandatory Hospital Reference Dossier
+                          </h4>
+                          <p className="text-[11px] text-purple-800">
+                            Patient requisition authenticated by admitting hospital & treating clinician
+                          </p>
+                        </div>
+                      </div>
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full border border-emerald-300">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
+                        Treating Hospital Slip Authenticated
+                      </span>
+                    </div>
 
-                <div>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Authorized Clinician</span>
-                  <p className="font-black text-slate-900 text-sm mt-0.5">{selectedRequest.doctorName}</p>
-                  <p className="text-slate-600 mt-0.5">{selectedRequest.doctorSpecialty}</p>
-                  <p className="font-mono text-slate-500 text-[11px]">Medical Council Reg: {selectedRequest.doctorRegistration}</p>
-                  <p className="text-slate-700 font-mono mt-1">Direct Tel: {selectedRequest.doctorContact}</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-purple-200/80">
+                      <div>
+                        <span className="text-[10px] font-bold text-purple-700 uppercase tracking-wider block">Referring Inpatient Hospital</span>
+                        <p className="font-black text-slate-900 text-sm mt-0.5">
+                          {selectedRequest.hospitalReference?.hospitalName || selectedRequest.hospitalName}
+                        </p>
+                        <p className="text-slate-600 text-[11px]">Department: {selectedRequest.hospitalReference?.department || selectedRequest.department}</p>
+                        <p className="text-purple-900 font-mono font-bold text-xs mt-1">
+                          Inpatient / IPD Record: <span className="bg-purple-100 px-1.5 py-0.5 rounded border border-purple-200">{selectedRequest.hospitalReference?.ipdOrCaseNumber || 'IPD-CASE-AUTHENTICATED'}</span>
+                        </p>
+                        <p className="text-slate-600 text-[11px] mt-0.5">Target Ward: {selectedRequest.deliveryLocation}</p>
+                      </div>
+
+                      <div>
+                        <span className="text-[10px] font-bold text-purple-700 uppercase tracking-wider block">Treating Doctor / Specialist</span>
+                        <p className="font-black text-slate-900 text-sm mt-0.5">
+                          {selectedRequest.hospitalReference?.doctorName || selectedRequest.doctorName}
+                        </p>
+                        <p className="font-mono text-slate-600 text-[11px]">
+                          Council Reg: {selectedRequest.hospitalReference?.doctorRegistration || selectedRequest.doctorRegistration}
+                        </p>
+                        <p className="text-slate-700 font-mono text-[11px] mt-1">
+                          Doctor Tel: {selectedRequest.hospitalReference?.doctorContact || selectedRequest.doctorContact}
+                        </p>
+                        <p className="text-[11px] text-slate-600 italic mt-0.5">
+                          &ldquo;{selectedRequest.hospitalReference?.referenceNotes || 'Signed requisition slip authenticated at central blood bank desk.'}&rdquo;
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-3 rounded-xl bg-amber-50/80 border border-amber-200 flex items-start gap-2.5 text-amber-900">
+                    <ShieldAlert className="w-4 h-4 text-amber-700 flex-shrink-0 mt-0.5" />
+                    <div className="text-[11px] space-y-0.5">
+                      <p className="font-bold">Patient Attendant & Statutory Transfusion Compliance</p>
+                      <p className="text-amber-800 leading-relaxed">
+                        Requisition submitted by authorized attendant: <strong className="text-amber-950">{selectedRequest.patientRef.attendantName || 'Patient Caregiver'}</strong> (Contact: {selectedRequest.patientRef.attendantContact || '+91 Verified'}). Standalone clinics and nursing homes without cold-storage are strictly prohibited from ordering blood products.
+                      </p>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              ) : (
+                /* Hospital Direct Institutional Facility & Doctor Info */
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                  <div>
+                    <div className="flex items-center gap-1.5 mb-1">
+                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Requesting Facility</span>
+                      <span className="text-[10px] font-bold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200">Accredited Hospital</span>
+                    </div>
+                    <p className="font-black text-slate-900 text-sm">{selectedRequest.hospitalName}</p>
+                    <p className="text-slate-600 mt-0.5">{selectedRequest.department}</p>
+                    <p className="text-slate-500 text-[11px]">{selectedRequest.hospitalAddress}</p>
+                    <p className="text-slate-600 font-semibold mt-1">Target Ward: {selectedRequest.deliveryLocation}</p>
+                  </div>
+
+                  <div>
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Authorized Clinician</span>
+                    <p className="font-black text-slate-900 text-sm mt-0.5">{selectedRequest.doctorName}</p>
+                    <p className="text-slate-600 mt-0.5">{selectedRequest.doctorSpecialty}</p>
+                    <p className="font-mono text-slate-500 text-[11px]">Medical Council Reg: {selectedRequest.doctorRegistration}</p>
+                    <p className="text-slate-700 font-mono mt-1">Direct Tel: {selectedRequest.doctorContact}</p>
+                  </div>
+                </div>
+              )}
 
               {/* Blood & Component Specs */}
               <div className="p-4 rounded-2xl bg-rose-50/60 border border-rose-200 space-y-2">
@@ -3248,6 +3745,424 @@ export const BloodBankPortal: React.FC = () => {
             >
               Return to Login
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* ======================================================== */}
+      {/* MODAL 7: OFFICIAL BLOOD REQUISITION INTAKE MODAL */}
+      {/* ======================================================== */}
+      {isCreateRequisitionModalOpen && (
+        <div 
+          className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-hidden animate-in fade-in duration-150"
+          onClick={() => setIsCreateRequisitionModalOpen(false)}
+        >
+          <div 
+            className="bg-white rounded-2xl sm:rounded-3xl max-w-2xl w-full border border-slate-200 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden relative animate-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="flex items-start justify-between p-5 sm:p-6 pb-4 border-b border-slate-200 bg-white flex-shrink-0 z-10">
+              <div className="pr-4">
+                <div className="flex items-center gap-2">
+                  <span className="w-7 h-7 rounded-xl bg-gradient-to-tr from-rose-600 to-red-600 text-white flex items-center justify-center shadow-xs">
+                    <Droplet className="w-4 h-4 fill-white/20" />
+                  </span>
+                  <span className="text-xs font-mono font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
+                    INTAKE DESK
+                  </span>
+                </div>
+                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">
+                  Queue New Blood Requisition
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  NBTC statutory intake: Direct hospital orders or patient requests with verified hospital reference
+                </p>
+              </div>
+
+              <button
+                onClick={() => setIsCreateRequisitionModalOpen(false)}
+                className="p-2 -mr-1 -mt-1 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer transition-colors"
+                title="Close (Esc)"
+              >
+                <XCircle className="w-6 h-6" />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4 text-xs overscroll-contain">
+              
+              {/* Channel Switcher Tabs */}
+              <div>
+                <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-2">
+                  Authorized Requester Channel
+                </label>
+                <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl border border-slate-200">
+                  <button
+                    type="button"
+                    onClick={() => setNewReqType('Hospital')}
+                    className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                      newReqType === 'Hospital'
+                        ? 'bg-white text-blue-700 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <Building2 className="w-4 h-4 text-blue-600" />
+                    <span>Accredited Hospital Direct</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setNewReqType('Patient (Hospital Referred)')}
+                    className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                      newReqType === 'Patient (Hospital Referred)'
+                        ? 'bg-white text-purple-700 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <UserCheck className="w-4 h-4 text-purple-600" />
+                    <span>Patient (Hospital Reference)</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Regulatory Notice Banner: Clinics Strictly Prohibited */}
+              <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-2.5 text-amber-950">
+                <Ban className="w-4 h-4 text-rose-600 flex-shrink-0 mt-0.5" />
+                <div className="text-[11px] space-y-0.5">
+                  <p className="font-bold text-amber-900">
+                    Transfusion Safety Rule: Clinics Cannot Request Blood
+                  </p>
+                  <p className="text-amber-800 leading-relaxed">
+                    Under National Blood Transfusion Council (NBTC) regulations, standalone clinics and nursing homes lack licensed cold-storage and cannot place requisitions. Only accredited tertiary hospitals can order directly; patients must furnish a verified inpatient hospital reference.
+                  </p>
+                </div>
+              </div>
+
+              {/* TAB 1: ACCREDITED HOSPITAL DIRECT FIELDS */}
+              {newReqType === 'Hospital' ? (
+                <div className="space-y-3.5 p-4 rounded-2xl bg-blue-50/40 border border-blue-200/80">
+                  <div className="flex items-center gap-2 pb-2 border-b border-blue-200/60">
+                    <Building2 className="w-4 h-4 text-blue-700" />
+                    <span className="font-bold text-xs text-blue-950">Accredited Hospital & Clinician Details</span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                        Accredited Hospital
+                      </label>
+                      <select
+                        value={newReqHospital}
+                        onChange={(e) => setNewReqHospital(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold text-xs"
+                      >
+                        <option value="Apollo Multispecialty Hospital">Apollo Multispecialty Hospital (Sarita Vihar)</option>
+                        <option value="Fortis Memorial Research Institute">Fortis Memorial Research Institute (Gurugram)</option>
+                        <option value="Max Super Speciality Hospital">Max Super Speciality Saket</option>
+                        <option value="AIIMS Trauma & Emergency Centre">AIIMS Trauma & Emergency Centre (Ring Road)</option>
+                        <option value="Medanta The Medicity Hospital">Medanta The Medicity Hospital (Sector 38)</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                        Department / Ward
+                      </label>
+                      <input
+                        type="text"
+                        value={newReqDept}
+                        onChange={(e) => setNewReqDept(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs"
+                        placeholder="e.g. Emergency Trauma Care, OT Suite 2"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                        Authorizing Doctor
+                      </label>
+                      <input
+                        type="text"
+                        value={newReqDoctor}
+                        onChange={(e) => setNewReqDoctor(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold"
+                        placeholder="e.g. Dr. Vikram Anand"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                        Doctor Council Reg. No.
+                      </label>
+                      <input
+                        type="text"
+                        value={newReqDoctorReg}
+                        onChange={(e) => setNewReqDoctorReg(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono text-xs"
+                        placeholder="e.g. MCI-DL-2012-4091"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                      Delivery Location / Inpatient Bed
+                    </label>
+                    <input
+                      type="text"
+                      value={newReqLocation}
+                      onChange={(e) => setNewReqLocation(e.target.value)}
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs"
+                      placeholder="e.g. Trauma ICU Bay 3, Bed 108"
+                    />
+                  </div>
+                </div>
+              ) : (
+                /* TAB 2: PATIENT REQUISITION (WITH HOSPITAL REFERENCE) */
+                <div className="space-y-3.5 p-4 rounded-2xl bg-purple-50/40 border border-purple-200/80">
+                  <div className="flex items-center gap-2 pb-2 border-b border-purple-200/60">
+                    <UserCheck className="w-4 h-4 text-purple-700" />
+                    <span className="font-bold text-xs text-purple-950">Patient & Mandatory Hospital Reference</span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                        Patient Full Name
+                      </label>
+                      <input
+                        type="text"
+                        value={newReqPatientName}
+                        onChange={(e) => setNewReqPatientName(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold"
+                        placeholder="e.g. Rameshwar Singh"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                        Demographics (Age / Gender)
+                      </label>
+                      <input
+                        type="text"
+                        value={newReqPatientAge}
+                        onChange={(e) => setNewReqPatientAge(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs"
+                        placeholder="e.g. 45 Yrs • Male"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                        Attendant Name & Relation
+                      </label>
+                      <input
+                        type="text"
+                        value={newReqAttendantName}
+                        onChange={(e) => setNewReqAttendantName(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs"
+                        placeholder="e.g. Sunita Singh (Wife)"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                        Attendant Emergency Contact
+                      </label>
+                      <input
+                        type="text"
+                        value={newReqAttendantContact}
+                        onChange={(e) => setNewReqAttendantContact(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono text-xs"
+                        placeholder="e.g. +91 98711 00293"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Mandatory Certified Hospital Reference Sub-box */}
+                  <div className="p-3 rounded-xl bg-purple-100/60 border border-purple-300/80 space-y-2.5">
+                    <span className="text-[10px] font-bold text-purple-900 uppercase tracking-wider block">
+                      Certified Treating Hospital Reference (Mandatory)
+                    </span>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <div>
+                        <label className="block text-[9px] font-bold text-purple-900 uppercase mb-0.5">
+                          Referring Hospital
+                        </label>
+                        <select
+                          value={newReqRefHospital}
+                          onChange={(e) => setNewReqRefHospital(e.target.value)}
+                          className="w-full px-2.5 py-1.5 rounded-lg border border-purple-300 bg-white font-semibold text-xs text-purple-950"
+                        >
+                          <option value="Fortis Memorial Research Institute">Fortis Memorial Research Institute</option>
+                          <option value="Max Super Speciality Saket">Max Super Speciality Saket</option>
+                          <option value="AIIMS Trauma & Emergency Centre">AIIMS Trauma & Emergency Centre</option>
+                          <option value="Apollo Multispecialty Hospital">Apollo Multispecialty Hospital</option>
+                          <option value="Medanta The Medicity Hospital">Medanta The Medicity Hospital</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-[9px] font-bold text-purple-900 uppercase mb-0.5">
+                          Admission / IPD Case No.
+                        </label>
+                        <input
+                          type="text"
+                          value={newReqRefCaseNo}
+                          onChange={(e) => setNewReqRefCaseNo(e.target.value)}
+                          className="w-full px-2.5 py-1.5 rounded-lg border border-purple-300 bg-white font-mono font-bold text-xs text-purple-950"
+                          placeholder="e.g. IPD-MAX-2026-9041"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[9px] font-bold text-purple-900 uppercase mb-0.5">
+                          Treating Physician / Surgeon
+                        </label>
+                        <input
+                          type="text"
+                          value={newReqRefDoctor}
+                          onChange={(e) => setNewReqRefDoctor(e.target.value)}
+                          className="w-full px-2.5 py-1.5 rounded-lg border border-purple-300 bg-white text-xs font-semibold"
+                          placeholder="e.g. Dr. Rajesh Khanna"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[9px] font-bold text-purple-900 uppercase mb-0.5">
+                          Doctor Council Reg. No.
+                        </label>
+                        <input
+                          type="text"
+                          value={newReqRefDoctorReg}
+                          onChange={(e) => setNewReqRefDoctorReg(e.target.value)}
+                          className="w-full px-2.5 py-1.5 rounded-lg border border-purple-300 bg-white font-mono text-xs"
+                          placeholder="e.g. MCI-DL-2009-3120"
+                        />
+                      </div>
+                    </div>
+
+                    <label className="flex items-center gap-2 text-xs font-semibold text-purple-950 pt-1 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={newReqSlipVerified}
+                        onChange={(e) => setNewReqSlipVerified(e.target.checked)}
+                        className="rounded text-purple-600 focus:ring-purple-500 w-4 h-4 cursor-pointer"
+                      />
+                      <span>Physical Hospital Requisition Slip Signed & Stamped Verified</span>
+                    </label>
+                  </div>
+                </div>
+              )}
+
+              {/* COMMON CLINICAL BLOOD REQUIREMENTS */}
+              <div className="space-y-3 p-4 rounded-2xl bg-rose-50/50 border border-rose-200">
+                <span className="text-[10px] font-bold text-rose-800 uppercase tracking-wider block">
+                  Requisitioned Blood Specimen
+                </span>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label className="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                      Blood Group
+                    </label>
+                    <select
+                      value={newReqBloodGroup}
+                      onChange={(e) => setNewReqBloodGroup(e.target.value as BloodGroup)}
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono font-bold text-xs"
+                    >
+                      {(['O-', 'O+', 'A-', 'A+', 'B-', 'B+', 'AB-', 'AB+'] as BloodGroup[]).map(g => (
+                        <option key={g} value={g}>{g}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                      Component Type
+                    </label>
+                    <select
+                      value={newReqComponent}
+                      onChange={(e) => setNewReqComponent(e.target.value as BloodComponent)}
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-medium"
+                    >
+                      <option value="Packed Red Blood Cells (PRBC)">PRBC (Red Cells)</option>
+                      <option value="Platelets">Platelets</option>
+                      <option value="Fresh Frozen Plasma (FFP)">FFP (Plasma)</option>
+                      <option value="Cryoprecipitate">Cryoprecipitate</option>
+                      <option value="Whole Blood">Whole Blood</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                      Units Requested
+                    </label>
+                    <input
+                      type="number"
+                      min="1"
+                      max="10"
+                      value={newReqUnits}
+                      onChange={(e) => setNewReqUnits(parseInt(e.target.value) || 1)}
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono font-bold text-xs"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                      Clinical Urgency Tier
+                    </label>
+                    <select
+                      value={newReqPriority}
+                      onChange={(e) => setNewReqPriority(e.target.value as BloodRequestPriority)}
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold text-xs"
+                    >
+                      <option value="Critical">Critical (Immediate STAT Transfusion)</option>
+                      <option value="Urgent">Urgent (Within 2 Hours)</option>
+                      <option value="Routine">Routine (Elective / Scheduled Surgery)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                      Documented Clinical Indication
+                    </label>
+                    <input
+                      type="text"
+                      value={newReqIndication}
+                      onChange={(e) => setNewReqIndication(e.target.value)}
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs"
+                      placeholder="e.g. Acute hemorrhagic shock post trauma"
+                    />
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            {/* Modal Actions */}
+            <div className="flex items-center justify-between gap-3 p-4 sm:p-5 border-t border-slate-200 bg-slate-50 flex-shrink-0">
+              <button
+                type="button"
+                onClick={() => setIsCreateRequisitionModalOpen(false)}
+                className="py-2.5 px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs cursor-pointer transition-colors"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                onClick={handleCreateRequisition}
+                className="py-2.5 px-5 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 text-white font-bold text-xs hover:shadow-md cursor-pointer flex items-center gap-1.5 transition-all shadow-sm"
+              >
+                <Check className="w-4 h-4" />
+                <span>Validate & Queue Requisition</span>
+              </button>
+            </div>
           </div>
         </div>
       )}
