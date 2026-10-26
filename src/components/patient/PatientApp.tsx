@@ -33,6 +33,7 @@ import { PatientHamburgerDrawer } from './PatientHamburgerDrawer';
 import { PatientAuth } from './PatientAuth';
 import { PatientReferralRewards } from './PatientReferralRewards';
 import { ShareSettings } from './ShareSettings';
+import { UserSupportCenter } from '../support/UserSupportCenter';
 
 export const PatientApp: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -83,6 +84,8 @@ export const PatientApp: React.FC = () => {
         return <PatientReferralRewards />;
       case 'share-settings':
         return <ShareSettings />;
+      case 'support':
+        return <UserSupportCenter userRole="patient" onBack={() => setPatientScreen('profile')} />;
       default:
         return <PatientHome />;
     }
@@ -167,8 +170,8 @@ export const PatientApp: React.FC = () => {
             <button
               onClick={() => setIsAiDrawerOpen(true)}
               className={`${patientViewMode === 'mobile-frame'
-                  ? 'absolute bottom-16 right-4'
-                  : 'fixed bottom-6 right-6 sm:bottom-8 sm:right-8'
+                ? 'absolute bottom-16 right-4'
+                : 'fixed bottom-6 right-6 sm:bottom-8 sm:right-8'
                 } z-40 p-2.5 sm:p-3 rounded-full bg-gradient-to-tr from-sky-600 to-teal-500 text-white shadow-floating hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 group cursor-pointer`}
               title="Open Prancura AI Assistant"
             >
@@ -191,8 +194,8 @@ export const PatientApp: React.FC = () => {
             <button
               onClick={() => setPatientScreen('doctors')}
               className={`flex-1 min-w-0 flex flex-col items-center gap-0.5 p-1 rounded-xl transition-colors ${patientScreen === 'doctors' || patientScreen === 'doctor-detail'
-                  ? 'text-sky-600 font-bold'
-                  : 'text-slate-400 hover:text-slate-600'
+                ? 'text-sky-600 font-bold'
+                : 'text-slate-400 hover:text-slate-600'
                 }`}
             >
               <Stethoscope className="w-4 sm:w-5 h-4 sm:h-5 flex-shrink-0" />
@@ -202,8 +205,8 @@ export const PatientApp: React.FC = () => {
             <button
               onClick={() => setPatientScreen('appointments')}
               className={`flex-1 min-w-0 relative flex flex-col items-center gap-0.5 p-1 rounded-xl transition-colors ${patientScreen === 'appointments' || patientScreen === 'telehealth'
-                  ? 'text-sky-600 font-bold'
-                  : 'text-slate-400 hover:text-slate-600'
+                ? 'text-sky-600 font-bold'
+                : 'text-slate-400 hover:text-slate-600'
                 }`}
             >
               <Calendar className="w-4 sm:w-5 h-4 sm:h-5 flex-shrink-0" />
@@ -217,8 +220,8 @@ export const PatientApp: React.FC = () => {
               id="nav-emergency"
               onClick={() => setPatientScreen('emergency')}
               className={`flex-1 min-w-0 relative flex flex-col items-center gap-0.5 p-1 rounded-xl transition-colors ${patientScreen === 'emergency' || patientScreen === 'blood-bank'
-                  ? 'text-rose-600 font-bold'
-                  : 'text-slate-400 hover:text-rose-600'
+                ? 'text-rose-600 font-bold'
+                : 'text-slate-400 hover:text-rose-600'
                 }`}
             >
               <div className="relative">

@@ -236,7 +236,7 @@ export const PharmacyDiscovery: React.FC = () => {
                 setOrderPlaced(false);
                 setIsCartOpen(false);
               }}
-              className="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs"
+              className="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-xs cursor-pointer transition-colors"
             >
               Continue Browsing
             </button>

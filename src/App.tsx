@@ -15,6 +15,7 @@ import { LaboratoryPortal } from './components/laboratory/LaboratoryPortal';
 import { RadiologyPortal } from './components/imaging/RadiologyPortal';
 import { EquipmentHubPortal } from './components/equipment/EquipmentHubPortal';
 import { ClinicPortal } from './components/clinic/ClinicPortal';
+import { DedicatedSupportPortal } from './components/support/DedicatedSupportPortal';
 
 const PrototypeRoot: React.FC = () => {
   const { role } = usePlatform();
@@ -39,6 +40,7 @@ const PrototypeRoot: React.FC = () => {
         {role === 'paramedic' && <ParamedicPortal />}
         {role === 'equipment' && <EquipmentHubPortal />}
         {role === 'admin' && <AdminPortal />}
+        {role === 'support' && <DedicatedSupportPortal />}
       </div>
 
       {/* Floating Global Toasts */}

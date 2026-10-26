@@ -29,23 +29,17 @@ interface ClinicPrescriptionManagerProps {
   prescriptions: ClinicPrescription[];
   patients: ClinicPatient[];
   doctors: ClinicDoctor[];
-  appointments?: ClinicAppointment[];
-  branches?: ClinicBranch[];
-  activeBranchFilter?: string;
-  onCreatePrescription?: (newRx: ClinicPrescription) => void;
-  onAddPrescription?: (newRx: ClinicPrescription) => void;
-  onReferToPharmacy?: (rx: ClinicPrescription) => void;
+  appointments: ClinicAppointment[];
+  onCreatePrescription: (newRx: ClinicPrescription) => void;
+  onReferToPharmacy: (rx: ClinicPrescription) => void;
 }
 
 export const ClinicPrescriptionManager: React.FC<ClinicPrescriptionManagerProps> = ({
-  prescriptions = [],
-  patients = [],
-  doctors = [],
-  appointments = [],
-  branches = [],
-  activeBranchFilter = 'all',
+  prescriptions,
+  patients,
+  doctors,
+  appointments,
   onCreatePrescription,
-  onAddPrescription,
   onReferToPharmacy
 }) => {
   const { showToast } = usePlatform();
@@ -80,15 +74,12 @@ export const ClinicPrescriptionManager: React.FC<ClinicPrescriptionManagerProps>
     }
   ]);
 
-  const filteredPrescriptions = prescriptions.filter(p => {
-    const matchesBranch = !activeBranchFilter || activeBranchFilter === 'all' || p.branchId === activeBranchFilter;
-    const matchesSearch = 
-      p.patientName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.doctorName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.diagnosis.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesBranch && matchesSearch;
-  });
+  const filteredPrescriptions = prescriptions.filter(p =>
+    p.patientName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    p.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    p.doctorName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    p.diagnosis.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   const handleAddMedicineRow = () => {
     setMedicineRows(prev => [
@@ -121,11 +112,6 @@ export const ClinicPrescriptionManager: React.FC<ClinicPrescriptionManagerProps>
     const patient = patients.find(p => p.id === selectedPatientId) || patients[0];
     const doctor = doctors.find(d => d.id === selectedDoctorId) || doctors[0];
 
-    if (!patient || !doctor) {
-      showToast('error', 'Incomplete Form', 'Please ensure a patient and doctor are selected.');
-      return;
-    }
-
     if (medicineRows.some(m => !m.name.trim())) {
       showToast('error', 'Incomplete Form', 'Please fill in medication names for all rows.');
       return;
@@ -140,7 +126,7 @@ export const ClinicPrescriptionManager: React.FC<ClinicPrescriptionManagerProps>
       doctorId: doctor.id,
       doctorName: doctor.name,
       appointmentId: selectedAppointmentId || 'APT-OPD-WALKIN',
-      branchId: activeBranchFilter !== 'all' ? activeBranchFilter : (branches[0]?.id || 'branch-1'),
+      branchId: 'branch-1',
       issueDate: '2026-10-26',
       diagnosis,
       medicines: medicineRows,
@@ -149,11 +135,7 @@ export const ClinicPrescriptionManager: React.FC<ClinicPrescriptionManagerProps>
       status: 'Active'
     };
 
-    if (onCreatePrescription) {
-      onCreatePrescription(newRx);
-    } else if (onAddPrescription) {
-      onAddPrescription(newRx);
-    }
+    onCreatePrescription(newRx);
     setIsCreateModalOpen(false);
     showToast('success', 'e-Prescription Issued', `Signed digital prescription ${newRx.id} generated for ${patient.name}.`);
   };
@@ -164,7 +146,7 @@ export const ClinicPrescriptionManager: React.FC<ClinicPrescriptionManagerProps>
 
   return (
     <div className="space-y-6">
-      
+
       {/* Top Header Card */}
       <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-card">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
@@ -274,13 +256,7 @@ export const ClinicPrescriptionManager: React.FC<ClinicPrescriptionManagerProps>
                       </button>
 
                       <button
-                        onClick={() => {
-                          if (onReferToPharmacy) {
-                            onReferToPharmacy(rx);
-                          } else {
-                            showToast('success', 'e-Prescription Dispatched', `Prescription ${rx.id} routed to partner pharmacy.`);
-                          }
-                        }}
+                        onClick={() => onReferToPharmacy(rx)}
                         className="px-2.5 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold cursor-pointer"
                         title="Route to Partner Pharmacy"
                       >
@@ -487,7 +463,7 @@ export const ClinicPrescriptionManager: React.FC<ClinicPrescriptionManagerProps>
       {previewPrescription && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in">
           <div className="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 animate-in zoom-in-95">
-            
+
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 no-print">
               <span className="text-xs font-bold text-slate-500 uppercase">Print-Friendly Prescription Dossier</span>
               <div className="flex items-center gap-2">

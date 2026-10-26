@@ -1,16 +1,17 @@
 import React from 'react';
 import { usePlatform } from '../../context/PlatformContext';
-import { 
-  LayoutDashboard, 
-  Video, 
-  Calendar, 
-  DollarSign, 
-  ShieldCheck, 
-  User, 
-  LogOut, 
-  CheckCircle2, 
+import {
+  LayoutDashboard,
+  Video,
+  Calendar,
+  DollarSign,
+  ShieldCheck,
+  User,
+  LogOut,
+  CheckCircle2,
   Bell,
-  Building2
+  Building2,
+  LifeBuoy
 } from 'lucide-react';
 import { DoctorDashboard } from './DoctorDashboard';
 import { DoctorConsultationRoom } from './DoctorConsultationRoom';
@@ -18,13 +19,16 @@ import { DoctorSchedule } from './DoctorSchedule';
 import { DoctorEarnings } from './DoctorEarnings';
 import { DoctorPharmacyReferrals } from './DoctorPharmacyReferrals';
 import { DoctorAuth } from './DoctorAuth';
+import { UserSupportCenter } from '../support/UserSupportCenter';
 
 export const DoctorPortal: React.FC = () => {
-  const { doctorScreen, setDoctorScreen, setRole, doctorAuth, logoutDoctor, doctorRewardPoints } = usePlatform();
+  const { doctorScreen, setDoctorScreen, setRole, doctorAuth, logoutDoctor, doctorRewardPoints, tickets } = usePlatform();
 
   if (!doctorAuth.isAuthenticated) {
     return <DoctorAuth />;
   }
+
+  const doctorOpenTicketsCount = tickets.filter(t => t.userRole === 'doctor' && t.status !== 'Resolved' && t.status !== 'Closed').length;
 
   const navItems = [
     { id: 'dashboard' as const, name: 'Patient Queue & Stats', icon: LayoutDashboard },
@@ -32,15 +36,16 @@ export const DoctorPortal: React.FC = () => {
     { id: 'pharmacy-referrals' as const, name: 'Pharmacy Referrals & Points', icon: Building2, badge: `${doctorRewardPoints} pts` },
     { id: 'schedule' as const, name: 'Availability & Slots', icon: Calendar },
     { id: 'earnings' as const, name: 'Earnings & Payouts', icon: DollarSign },
+    { id: 'support' as const, name: 'Support & Helpdesk', icon: LifeBuoy, badge: doctorOpenTicketsCount > 0 ? `${doctorOpenTicketsCount}` : undefined },
   ];
 
   return (
     <div className="min-h-[calc(100vh-64px)] bg-slate-100 flex flex-col md:flex-row">
-      
+
       {/* Doctor Portal Sidebar - Responsive Horizontal Tabs on Mobile, Vertical Sidebar on Desktop */}
       <aside className="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200/90 p-3 sm:p-5 flex flex-col justify-between flex-shrink-0">
         <div className="space-y-3 sm:space-y-6">
-          
+
           {/* Doctor Info Pill */}
           <div className="flex items-center justify-between md:justify-start gap-3 p-2.5 sm:p-3 rounded-2xl bg-sky-50/70 border border-sky-100">
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
@@ -89,20 +94,18 @@ export const DoctorPortal: React.FC = () => {
                 <button
                   key={item.id}
                   onClick={() => setDoctorScreen(item.id)}
-                  className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl text-xs font-semibold transition-all text-left cursor-pointer whitespace-nowrap md:whitespace-normal ${
-                    isActive
+                  className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl text-xs font-semibold transition-all text-left cursor-pointer whitespace-nowrap md:whitespace-normal ${isActive
                       ? 'bg-sky-600 text-white shadow-xs'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center gap-2 sm:gap-3">
                     <Icon className="w-4 h-4 stroke-[2.2] flex-shrink-0" />
                     <span>{item.name}</span>
                   </div>
                   {item.badge && (
-                    <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ml-1.5 flex-shrink-0 ${
-                      isActive ? 'bg-white/20 text-white' : 'bg-amber-100 text-amber-800 border border-amber-200'
-                    }`}>
+                    <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ml-1.5 flex-shrink-0 ${isActive ? 'bg-white/20 text-white' : 'bg-amber-100 text-amber-800 border border-amber-200'
+                      }`}>
                       {item.badge}
                     </span>
                   )}
@@ -141,6 +144,7 @@ export const DoctorPortal: React.FC = () => {
         {doctorScreen === 'pharmacy-referrals' && <DoctorPharmacyReferrals />}
         {doctorScreen === 'schedule' && <DoctorSchedule />}
         {doctorScreen === 'earnings' && <DoctorEarnings />}
+        {doctorScreen === 'support' && <UserSupportCenter userRole="doctor" />}
       </main>
 
     </div>

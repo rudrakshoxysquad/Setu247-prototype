@@ -54,13 +54,13 @@ export interface ClinicPatient {
   notes: string;
 }
 
-export type ClinicAppointmentStatus = 
-  | 'Scheduled' 
-  | 'Confirmed' 
-  | 'Checked In' 
-  | 'In Consultation' 
-  | 'Completed' 
-  | 'Cancelled' 
+export type ClinicAppointmentStatus =
+  | 'Scheduled'
+  | 'Confirmed'
+  | 'Checked In'
+  | 'In Consultation'
+  | 'Completed'
+  | 'Cancelled'
   | 'No Show';
 
 export interface ClinicAppointment {
@@ -140,14 +140,14 @@ export interface ClinicInvoice {
   notes?: string;
 }
 
-export type PharmacyReferralStatus = 
-  | 'Draft' 
-  | 'Sent' 
-  | 'Accepted' 
-  | 'Processing' 
-  | 'Ready for Collection' 
-  | 'Dispatched' 
-  | 'Completed' 
+export type PharmacyReferralStatus =
+  | 'Draft'
+  | 'Sent'
+  | 'Accepted'
+  | 'Processing'
+  | 'Ready for Collection'
+  | 'Dispatched'
+  | 'Completed'
   | 'Cancelled';
 
 export interface ClinicPharmacyReferral {
@@ -166,15 +166,15 @@ export interface ClinicPharmacyReferral {
   notes?: string;
 }
 
-export type LabReferralStatus = 
-  | 'Draft' 
-  | 'Sent' 
-  | 'Accepted' 
-  | 'Scheduled' 
-  | 'Sample Collection Pending' 
-  | 'Processing' 
-  | 'Report Available' 
-  | 'Completed' 
+export type LabReferralStatus =
+  | 'Draft'
+  | 'Sent'
+  | 'Accepted'
+  | 'Scheduled'
+  | 'Sample Collection Pending'
+  | 'Processing'
+  | 'Report Available'
+  | 'Completed'
   | 'Cancelled';
 
 export interface ClinicLabReferral {
@@ -227,7 +227,7 @@ export interface ClinicProfile {
   verificationStatus: 'Verified' | 'Pending Verification';
 }
 
-export type ClinicScreen = 
+export type ClinicScreen =
   | 'dashboard'
   | 'profile'
   | 'branches'
@@ -240,4 +240,5 @@ export type ClinicScreen =
   | 'pharmacy-referrals'
   | 'lab-referrals'
   | 'notifications'
+  | 'support'
   | 'settings';

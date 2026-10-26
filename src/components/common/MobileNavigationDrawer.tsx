@@ -44,7 +44,9 @@ import {
   Users,
   Bell,
   Settings,
-  Store
+  Store,
+  Headphones,
+  BookOpen
 } from 'lucide-react';
 import { UserRole, PatientScreen, DoctorScreen, AdminScreen } from '../../types';
 
@@ -165,6 +167,7 @@ export const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({
       case 'paramedic': return 'Paramedic Care';
       case 'equipment': return 'Equipment Hub';
       case 'admin': return 'Super Admin';
+      case 'support': return 'Dedicated Support Interface';
       default: return 'Portal';
     }
   };
@@ -438,6 +441,26 @@ export const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({
             { id: 'hospitals', label: 'Hospital Facility Accreditation', icon: Building2 },
             { id: 'logs', label: 'HIPAA & ABDM Audit Logs', icon: ShieldCheck },
             { id: 'analytics', label: 'Ecosystem Analytics & Metrics', icon: Layers },
+          ]
+        },
+        {
+          id: 'support' as UserRole,
+          name: 'Dedicated Support Interface',
+          icon: Headphones,
+          color: 'from-sky-600 to-teal-600',
+          textColor: 'text-sky-800',
+          bgColor: 'bg-sky-50',
+          borderColor: 'border-sky-200',
+          badge: 'All Portals',
+          badgeColor: 'bg-sky-100 text-sky-800',
+          subItems: [
+            { id: 'all', label: 'All Unified Support Tickets', icon: Layers },
+            { id: 'patient', label: 'Patient & Citizen Support', icon: User },
+            { id: 'doctor', label: 'Doctor Telehealth Support', icon: Stethoscope },
+            { id: 'clinic', label: 'Clinic Network Support', icon: Building },
+            { id: 'hospital', label: 'Hospital EHR & ABDM Support', icon: Building2 },
+            { id: 'sla-policy', label: 'SLA Policy Configuration', icon: Clock },
+            { id: 'knowledge-base', label: 'Knowledge Base & FAQs', icon: BookOpen },
           ]
         }
       ]

@@ -459,7 +459,7 @@ export const LabRadiologyDiscovery: React.FC = () => {
                 </p>
                 <button
                   onClick={() => setSelectedTest(null)}
-                  className="mt-2 w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs cursor-pointer"
+                  className="mt-2 w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-xs cursor-pointer transition-colors"
                 >
                   Done
                 </button>

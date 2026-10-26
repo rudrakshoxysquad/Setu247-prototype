@@ -73,7 +73,7 @@ export const UserDirectory: React.FC = () => {
 
         <button
           onClick={handleExportUsers}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition-all cursor-pointer self-start sm:self-auto"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-xs transition-all cursor-pointer self-start sm:self-auto"
         >
           <Download className="w-4 h-4" />
           <span>Export Citizen Registry (CSV)</span>

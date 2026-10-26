@@ -1,21 +1,22 @@
 import React, { useState } from 'react';
 import { usePlatform } from '../../context/PlatformContext';
-import { 
-  User, 
-  Users, 
-  ShieldCheck, 
+import {
+  User,
+  Users,
+  ShieldCheck,
   Shield,
-  Phone, 
-  Heart, 
-  FileText, 
-  Sparkles, 
-  ChevronRight, 
-  Plus, 
+  Phone,
+  Heart,
+  FileText,
+  Sparkles,
+  ChevronRight,
+  Plus,
   CreditCard,
   Droplet,
   ArrowLeft,
   LogOut,
-  Gift
+  Gift,
+  LifeBuoy
 } from 'lucide-react';
 
 export const PatientProfile: React.FC = () => {
@@ -51,11 +52,11 @@ export const PatientProfile: React.FC = () => {
 
   return (
     <div className="space-y-4 pb-20">
-      
+
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <button 
+          <button
             onClick={() => setPatientScreen('home')}
             className="p-1 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100"
           >
@@ -98,7 +99,7 @@ export const PatientProfile: React.FC = () => {
       </div>
 
       {/* Payment Records & Tax Invoices Quick Card */}
-      <div 
+      <div
         id="btn-profile-payment-records"
         onClick={() => setPatientScreen('payments')}
         className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 shadow-card hover:border-emerald-300 hover:shadow-elevated transition-all cursor-pointer flex items-center justify-between"
@@ -126,7 +127,7 @@ export const PatientProfile: React.FC = () => {
       </div>
 
       {/* Refer & Earn Health Rewards Card */}
-      <div 
+      <div
         id="btn-profile-referrals"
         onClick={() => setPatientScreen('referrals')}
         className="bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-rose-500/10 rounded-3xl p-4 sm:p-5 border border-amber-200/80 shadow-card hover:border-amber-400 hover:shadow-elevated transition-all cursor-pointer flex items-center justify-between"
@@ -154,7 +155,7 @@ export const PatientProfile: React.FC = () => {
       </div>
 
       {/* Data Sharing & Privacy Settings Card */}
-      <div 
+      <div
         id="btn-profile-data-sharing"
         onClick={() => setPatientScreen('share-settings')}
         className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 shadow-card hover:border-sky-300 hover:shadow-elevated transition-all cursor-pointer flex items-center justify-between"
@@ -251,6 +252,28 @@ export const PatientProfile: React.FC = () => {
             </div>
           </div>
         )}
+      </div>
+
+      {/* Help & Support Desk Card */}
+      <div 
+        onClick={() => setPatientScreen('support')}
+        className="bg-white rounded-3xl p-4.5 border border-slate-200 shadow-card hover:border-sky-300 hover:shadow-md transition-all cursor-pointer flex items-center justify-between group"
+      >
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-2xl bg-sky-50 text-sky-600 border border-sky-100 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+            <LifeBuoy className="w-5 h-5" />
+          </div>
+          <div>
+            <h4 className="text-xs font-black text-slate-900 group-hover:text-sky-600 transition-colors">Help &amp; Support Helpdesk</h4>
+            <p className="text-[11px] text-slate-500">Billing disputes, SLA escalations &amp; FAQs</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <span className="text-[10px] font-bold text-sky-700 bg-sky-50 border border-sky-200 px-2 py-0.5 rounded-full">
+            24/7 SLA
+          </span>
+          <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-sky-600 transition-colors" />
+        </div>
       </div>
 
       {/* Account Sign Out Action */}

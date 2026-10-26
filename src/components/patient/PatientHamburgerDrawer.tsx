@@ -1,19 +1,19 @@
 import React, { useState } from 'react';
 import { usePlatform } from '../../context/PlatformContext';
-import { 
-  X, 
-  User, 
-  CreditCard, 
-  Calendar, 
-  FileText, 
-  ShieldCheck, 
+import {
+  X,
+  User,
+  CreditCard,
+  Calendar,
+  FileText,
+  ShieldCheck,
   Shield,
-  LifeBuoy, 
-  Settings, 
-  LogOut, 
-  ChevronRight, 
-  CheckCircle2, 
-  Phone, 
+  LifeBuoy,
+  Settings,
+  LogOut,
+  ChevronRight,
+  CheckCircle2,
+  Phone,
   RotateCcw,
   ExternalLink,
   ShieldAlert,
@@ -26,11 +26,11 @@ interface PatientHamburgerDrawerProps {
 }
 
 export const PatientHamburgerDrawer: React.FC<PatientHamburgerDrawerProps> = ({ isOpen, onClose }) => {
-  const { 
-    setPatientScreen, 
-    setIsAiDrawerOpen, 
-    paymentRecords, 
-    appointments, 
+  const {
+    setPatientScreen,
+    setIsAiDrawerOpen,
+    paymentRecords,
+    appointments,
     showToast,
     setRole,
     patientAuth,
@@ -53,20 +53,19 @@ export const PatientHamburgerDrawer: React.FC<PatientHamburgerDrawerProps> = ({ 
 
   return (
     <div className="absolute inset-0 z-50 flex overflow-hidden animate-in fade-in duration-200">
-      
+
       {/* Backdrop */}
-      <div 
+      <div
         onClick={onClose}
         className="absolute inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity cursor-pointer"
       />
 
       {/* Slide-out Drawer from Left */}
       <div className="relative w-[82%] max-w-[310px] bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-left duration-200">
-        
+
         {/* Drawer Header / Patient Profile Info */}
-        <div className={`p-4 bg-gradient-to-br from-slate-900 via-sky-950 to-teal-950 text-white relative overflow-hidden ${
-          patientViewMode === 'mobile-frame' ? 'pt-7' : 'pt-5'
-        }`}>
+        <div className={`p-4 bg-gradient-to-br from-slate-900 via-sky-950 to-teal-950 text-white relative overflow-hidden ${patientViewMode === 'mobile-frame' ? 'pt-7' : 'pt-5'
+          }`}>
           <div className="flex items-start justify-between relative z-10">
             <div className="flex items-center gap-3">
               <div className="relative">
@@ -116,7 +115,7 @@ export const PatientHamburgerDrawer: React.FC<PatientHamburgerDrawerProps> = ({ 
 
         {/* Scrollable Navigation List */}
         <div className="flex-1 overflow-y-auto p-4 space-y-4 text-xs">
-          
+
           {/* Main Account & Records */}
           <div>
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 block mb-1.5">
@@ -213,6 +212,20 @@ export const PatientHamburgerDrawer: React.FC<PatientHamburgerDrawerProps> = ({ 
                   <span>Insurance & Cashless TPA</span>
                 </div>
                 <span className="text-[10px] font-bold text-emerald-600">Active</span>
+              </button>
+
+              <button
+                id="drawer-nav-support"
+                onClick={() => handleNav('support')}
+                className="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 font-semibold transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <LifeBuoy className="w-4 h-4 text-sky-600" />
+                  <span>Help &amp; Support Desk</span>
+                </div>
+                <span className="text-[10px] font-bold bg-sky-50 text-sky-700 px-2 py-0.5 rounded-full border border-sky-200">
+                  24/7 SLA
+                </span>
               </button>
             </div>
           </div>

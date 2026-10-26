@@ -25,7 +25,8 @@ import {
   Scan,
   HeartHandshake,
   Menu,
-  Building
+  Building,
+  Headphones
 } from 'lucide-react';
 import { MobileNavigationDrawer } from './MobileNavigationDrawer';
 
@@ -92,6 +93,8 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
         return { label: 'Equipment Hub', icon: HeartHandshake, color: 'text-sky-700 bg-sky-50 border-sky-200' };
       case 'admin':
         return { label: 'Super Admin', icon: ShieldAlert, color: 'text-slate-800 bg-slate-100 border-slate-300' };
+      case 'support':
+        return { label: 'Dedicated Support', icon: Headphones, color: 'text-sky-700 bg-sky-50 border-sky-200' };
       default:
         return { label: 'Prancura', icon: Activity, color: 'text-sky-700 bg-sky-50 border-sky-200' };
     }
@@ -341,6 +344,22 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
                   <Lock className="w-2.5 h-2.5 text-slate-400 ml-0.5" />
                 </span>
               )}
+            </button>
+
+            <button
+              id="role-btn-support"
+              onClick={() => setRole('support')}
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                role === 'support'
+                  ? 'bg-white text-sky-700 shadow-sm border border-slate-200/80 font-bold'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <Headphones className="w-3.5 h-3.5 flex-shrink-0" />
+              <span>Dedicated Support</span>
+              <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200 ml-0.5 flex-shrink-0">
+                {tickets.length}
+              </span>
             </button>
           </div>
 

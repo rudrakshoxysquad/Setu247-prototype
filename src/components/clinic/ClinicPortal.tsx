@@ -1,22 +1,22 @@
 import React, { useState } from 'react';
 import { usePlatform } from '../../context/PlatformContext';
-import { 
-  ClinicScreen, 
-  ClinicProfile, 
-  ClinicBranch, 
-  ClinicDoctor, 
-  ClinicPatient, 
-  ClinicAppointment, 
-  ClinicPrescription, 
-  ClinicInvoice, 
-  ClinicPharmacyReferral, 
-  ClinicLabReferral, 
+import {
+  ClinicScreen,
+  ClinicProfile,
+  ClinicBranch,
+  ClinicDoctor,
+  ClinicPatient,
+  ClinicAppointment,
+  ClinicPrescription,
+  ClinicInvoice,
+  ClinicPharmacyReferral,
+  ClinicLabReferral,
   ClinicNotification,
   AppointmentStatus,
   PharmacyReferralStatus,
   LabReferralStatus
 } from '../../types/clinic';
-import { 
+import {
   INITIAL_CLINIC_PROFILE,
   INITIAL_CLINIC_BRANCHES,
   INITIAL_CLINIC_DOCTORS,
@@ -44,33 +44,35 @@ import { ClinicPharmacyReferrals } from './ClinicPharmacyReferrals';
 import { ClinicLabReferrals } from './ClinicLabReferrals';
 import { ClinicNotificationCenter } from './ClinicNotificationCenter';
 import { ClinicSettingsView } from './ClinicSettingsView';
+import { UserSupportCenter } from '../support/UserSupportCenter';
 
 // Icons
-import { 
-  LayoutDashboard, 
-  Building2, 
-  GitBranch, 
-  Stethoscope, 
-  Users, 
-  CalendarCheck, 
-  Calendar, 
-  FileText, 
-  Receipt, 
-  Pill, 
-  FlaskConical, 
-  Bell, 
-  Settings, 
-  LogOut, 
-  Building, 
-  ChevronDown, 
-  CheckCircle2, 
+import {
+  LayoutDashboard,
+  Building2,
+  GitBranch,
+  Stethoscope,
+  Users,
+  CalendarCheck,
+  Calendar,
+  FileText,
+  Receipt,
+  Pill,
+  FlaskConical,
+  Bell,
+  Settings,
+  LogOut,
+  Building,
+  ChevronDown,
+  CheckCircle2,
   MapPin,
   ShieldCheck,
-  RotateCcw
+  RotateCcw,
+  LifeBuoy
 } from 'lucide-react';
 
 export const ClinicPortal: React.FC = () => {
-  const { clinicAuth, logoutClinic, setRole } = usePlatform();
+  const { clinicAuth, logoutClinic, setRole, tickets } = usePlatform();
 
   // Navigation Screen State
   const [activeScreen, setActiveScreen] = useState<ClinicScreen>('dashboard');
@@ -314,58 +316,61 @@ export const ClinicPortal: React.FC = () => {
   // Nav Items definition (14 items as requested)
   const unreadCount = notifications.filter(n => !n.isRead).length;
 
+  const clinicOpenTicketsCount = tickets.filter(t => t.userRole === 'clinic' && t.status !== 'Resolved' && t.status !== 'Closed').length;
+
   const navItems = [
     { id: 'dashboard' as const, name: 'Dashboard', icon: LayoutDashboard, badge: null },
-    { id: 'profile' as const, name: 'Clinic Profile', icon: Building2, badge: 'NABH', badgeColor: 'bg-emerald-500/20 text-emerald-300' },
-    { id: 'branches' as const, name: 'Branch Management', icon: GitBranch, badge: `${branches.length} Centers`, badgeColor: 'bg-sky-500/20 text-sky-300' },
-    { id: 'doctors' as const, name: 'Doctor Management', icon: Stethoscope, badge: doctors.length, badgeColor: 'bg-indigo-500/20 text-indigo-300' },
-    { id: 'patients' as const, name: 'Patient Management', icon: Users, badge: patients.length, badgeColor: 'bg-slate-700 text-slate-200' },
-    { id: 'appointments' as const, name: 'Appointment Management', icon: CalendarCheck, badge: appointments.length, badgeColor: 'bg-sky-500/20 text-sky-300' },
+    { id: 'profile' as const, name: 'Clinic Profile', icon: Building2, badge: 'NABH', badgeColor: 'bg-emerald-50 text-emerald-700 border border-emerald-200' },
+    { id: 'branches' as const, name: 'Branch Management', icon: GitBranch, badge: `${branches.length} Centers`, badgeColor: 'bg-sky-50 text-sky-700 border border-sky-200' },
+    { id: 'doctors' as const, name: 'Doctor Management', icon: Stethoscope, badge: doctors.length, badgeColor: 'bg-indigo-50 text-indigo-700 border border-indigo-200' },
+    { id: 'patients' as const, name: 'Patient Management', icon: Users, badge: patients.length, badgeColor: 'bg-slate-100 text-slate-700 border border-slate-200' },
+    { id: 'appointments' as const, name: 'Appointment Management', icon: CalendarCheck, badge: appointments.length, badgeColor: 'bg-sky-50 text-sky-700 border border-sky-200' },
     { id: 'calendar' as const, name: 'Calendar Schedule', icon: Calendar, badge: null },
-    { id: 'prescriptions' as const, name: 'Prescription Management', icon: FileText, badge: prescriptions.length, badgeColor: 'bg-slate-700 text-slate-200' },
-    { id: 'billing' as const, name: 'Billing & Invoices', icon: Receipt, badge: invoices.length, badgeColor: 'bg-emerald-500/20 text-emerald-300' },
-    { id: 'pharmacy-referrals' as const, name: 'Pharmacy Referrals', icon: Pill, badge: pharmacyReferrals.length, badgeColor: 'bg-teal-500/20 text-teal-300' },
-    { id: 'lab-referrals' as const, name: 'Lab & Diagnostics', icon: FlaskConical, badge: labReferrals.length, badgeColor: 'bg-purple-500/20 text-purple-300' },
-    { id: 'notifications' as const, name: 'Notifications', icon: Bell, badge: unreadCount > 0 ? unreadCount : null, badgeColor: 'bg-rose-500 text-white' },
+    { id: 'prescriptions' as const, name: 'Prescription Management', icon: FileText, badge: prescriptions.length, badgeColor: 'bg-slate-100 text-slate-700 border border-slate-200' },
+    { id: 'billing' as const, name: 'Billing & Invoices', icon: Receipt, badge: invoices.length, badgeColor: 'bg-emerald-50 text-emerald-700 border border-emerald-200' },
+    { id: 'pharmacy-referrals' as const, name: 'Pharmacy Referrals', icon: Pill, badge: pharmacyReferrals.length, badgeColor: 'bg-teal-50 text-teal-700 border border-teal-200' },
+    { id: 'lab-referrals' as const, name: 'Lab & Diagnostics', icon: FlaskConical, badge: labReferrals.length, badgeColor: 'bg-purple-50 text-purple-700 border border-purple-200' },
+    { id: 'notifications' as const, name: 'Notifications', icon: Bell, badge: unreadCount > 0 ? unreadCount : null, badgeColor: 'bg-rose-50 text-rose-700 border border-rose-200' },
+    { id: 'support' as const, name: 'Support & Helpdesk', icon: LifeBuoy, badge: clinicOpenTicketsCount > 0 ? clinicOpenTicketsCount : null, badgeColor: 'bg-sky-50 text-sky-700 border border-sky-200' },
     { id: 'settings' as const, name: 'Settings & Compliance', icon: Settings, badge: null },
   ];
 
   return (
     <div className="min-h-[calc(100vh-64px)] bg-slate-100 flex flex-col md:flex-row w-full font-sans">
-      
-      {/* Clinic Dark Navy Sidebar */}
-      <aside className="w-full md:w-72 md:min-w-[280px] md:max-w-[280px] bg-slate-900 text-slate-300 p-3 sm:p-5 flex flex-col justify-between flex-shrink-0 border-b md:border-b-0 md:border-r border-slate-800 shadow-xl md:sticky md:top-16 md:h-[calc(100vh-64px)] md:overflow-y-auto">
+
+      {/* Clinic Clean Light Hospital Palette Sidebar */}
+      <aside className="w-full md:w-72 md:min-w-[280px] md:max-w-[280px] bg-white text-slate-700 p-3 sm:p-5 flex flex-col justify-between flex-shrink-0 border-b md:border-b-0 md:border-r border-slate-200/90 shadow-sm md:sticky md:top-16 md:h-[calc(100vh-64px)] md:overflow-y-auto">
         <div className="space-y-3 sm:space-y-5">
-          
+
           {/* Clinic Brand & User Info Pill */}
-          <div className="p-3 sm:p-3.5 rounded-2xl bg-white/5 border border-white/10">
+          <div className="p-3 sm:p-3.5 rounded-2xl bg-sky-50/70 border border-sky-100">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Building className="w-4 h-4 text-sky-400" />
-                <span className="text-[11px] font-bold text-white uppercase tracking-wider">
+                <Building className="w-4 h-4 text-sky-600" />
+                <span className="text-[11px] font-bold text-sky-800 uppercase tracking-wider">
                   Clinic Management
                 </span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" title="Network Online" />
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" title="Network Online" />
                 <button
                   onClick={logoutClinic}
-                  className="md:hidden p-1 text-slate-400 hover:text-rose-400 transition-colors"
+                  className="md:hidden p-1 text-slate-400 hover:text-rose-600 transition-colors"
                   title="Logout"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
-            
-            <p className="text-xs font-bold text-slate-100 mt-1.5 truncate">
+
+            <p className="text-xs font-bold text-slate-900 mt-1.5 truncate">
               {clinicProfile.name}
             </p>
             <div className="flex items-center gap-1.5 mt-0.5">
-              <span className="text-[10px] text-sky-300 font-semibold bg-sky-500/20 px-1.5 py-0.5 rounded border border-sky-500/30">
+              <span className="text-[10px] text-sky-700 font-semibold bg-sky-100 px-1.5 py-0.5 rounded border border-sky-200">
                 {clinicProfile.verificationStatus}
               </span>
-              <span className="text-[10px] text-slate-400 truncate">
+              <span className="text-[10px] text-slate-500 truncate">
                 {branches.length} Branches • {doctors.length} Doctors
               </span>
             </div>
@@ -381,11 +386,10 @@ export const ClinicPortal: React.FC = () => {
                   key={item.id}
                   id={`clinic-nav-${item.id}`}
                   onClick={() => setActiveScreen(item.id)}
-                  className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
-                    isActive
-                      ? 'bg-sky-600 text-white shadow-sm font-bold'
-                      : 'text-slate-300 hover:bg-white/10 hover:text-white bg-slate-800/60 md:bg-transparent'
-                  }`}
+                  className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${isActive
+                      ? 'bg-sky-600 text-white shadow-xs font-bold'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
+                    }`}
                 >
                   <div className="flex items-center gap-2 sm:gap-2.5 truncate">
                     <Icon className="w-4 h-4 flex-shrink-0" />
@@ -393,7 +397,7 @@ export const ClinicPortal: React.FC = () => {
                   </div>
 
                   {item.badge !== null && (
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ml-1 flex-shrink-0 ${item.badgeColor || 'bg-slate-700 text-slate-200'}`}>
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ml-1 flex-shrink-0 ${item.badgeColor || 'bg-slate-100 text-slate-700 border border-slate-200'}`}>
                       {item.badge}
                     </span>
                   )}
@@ -404,12 +408,12 @@ export const ClinicPortal: React.FC = () => {
         </div>
 
         {/* Bottom Sidebar Action: Logout & Quick Reset */}
-        <div className="pt-3 mt-3 border-t border-slate-800 hidden md:block space-y-1.5">
+        <div className="pt-3 mt-3 border-t border-slate-100 hidden md:block space-y-1.5">
           <button
             onClick={logoutClinic}
-            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:bg-rose-500/10 hover:text-rose-300 transition-colors"
+            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-rose-50 hover:text-rose-700 border border-slate-200 transition-colors"
           >
-            <LogOut className="w-4 h-4 text-slate-400" />
+            <LogOut className="w-4 h-4 text-slate-500" />
             <span>Logout / Exit Demo</span>
           </button>
         </div>
@@ -417,7 +421,7 @@ export const ClinicPortal: React.FC = () => {
 
       {/* Main Content Area */}
       <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 space-y-6 overflow-x-hidden">
-        
+
         {/* Global Multi-Branch & Quick Bar */}
         <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -430,8 +434,8 @@ export const ClinicPortal: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-sm font-bold text-slate-900">
-                  {activeBranchFilter === 'all' 
-                    ? 'All Clinics (Organization View)' 
+                  {activeBranchFilter === 'all'
+                    ? 'All Clinics (Organization View)'
                     : branches.find(b => b.id === activeBranchFilter)?.name || 'Selected Branch'}
                 </span>
                 <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">
@@ -492,7 +496,6 @@ export const ClinicPortal: React.FC = () => {
         {activeScreen === 'profile' && (
           <ClinicProfileView
             profile={clinicProfile}
-            branches={branches}
             branchesCount={branches.length}
             doctorsCount={doctors.length}
             onUpdateProfile={(updated) => setClinicProfile(updated)}
@@ -567,28 +570,9 @@ export const ClinicPortal: React.FC = () => {
             prescriptions={prescriptions}
             patients={patients}
             doctors={doctors}
-            appointments={appointments}
             branches={branches}
             activeBranchFilter={activeBranchFilter}
             onAddPrescription={handleAddPrescription}
-            onCreatePrescription={handleAddPrescription}
-            onReferToPharmacy={(rx) => {
-              handleAddPharmacyReferral({
-                id: `rx-ref-${Date.now().toString().slice(-4)}`,
-                patientId: rx.patientId,
-                patientName: rx.patientName,
-                doctorId: rx.doctorId,
-                doctorName: rx.doctorName,
-                appointmentId: rx.appointmentId,
-                prescriptionId: rx.id,
-                pharmacyName: 'Prancura Central Pharmacy Hub',
-                referralDate: '2026-10-26',
-                medicinesSummary: rx.medicines.map(m => `${m.name} (${m.dosage})`).join(', '),
-                deliveryPreference: 'Home Delivery',
-                status: 'Sent'
-              });
-              setActiveScreen('pharmacy-referrals');
-            }}
           />
         )}
 
@@ -635,6 +619,13 @@ export const ClinicPortal: React.FC = () => {
             onMarkAsRead={handleMarkNotificationRead}
             onMarkAllAsRead={handleMarkAllNotificationsRead}
             onNavigateToScreen={(scr) => setActiveScreen(scr)}
+          />
+        )}
+
+        {activeScreen === 'support' && (
+          <UserSupportCenter
+            userRole="clinic"
+            clinicBranchName={branches.find(b => b.id === activeBranchFilter)?.name || 'Central Clinic Hub'}
           />
         )}
 

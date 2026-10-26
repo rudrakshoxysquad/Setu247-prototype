@@ -1,15 +1,15 @@
 import React, { createContext, useContext, useState } from 'react';
-import { 
-  UserRole, 
-  PatientScreen, 
-  DoctorScreen, 
-  AdminScreen, 
-  Doctor, 
-  Appointment, 
-  Prescription, 
-  SupportTicket, 
-  NotificationItem, 
-  Medicine, 
+import {
+  UserRole,
+  PatientScreen,
+  DoctorScreen,
+  AdminScreen,
+  Doctor,
+  Appointment,
+  Prescription,
+  SupportTicket,
+  NotificationItem,
+  Medicine,
   InsurancePolicy,
   PaymentRecord,
   ReviewItem,
@@ -22,13 +22,20 @@ import {
   PharmacyReferralRecord,
   UserReferralRecord,
   PatientConsentGrant,
-  RecipientEntity
+  RecipientEntity,
+  TicketCategory,
+  TicketPriority,
+  TicketStatus,
+  SupportMessage,
+  SupportTimelineEvent,
+  HelpArticle,
+  SLAConfigItem,
+  DemoSupportAgent
 } from '../types';
-import { 
-  INITIAL_DOCTORS, 
-  INITIAL_APPOINTMENTS, 
-  MOCK_SUPPORT_TICKETS, 
-  INITIAL_NOTIFICATIONS, 
+import {
+  INITIAL_DOCTORS,
+  INITIAL_APPOINTMENTS,
+  INITIAL_NOTIFICATIONS,
   MOCK_INSURANCE,
   MOCK_MEDICINES,
   INITIAL_PAYMENT_RECORDS,
@@ -43,6 +50,11 @@ import {
   INITIAL_PHARMACY_REFERRALS,
   INITIAL_USER_REFERRALS
 } from '../mock/mockData';
+import {
+  INITIAL_SUPPORT_TICKETS,
+  DEFAULT_SLA_CONFIGS,
+  DEMO_SUPPORT_AGENTS
+} from '../mock/supportMockData';
 import {
   DEFAULT_RECIPIENTS,
   INITIAL_PATIENT_CONSENTS
@@ -101,9 +113,17 @@ interface PlatformContextType {
   cancelAppointment: (id: string) => void;
   completeAppointmentConsultation: (aptId: string, prescription: Prescription) => void;
 
-  // Support Tickets
+  // Support & Helpdesk
   tickets: SupportTicket[];
+  createTicket: (ticket: Omit<SupportTicket, 'id' | 'ticketNumber' | 'createdAt' | 'slaRemainingMinutes' | 'messages' | 'timeline'> & { initialMessage?: string }) => SupportTicket;
+  replyToTicket: (ticketId: string, message: string, senderName: string, senderRole: any, isInternalNote?: boolean) => void;
+  addInternalNote: (ticketId: string, noteText: string, authorName: string) => void;
+  updateTicketStatus: (ticketId: string, status: TicketStatus, note?: string) => void;
+  assignTicketAgent: (ticketId: string, agent: DemoSupportAgent) => void;
+  updateTicketPriority: (ticketId: string, priority: TicketPriority) => void;
   resolveTicket: (id: string, resolutionNote?: string) => void;
+  slaConfigs: SLAConfigItem[];
+  updateSLAConfig: (priority: TicketPriority, targetMinutes: number) => void;
 
   // Pharmacy Cart
   cart: CartItem[];
@@ -239,7 +259,8 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [appointments, setAppointments] = useState<Appointment[]>(INITIAL_APPOINTMENTS);
   const [selectedAppointmentId, setSelectedAppointmentId] = useState<string | null>('apt-101');
 
-  const [tickets, setTickets] = useState<SupportTicket[]>(MOCK_SUPPORT_TICKETS);
+  const [tickets, setTickets] = useState<SupportTicket[]>(INITIAL_SUPPORT_TICKETS);
+  const [slaConfigs, setSLAConfigs] = useState<SLAConfigItem[]>(DEFAULT_SLA_CONFIGS);
   const [notifications, setNotifications] = useState<NotificationItem[]>(INITIAL_NOTIFICATIONS);
   const [cart, setCart] = useState<CartItem[]>([
     { medicine: MOCK_MEDICINES[0], quantity: 1 }
@@ -687,21 +708,212 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       prev.map((apt) =>
         apt.id === aptId
           ? {
-              ...apt,
-              status: 'completed',
-              prescription
-            }
+            ...apt,
+            status: 'completed',
+            prescription
+          }
           : apt
       )
     );
     showToast('success', 'Consultation Concluded', 'Prescription generated & dispatched to patient digital health locker.');
   };
 
-  const resolveTicket = (id: string, resolutionNote?: string) => {
-    setTickets((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, status: 'Resolved' } : t))
+  const createTicket = (
+    ticketData: Omit<SupportTicket, 'id' | 'ticketNumber' | 'createdAt' | 'slaRemainingMinutes' | 'messages' | 'timeline'> & { initialMessage?: string }
+  ): SupportTicket => {
+    const id = `tick-${Date.now()}`;
+    const ticketNumber = `PRAN-TK-${Math.floor(8800 + Math.random() * 1000)}`;
+    const now = new Date().toLocaleString([], { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const targetConfig = slaConfigs.find(s => s.priority === ticketData.priority) || slaConfigs[2];
+    const slaTarget = targetConfig.targetMinutes;
+
+    const initialMsg: SupportMessage[] = ticketData.initialMessage ? [
+      {
+        id: `msg-${Date.now()}`,
+        senderName: ticketData.userName,
+        senderRole: ticketData.userRole,
+        senderAvatar: ticketData.userAvatar,
+        message: ticketData.initialMessage,
+        timestamp: now
+      }
+    ] : [];
+
+    const initialTimeline: SupportTimelineEvent[] = [
+      {
+        id: `tl-${Date.now()}`,
+        action: 'Ticket Created',
+        actor: ticketData.userName,
+        timestamp: now,
+        details: `Created under ${ticketData.category} with ${ticketData.priority} Priority`
+      }
+    ];
+
+    const newTicket: SupportTicket = {
+      ...ticketData,
+      id,
+      ticketNumber,
+      createdAt: now,
+      updatedAt: now,
+      slaTargetMinutes: slaTarget,
+      slaRemainingMinutes: slaTarget,
+      slaStatus: 'Within SLA',
+      status: 'Open',
+      assignedTo: ticketData.assignedTo || 'Unassigned',
+      messages: initialMsg,
+      timeline: initialTimeline
+    };
+
+    setTickets(prev => [newTicket, ...prev]);
+    showToast('success', 'Support Ticket Submitted', `Ticket ${ticketNumber} created. Target SLA: ~${slaTarget} mins.`);
+    return newTicket;
+  };
+
+  const replyToTicket = (
+    ticketId: string,
+    message: string,
+    senderName: string,
+    senderRole: any,
+    isInternalNote = false
+  ) => {
+    const now = new Date().toLocaleString([], { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const newMsg: SupportMessage = {
+      id: `msg-${Date.now()}`,
+      senderName,
+      senderRole,
+      message,
+      timestamp: now,
+      isInternalNote
+    };
+
+    const newTimelineEvent: SupportTimelineEvent = {
+      id: `tl-${Date.now()}`,
+      action: isInternalNote ? 'Internal Note Added' : 'Reply Sent',
+      actor: senderName,
+      timestamp: now,
+      details: isInternalNote ? 'Confidential note visible to Super Admin staff only' : message.slice(0, 60) + '...'
+    };
+
+    setTickets(prev =>
+      prev.map(t => {
+        if (t.id !== ticketId) return t;
+        const currentMessages = t.messages || [];
+        const currentTimeline = t.timeline || [];
+        return {
+          ...t,
+          updatedAt: now,
+          messages: [...currentMessages, newMsg],
+          timeline: [...currentTimeline, newTimelineEvent],
+          status: (!isInternalNote && senderRole !== 'admin') && t.status === 'Waiting for User' ? 'In Progress' : t.status
+        };
+      })
     );
-    showToast('success', 'Ticket Resolved', resolutionNote || 'The ticket status has been updated to Resolved.');
+
+    showToast(
+      isInternalNote ? 'info' : 'success',
+      isInternalNote ? 'Internal Audit Note Saved' : 'Reply Sent to Ticket',
+      isInternalNote ? 'Note added to audit trail.' : `Message posted to conversation thread.`
+    );
+  };
+
+  const addInternalNote = (ticketId: string, noteText: string, authorName: string) => {
+    replyToTicket(ticketId, noteText, authorName, 'admin', true);
+  };
+
+  const updateTicketStatus = (ticketId: string, status: TicketStatus, note?: string) => {
+    const now = new Date().toLocaleString([], { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    setTickets(prev =>
+      prev.map(t => {
+        if (t.id !== ticketId) return t;
+        const timeline = t.timeline || [];
+        const updatedTimeline: SupportTimelineEvent[] = [
+          ...timeline,
+          {
+            id: `tl-${Date.now()}`,
+            action: `Status Changed to ${status}`,
+            actor: 'Super Admin Desk',
+            timestamp: now,
+            details: note || `Status transitioned to ${status}`
+          }
+        ];
+        return {
+          ...t,
+          status,
+          updatedAt: now,
+          resolvedAt: status === 'Resolved' || status === 'Closed' ? now : t.resolvedAt,
+          resolutionNote: note || t.resolutionNote,
+          timeline: updatedTimeline
+        };
+      })
+    );
+    showToast('info', 'Ticket Status Updated', `Status changed to ${status}.`);
+  };
+
+  const assignTicketAgent = (ticketId: string, agent: DemoSupportAgent) => {
+    const now = new Date().toLocaleString([], { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    setTickets(prev =>
+      prev.map(t => {
+        if (t.id !== ticketId) return t;
+        const timeline = t.timeline || [];
+        return {
+          ...t,
+          assignedTo: agent.name,
+          assignedAgent: agent,
+          updatedAt: now,
+          timeline: [
+            ...timeline,
+            {
+              id: `tl-${Date.now()}`,
+              action: `Reassigned to ${agent.name}`,
+              actor: 'Super Admin',
+              timestamp: now,
+              details: `Designated to ${agent.role}`
+            }
+          ]
+        };
+      })
+    );
+    showToast('success', 'Ticket Assigned', `Ticket assigned to ${agent.name} (${agent.role}).`);
+  };
+
+  const updateTicketPriority = (ticketId: string, priority: TicketPriority) => {
+    const now = new Date().toLocaleString([], { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const config = slaConfigs.find(s => s.priority === priority);
+    const target = config?.targetMinutes || 240;
+
+    setTickets(prev =>
+      prev.map(t => {
+        if (t.id !== ticketId) return t;
+        const timeline = t.timeline || [];
+        return {
+          ...t,
+          priority,
+          slaTargetMinutes: target,
+          updatedAt: now,
+          timeline: [
+            ...timeline,
+            {
+              id: `tl-${Date.now()}`,
+              action: `Priority Adjusted to ${priority}`,
+              actor: 'Super Admin',
+              timestamp: now,
+              details: `SLA target recalibrated to ${target} minutes`
+            }
+          ]
+        };
+      })
+    );
+    showToast('warning', 'Priority Recalibrated', `Ticket priority set to ${priority} (${target} min SLA).`);
+  };
+
+  const resolveTicket = (id: string, resolutionNote?: string) => {
+    updateTicketStatus(id, 'Resolved', resolutionNote || 'The ticket status has been marked as Resolved.');
+  };
+
+  const updateSLAConfig = (priority: TicketPriority, targetMinutes: number) => {
+    setSLAConfigs(prev =>
+      prev.map(s => s.priority === priority ? { ...s, targetMinutes } : s)
+    );
+    showToast('success', 'SLA Policy Updated', `${priority} target adjusted to ${targetMinutes} minutes.`);
   };
 
   const addToCart = (med: Medicine) => {
@@ -834,7 +1046,15 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         cancelAppointment,
         completeAppointmentConsultation,
         tickets,
+        createTicket,
+        replyToTicket,
+        addInternalNote,
+        updateTicketStatus,
+        assignTicketAgent,
+        updateTicketPriority,
         resolveTicket,
+        slaConfigs,
+        updateSLAConfig,
         cart,
         addToCart,
         removeFromCart,

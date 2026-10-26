@@ -164,46 +164,46 @@ export const EmergencyAmbulance: React.FC = () => {
       ) : (
         /* Live Dispatch & Tracking Simulation */
         <div className="space-y-4">
-          <div className="bg-slate-900 text-white rounded-3xl p-5 shadow-floating border border-slate-800 relative overflow-hidden">
-            <div className="flex items-center justify-between pb-3 border-b border-white/10">
+          <div className="bg-white text-slate-800 rounded-3xl p-5 shadow-card border border-slate-200 relative overflow-hidden">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full bg-rose-500 animate-ping" />
-                <span className="text-xs font-bold tracking-wider uppercase text-rose-400">
+                <span className="text-xs font-bold tracking-wider uppercase text-rose-600">
                   Ambulance En Route
                 </span>
               </div>
-              <span className="text-xs font-bold bg-white/10 px-2.5 py-1 rounded-full">
+              <span className="text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-full">
                 ETA: {emergencyDispatch.etaMinutes} mins
               </span>
             </div>
 
             {/* Radar Simulation */}
             <div className="my-5 flex flex-col items-center justify-center">
-              <div className="relative w-32 h-32 rounded-full border-2 border-rose-500/30 flex items-center justify-center animate-pulse">
-                <div className="w-20 h-20 rounded-full border border-rose-500/50 flex items-center justify-center">
-                  <Navigation className="w-8 h-8 text-rose-500 animate-spin" />
+              <div className="relative w-32 h-32 rounded-full border-2 border-rose-200 flex items-center justify-center animate-pulse bg-rose-50/50">
+                <div className="w-20 h-20 rounded-full border border-rose-300 flex items-center justify-center">
+                  <Navigation className="w-8 h-8 text-rose-600 animate-spin" />
                 </div>
               </div>
-              <p className="text-xs font-bold text-white mt-3">Distance: 1.8 km and closing</p>
-              <p className="text-[11px] text-slate-400">Route: via Outer Ring Road (Clear traffic)</p>
+              <p className="text-xs font-bold text-slate-900 mt-3">Distance: 1.8 km and closing</p>
+              <p className="text-[11px] text-slate-500">Route: via Outer Ring Road (Clear traffic)</p>
             </div>
 
             {/* Driver & Vehicle info */}
-            <div className="p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10 text-xs space-y-2">
+            <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-2">
               <div className="flex justify-between items-center">
                 <div>
-                  <p className="font-bold text-white">{emergencyDispatch.driverName}</p>
-                  <p className="text-[10px] text-slate-300">Vehicle: {emergencyDispatch.vehicleNumber}</p>
+                  <p className="font-bold text-slate-900">{emergencyDispatch.driverName}</p>
+                  <p className="text-[10px] text-slate-500">Vehicle: {emergencyDispatch.vehicleNumber}</p>
                 </div>
                 <a
                   href={`tel:${emergencyDispatch.driverPhone}`}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-xs shadow-xs"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>Call Crew</span>
                 </a>
               </div>
-              <div className="pt-2 border-t border-white/10 text-[11px] text-slate-300">
+              <div className="pt-2 border-t border-slate-200 text-[11px] text-slate-600">
                 <span>Destination: <strong>{emergencyDispatch.hospital}</strong></span>
               </div>
             </div>

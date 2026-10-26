@@ -525,25 +525,27 @@ export const ParamedicPortal: React.FC = () => {
   // ==========================================
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-slate-900 text-white flex flex-col items-center justify-center p-4">
-        <div className="w-full max-w-md bg-slate-800/90 border border-slate-700 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-md space-y-6">
+      <div className="min-h-screen bg-slate-100 text-slate-800 flex flex-col items-center justify-center p-4">
+        <div className="w-full max-w-md bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-card space-y-6">
           
           <div className="text-center space-y-2">
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-teal-500/20 text-teal-400 border border-teal-500/30 mb-1">
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-sky-50 text-sky-600 border border-sky-100 mb-1">
               <HeartPulse className="w-8 h-8 animate-pulse" />
             </div>
-            <div className="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/30 uppercase">
-              DEMO MODE — NOT FOR REAL MEDICAL USE
+            <div>
+              <span className="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-wider bg-rose-50 text-rose-700 border border-rose-200 uppercase">
+                DEMO MODE — NOT FOR REAL MEDICAL USE
+              </span>
             </div>
-            <h1 className="text-2xl font-black text-white">Paramedical Field Terminal</h1>
-            <p className="text-xs text-slate-400">
+            <h1 className="text-2xl font-black text-slate-900">Paramedical Field Terminal</h1>
+            <p className="text-xs text-slate-500">
               Mobile-first emergency medical triage & pre-hospital care interface
             </p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                 Paramedic Registration ID
               </label>
               <input
@@ -551,12 +553,12 @@ export const ParamedicPortal: React.FC = () => {
                 value={loginParamedicId}
                 onChange={(e) => setLoginParamedicId(e.target.value)}
                 placeholder="e.g. PRM-DEL-809"
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700 text-sm font-mono text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono text-slate-900 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-sky-500/20"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                 Staff ID
               </label>
               <input
@@ -564,12 +566,12 @@ export const ParamedicPortal: React.FC = () => {
                 value={loginStaffId}
                 onChange={(e) => setLoginStaffId(e.target.value)}
                 placeholder="e.g. STF-EMS-4402"
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700 text-sm font-mono text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono text-slate-900 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-sky-500/20"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                 Password
               </label>
               <input
@@ -577,18 +579,18 @@ export const ParamedicPortal: React.FC = () => {
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700 text-sm font-mono text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono text-slate-900 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-sky-500/20"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                 EMS & Hospital Affiliation
               </label>
               <select
                 value={loginAffiliation}
                 onChange={(e) => setLoginAffiliation(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700 text-xs font-medium text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-900 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-sky-500/20"
               >
                 <option value="Delhi Trauma & Emergency Medical Services (EMS-NCR)">Delhi Trauma & EMS (Apollo & AIIMS Apex Network)</option>
                 <option value="NCR Rapid Response Ambulance Fleet Alpha">NCR Rapid Response Fleet (Gurugram Corridor)</option>
@@ -599,7 +601,7 @@ export const ParamedicPortal: React.FC = () => {
             <div className="pt-2 space-y-2">
               <button
                 type="submit"
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white font-bold text-sm shadow-lg shadow-teal-500/20 cursor-pointer flex items-center justify-center gap-2 transition-all"
+                className="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-xs cursor-pointer flex items-center justify-center gap-2 transition-all"
               >
                 <LogIn className="w-4 h-4" />
                 <span>Sign In to Mobile Terminal</span>
@@ -608,64 +610,64 @@ export const ParamedicPortal: React.FC = () => {
               <button
                 type="button"
                 onClick={handle1ClickLogin}
-                className="w-full py-2.5 rounded-xl bg-slate-700/70 hover:bg-slate-700 text-teal-300 hover:text-white font-bold text-xs cursor-pointer border border-teal-500/30 flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer border border-slate-200 flex items-center justify-center gap-1.5 transition-colors"
               >
-                <Sparkles className="w-3.5 h-3.5 text-teal-400" />
+                <Sparkles className="w-3.5 h-3.5 text-sky-600" />
                 <span>1-Click Demo Field Login</span>
               </button>
             </div>
           </form>
 
-          <div className="pt-2 border-t border-slate-700/80 flex items-center justify-between text-xs text-slate-400">
+          <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
             <button
               onClick={() => setShowForgotPasswordModal(true)}
-              className="text-teal-400 hover:underline cursor-pointer"
+              className="text-sky-600 hover:underline cursor-pointer font-medium"
             >
               Forgot Password Protocol?
             </button>
-            <span className="font-mono text-[11px] text-slate-500">Unit: DL-01-AMB-9912</span>
+            <span className="font-mono text-[11px] text-slate-400">Unit: DL-01-AMB-9912</span>
           </div>
 
-          <div className="bg-slate-900/60 p-3 rounded-xl border border-slate-700/50 text-[11px] text-slate-400 space-y-1">
-            <p className="font-bold text-slate-300">Demo Credentials:</p>
-            <p>Paramedic ID: <code className="text-teal-300 font-mono">PRM-DEL-809</code> | Staff ID: <code className="text-teal-300 font-mono">STF-EMS-4402</code></p>
-            <p>Password: <code className="text-teal-300 font-mono">demo123</code></p>
+          <div className="bg-slate-50 p-3 rounded-2xl border border-slate-200 text-[11px] text-slate-600 space-y-1">
+            <p className="font-bold text-slate-800">Demo Credentials:</p>
+            <p>Paramedic ID: <code className="text-sky-700 font-mono font-bold">PRM-DEL-809</code> | Staff ID: <code className="text-sky-700 font-mono font-bold">STF-EMS-4402</code></p>
+            <p>Password: <code className="text-sky-700 font-mono font-bold">demo123</code></p>
           </div>
         </div>
 
         {/* Forgot Password Modal */}
         {showForgotPasswordModal && (
           <div 
-            className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in"
+            className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in"
             onClick={() => setShowForgotPasswordModal(false)}
           >
             <div 
-              className="bg-slate-800 border border-slate-700 rounded-3xl p-6 max-w-sm w-full space-y-4 text-white animate-in zoom-in-95"
+              className="bg-white border border-slate-200 rounded-3xl p-6 max-w-sm w-full space-y-4 text-slate-800 shadow-2xl animate-in zoom-in-95"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-teal-400">
+                <div className="flex items-center gap-2 text-sky-600">
                   <Lock className="w-5 h-5" />
-                  <h3 className="font-bold text-sm">Emergency Terminal Reset</h3>
+                  <h3 className="font-black text-sm text-slate-900">Emergency Terminal Reset</h3>
                 </div>
-                <button onClick={() => setShowForgotPasswordModal(false)} className="text-slate-400 hover:text-white">
+                <button onClick={() => setShowForgotPasswordModal(false)} className="text-slate-400 hover:text-slate-600 cursor-pointer">
                   <XCircle className="w-5 h-5" />
                 </button>
               </div>
-              <p className="text-xs text-slate-300 leading-relaxed">
+              <p className="text-xs text-slate-600 leading-relaxed">
                 In this prototype demonstration, use the pre-configured field credentials:
               </p>
-              <div className="bg-slate-900 p-3 rounded-xl border border-slate-700 text-xs font-mono space-y-1">
-                <p>Paramedic: <span className="text-teal-300 font-bold">PRM-DEL-809</span></p>
-                <p>Staff ID: <span className="text-teal-300 font-bold">STF-EMS-4402</span></p>
-                <p>Password: <span className="text-teal-300 font-bold">demo123</span></p>
+              <div className="bg-slate-50 p-3 rounded-2xl border border-slate-200 text-xs font-mono space-y-1 text-slate-700">
+                <p>Paramedic: <span className="text-sky-700 font-bold">PRM-DEL-809</span></p>
+                <p>Staff ID: <span className="text-sky-700 font-bold">STF-EMS-4402</span></p>
+                <p>Password: <span className="text-sky-700 font-bold">demo123</span></p>
               </div>
               <button
                 onClick={() => {
                   handle1ClickLogin();
                   setShowForgotPasswordModal(false);
                 }}
-                className="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs cursor-pointer shadow-xs"
               >
                 Apply Demo Credentials & Sign In
               </button>
@@ -680,31 +682,31 @@ export const ParamedicPortal: React.FC = () => {
   // MAIN PARAMEDICAL TERMINAL LAYOUT
   // ==========================================
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center">
+    <div className="min-h-screen bg-slate-100 text-slate-800 flex flex-col items-center">
       
       {/* Top Prototype Controls Bar (Mode switch & persistent demo banner) */}
-      <div className="w-full bg-slate-900 border-b border-slate-800 px-4 py-2 flex items-center justify-between flex-wrap gap-2 text-xs">
+      <div className="w-full bg-white border-b border-slate-200 px-4 py-2 flex items-center justify-between flex-wrap gap-2 text-xs text-slate-700 shadow-xs">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-teal-400 animate-ping" />
-          <span className="font-bold text-teal-400 uppercase tracking-wider text-[11px]">
+          <span className="w-2 h-2 rounded-full bg-sky-600 animate-ping" />
+          <span className="font-bold text-sky-700 uppercase tracking-wider text-[11px]">
             Paramedic Field Terminal
           </span>
-          <span className="hidden sm:inline text-slate-500">•</span>
-          <span className="hidden sm:inline text-slate-400 font-mono">
+          <span className="hidden sm:inline text-slate-300">•</span>
+          <span className="hidden sm:inline text-slate-500 font-mono">
             {profile.assignedAmbulanceId} ({profile.ambulanceRegistration})
           </span>
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2.5 py-0.5 rounded-full text-[10px] font-bold">
+          <div className="bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-0.5 rounded-full text-[10px] font-bold">
             DEMO MODE — NOT FOR REAL MEDICAL USE
           </div>
 
-          <div className="flex items-center bg-slate-800 rounded-lg p-0.5 border border-slate-700">
+          <div className="flex items-center bg-slate-100 rounded-xl p-0.5 border border-slate-200">
             <button
               onClick={() => setViewMode('mobile-frame')}
-              className={`flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium cursor-pointer transition-colors ${
-                viewMode === 'mobile-frame' ? 'bg-teal-600 text-white font-bold' : 'text-slate-400 hover:text-white'
+              className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium cursor-pointer transition-colors ${
+                viewMode === 'mobile-frame' ? 'bg-sky-600 text-white font-bold shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
               title="View in Realistic Smartphone Frame"
             >
@@ -713,8 +715,8 @@ export const ParamedicPortal: React.FC = () => {
             </button>
             <button
               onClick={() => setViewMode('responsive')}
-              className={`flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium cursor-pointer transition-colors ${
-                viewMode === 'responsive' ? 'bg-teal-600 text-white font-bold' : 'text-slate-400 hover:text-white'
+              className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium cursor-pointer transition-colors ${
+                viewMode === 'responsive' ? 'bg-sky-600 text-white font-bold shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
               title="View in Responsive Edge-to-Edge Layout"
             >
@@ -730,29 +732,29 @@ export const ParamedicPortal: React.FC = () => {
         
         {/* Smartphone Shell Frame */}
         <div 
-          className={`bg-slate-900 border border-slate-800 text-slate-900 flex flex-col overflow-hidden transition-all duration-300 ${
+          className={`bg-white border border-slate-200 text-slate-800 flex flex-col overflow-hidden transition-all duration-300 ${
             viewMode === 'mobile-frame' 
-              ? 'w-full max-w-[420px] rounded-[42px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] border-4 border-slate-700 min-h-[820px] max-h-[92vh]' 
+              ? 'w-full max-w-[420px] rounded-[42px] shadow-2xl border-4 border-slate-300 min-h-[820px] max-h-[92vh]' 
               : 'w-full rounded-3xl shadow-xl min-h-[85vh]'
           }`}
         >
           
           {/* Simulated Smartphone Status Bar (In mobile-frame mode) */}
-          <div className="bg-slate-900 text-slate-300 px-6 pt-3 pb-1 flex items-center justify-between text-[11px] font-mono flex-shrink-0 select-none">
+          <div className="bg-white text-slate-600 px-6 pt-3 pb-1 flex items-center justify-between text-[11px] font-mono flex-shrink-0 select-none border-b border-slate-100">
             <span>12:48</span>
-            <div className="w-20 h-4 bg-slate-950 rounded-full mx-auto hidden sm:block" />
-            <div className="flex items-center gap-1.5 text-slate-400">
-              <span className="text-[10px] font-bold text-teal-400">5G</span>
+            <div className="w-20 h-4 bg-slate-200 rounded-full mx-auto hidden sm:block" />
+            <div className="flex items-center gap-1.5 text-slate-500">
+              <span className="text-[10px] font-bold text-sky-600">5G</span>
               <Wifi className="w-3 h-3" />
               <Battery className="w-3.5 h-3.5" />
             </div>
           </div>
 
           {/* Paramedic Mobile Top App Header */}
-          <header className="bg-slate-900 text-white px-4 py-3 border-b border-slate-800 flex items-center justify-between flex-shrink-0">
+          <header className="bg-white text-slate-900 px-4 py-3 border-b border-slate-200 flex items-center justify-between flex-shrink-0">
             <div className="flex items-center gap-2.5">
               <div className="relative">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-teal-700 to-emerald-600 text-white font-black flex items-center justify-center text-xs border-2 border-teal-400 shadow-sm overflow-hidden">
+                <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-600 to-teal-600 text-white font-black flex items-center justify-center text-xs border-2 border-sky-400 shadow-xs overflow-hidden">
                   <img
                     src={profile.avatar}
                     alt={profile.name}
@@ -762,21 +764,21 @@ export const ParamedicPortal: React.FC = () => {
                   <span className="font-bold">PV</span>
                 </div>
                 <span 
-                  className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-slate-900 ${
-                    profile.dutyStatus === 'On Duty' ? 'bg-emerald-500 animate-pulse' : 'bg-slate-500'
+                  className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-white ${
+                    profile.dutyStatus === 'On Duty' ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'
                   }`} 
                 />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <h2 className="font-extrabold text-sm text-white tracking-tight">
+                  <h2 className="font-extrabold text-sm text-slate-900 tracking-tight">
                     {profile.name}
                   </h2>
-                  <span className="text-[10px] font-mono bg-teal-500/20 text-teal-300 px-1.5 py-0.2 rounded border border-teal-500/30">
+                  <span className="text-[10px] font-mono bg-sky-50 text-sky-700 px-1.5 py-0.2 rounded border border-sky-200 font-bold">
                     CCP-C
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-400 truncate max-w-[200px]">
+                <p className="text-[11px] text-slate-500 truncate max-w-[200px]">
                   {profile.organization}
                 </p>
               </div>
@@ -788,28 +790,28 @@ export const ParamedicPortal: React.FC = () => {
                 onClick={handleToggleDutyStatus}
                 className={`px-2.5 py-1 rounded-xl text-[11px] font-bold cursor-pointer transition-all flex items-center gap-1 border ${
                   profile.dutyStatus === 'On Duty'
-                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/30'
-                    : 'bg-slate-800 text-slate-400 border-slate-700 hover:bg-slate-700'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                    : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'
                 }`}
               >
-                <span className={`w-1.5 h-1.5 rounded-full ${profile.dutyStatus === 'On Duty' ? 'bg-emerald-400' : 'bg-slate-500'}`} />
+                <span className={`w-1.5 h-1.5 rounded-full ${profile.dutyStatus === 'On Duty' ? 'bg-emerald-500' : 'bg-slate-400'}`} />
                 <span>{profile.dutyStatus}</span>
               </button>
 
               {/* Radio Quick Modal Trigger */}
               <button
                 onClick={() => setIsRadioModalOpen(true)}
-                className="p-2 rounded-xl bg-slate-800 text-teal-300 hover:text-white hover:bg-slate-700 cursor-pointer border border-slate-700 relative"
+                className="p-2 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200 cursor-pointer border border-slate-200 relative"
                 title="Two-Way Dispatcher Comms"
               >
-                <Radio className="w-4 h-4" />
-                <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-teal-400" />
+                <Radio className="w-4 h-4 text-sky-600" />
+                <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-500" />
               </button>
             </div>
           </header>
 
           {/* Dynamic Scrollable Body Area */}
-          <main className="flex-1 bg-slate-50 overflow-y-auto p-4 space-y-4 overscroll-contain text-slate-900">
+          <main className="flex-1 bg-slate-100 overflow-y-auto p-4 space-y-4 overscroll-contain text-slate-900">
             
             {/* TAB 1: HOME DASHBOARD */}
             {activeTab === 'home' && (
@@ -817,49 +819,49 @@ export const ParamedicPortal: React.FC = () => {
                 
                 {/* Current Active Incident Hero Card */}
                 {currentAssignment && currentAssignment.status !== 'Handover Completed' ? (
-                  <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 text-white rounded-3xl p-4.5 shadow-xl border border-slate-700/80 space-y-3.5 relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-rose-500/10 rounded-full blur-2xl pointer-events-none" />
+                  <div className="bg-white text-slate-900 rounded-3xl p-4.5 shadow-card border border-slate-200 space-y-3.5 relative overflow-hidden">
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-sky-500/5 rounded-full blur-2xl pointer-events-none" />
                     
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded-lg text-[10px] font-black uppercase bg-rose-600 text-white flex items-center gap-1 shadow-sm animate-pulse">
+                        <span className="px-2 py-0.5 rounded-lg text-[10px] font-black uppercase bg-rose-600 text-white flex items-center gap-1 shadow-xs animate-pulse">
                           <Siren className="w-3 h-3" />
                           <span>STAT {currentAssignment.priority}</span>
                         </span>
-                        <span className="text-[11px] font-mono text-slate-400 font-bold">
+                        <span className="text-[11px] font-mono text-slate-500 font-bold">
                           {currentAssignment.id}
                         </span>
                       </div>
-                      <span className="text-[11px] font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-lg border border-amber-500/20">
+                      <span className="text-[11px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200">
                         ETA ~{currentAssignment.etaMinutes} mins
                       </span>
                     </div>
 
                     <div>
-                      <h3 className="text-base font-black text-white leading-tight">
+                      <h3 className="text-base font-black text-slate-900 leading-tight">
                         {currentAssignment.emergencyType}
                       </h3>
-                      <p className="text-xs text-slate-300 mt-1 line-clamp-2">
+                      <p className="text-xs text-slate-600 mt-1 line-clamp-2">
                         {currentAssignment.reportedDescription}
                       </p>
                     </div>
 
                     {/* Pickup & Destination Routing info */}
-                    <div className="bg-slate-950/70 p-3 rounded-2xl border border-slate-800 text-xs space-y-2">
+                    <div className="bg-slate-50 p-3 rounded-2xl border border-slate-200 text-xs space-y-2">
                       <div className="flex items-start gap-2">
-                        <MapPin className="w-3.5 h-3.5 text-rose-400 mt-0.5 flex-shrink-0" />
+                        <MapPin className="w-3.5 h-3.5 text-rose-500 mt-0.5 flex-shrink-0" />
                         <div>
                           <span className="text-[10px] text-slate-400 block font-bold uppercase">Pickup Scene</span>
-                          <span className="font-semibold text-slate-200">{currentAssignment.pickupLocation.address}</span>
+                          <span className="font-semibold text-slate-900">{currentAssignment.pickupLocation.address}</span>
                         </div>
                       </div>
 
-                      <div className="flex items-start gap-2 pt-1 border-t border-slate-800">
-                        <Building2 className="w-3.5 h-3.5 text-teal-400 mt-0.5 flex-shrink-0" />
+                      <div className="flex items-start gap-2 pt-1 border-t border-slate-200">
+                        <Building2 className="w-3.5 h-3.5 text-sky-600 mt-0.5 flex-shrink-0" />
                         <div>
                           <span className="text-[10px] text-slate-400 block font-bold uppercase">Target Facility</span>
-                          <span className="font-bold text-teal-300">{currentAssignment.destinationHospital.name}</span>
-                          <span className="text-[11px] text-slate-400 block">{currentAssignment.destinationHospital.department}</span>
+                          <span className="font-bold text-sky-700">{currentAssignment.destinationHospital.name}</span>
+                          <span className="text-[11px] text-slate-500 block">{currentAssignment.destinationHospital.department}</span>
                         </div>
                       </div>
                     </div>
@@ -867,8 +869,8 @@ export const ParamedicPortal: React.FC = () => {
                     {/* Current Workflow Stage Badge & Action Stepper */}
                     <div className="space-y-2 pt-1">
                       <div className="flex items-center justify-between text-[11px]">
-                        <span className="text-slate-400">Current Mission Stage:</span>
-                        <span className="font-black text-teal-400 font-mono">{currentAssignment.status}</span>
+                        <span className="text-slate-500">Current Mission Stage:</span>
+                        <span className="font-black text-sky-700 font-mono">{currentAssignment.status}</span>
                       </div>
 
                       <div className="flex items-center gap-2">
@@ -876,7 +878,7 @@ export const ParamedicPortal: React.FC = () => {
                           onClick={() => {
                             setActiveTab('assignments');
                           }}
-                          className="flex-1 py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md cursor-pointer transition-all"
+                          className="flex-1 py-2.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs cursor-pointer transition-all"
                         >
                           <Activity className="w-3.5 h-3.5" />
                           <span>Advance Workflow</span>
@@ -885,10 +887,10 @@ export const ParamedicPortal: React.FC = () => {
 
                         <button
                           onClick={() => setIsNavModalOpen(true)}
-                          className="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer border border-slate-700"
+                          className="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer border border-slate-200"
                           title="View Live GPS Route"
                         >
-                          <Navigation className="w-3.5 h-3.5 text-teal-400" />
+                          <Navigation className="w-3.5 h-3.5 text-sky-600" />
                           <span>GPS</span>
                         </button>
                       </div>
@@ -1090,25 +1092,25 @@ export const ParamedicPortal: React.FC = () => {
                 </div>
 
                 {/* Ambulance Unit Status Preview */}
-                <div className="p-3.5 rounded-2xl bg-slate-900 text-white space-y-2 text-xs">
+                <div className="p-3.5 rounded-2xl bg-white border border-slate-200 text-slate-800 space-y-2 text-xs shadow-xs">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
                       Assigned ALS Vehicle Status
                     </span>
-                    <span className="font-mono text-teal-400 font-bold">{profile.ambulanceRegistration}</span>
+                    <span className="font-mono text-teal-700 font-bold">{profile.ambulanceRegistration}</span>
                   </div>
-                  <div className="grid grid-cols-3 gap-2 pt-1 border-t border-slate-800 text-center">
+                  <div className="grid grid-cols-3 gap-2 pt-1 border-t border-slate-100 text-center">
                     <div>
-                      <span className="text-[10px] text-slate-400 block">Main O2 Tank</span>
-                      <span className="font-bold text-teal-300 font-mono">1850 PSI</span>
+                      <span className="text-[10px] text-slate-500 block">Main O2 Tank</span>
+                      <span className="font-bold text-teal-700 font-mono">1850 PSI</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-slate-400 block">Zoll Defib</span>
-                      <span className="font-bold text-emerald-400">Ready</span>
+                      <span className="text-[10px] text-slate-500 block">Zoll Defib</span>
+                      <span className="font-bold text-emerald-700">Ready</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-slate-400 block">Ventilator</span>
-                      <span className="font-bold text-emerald-400">Calibrated</span>
+                      <span className="text-[10px] text-slate-500 block">Ventilator</span>
+                      <span className="font-bold text-emerald-700">Calibrated</span>
                     </div>
                   </div>
                 </div>
@@ -1503,48 +1505,48 @@ export const ParamedicPortal: React.FC = () => {
 
                 {/* Restricted Medical History Viewer (ABDM Scope) */}
                 {currentAssignment.restrictedHistory && (
-                  <div className="p-4 rounded-3xl bg-slate-900 text-white space-y-3 shadow-lg">
+                  <div className="p-4 rounded-3xl bg-white border border-slate-200 text-slate-800 space-y-3 shadow-xs">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <ShieldCheck className="w-4 h-4 text-teal-400" />
-                        <h4 className="font-bold text-xs uppercase tracking-wider text-teal-300">
+                        <ShieldCheck className="w-4 h-4 text-teal-600" />
+                        <h4 className="font-bold text-xs uppercase tracking-wider text-teal-800">
                           Restricted Patient Health Record
                         </h4>
                       </div>
-                      <span className="text-[10px] font-mono text-slate-400">Section 33 Triage Access</span>
+                      <span className="text-[10px] font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">Section 33 Triage Access</span>
                     </div>
 
-                    <p className="text-[11px] text-slate-300 leading-relaxed">
+                    <p className="text-[11px] text-slate-600 leading-relaxed">
                       Authorized emergency scope viewing active medications, allergies, and prior hospital encounters for {currentAssignment.restrictedHistory.name}.
                     </p>
 
                     <div className="space-y-2 text-xs">
-                      <div className="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 space-y-1">
-                        <span className="text-[10px] text-slate-400 uppercase font-bold block">Current Medications</span>
+                      <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                        <span className="text-[10px] text-slate-500 uppercase font-bold block">Current Medications</span>
                         <div className="space-y-0.5 text-[11px]">
                           {currentAssignment.restrictedHistory.currentMedications.map((m, i) => (
-                            <p key={i} className="text-slate-200">💊 <strong>{m.name}</strong> {m.dosage} ({m.frequency})</p>
+                            <p key={i} className="text-slate-800 font-medium">💊 <strong>{m.name}</strong> {m.dosage} ({m.frequency})</p>
                           ))}
                         </div>
                       </div>
 
-                      <div className="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 space-y-1">
-                        <span className="text-[10px] text-slate-400 uppercase font-bold block">Recent Hospital Admissions</span>
+                      <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                        <span className="text-[10px] text-slate-500 uppercase font-bold block">Recent Hospital Admissions</span>
                         {currentAssignment.restrictedHistory.previousAdmissions.map((adm, i) => (
-                          <div key={i} className="text-[11px] text-slate-300">
-                            <span className="font-bold text-white">{adm.hospital} ({adm.date}): </span>
+                          <div key={i} className="text-[11px] text-slate-700">
+                            <span className="font-bold text-slate-900">{adm.hospital} ({adm.date}): </span>
                             <span>{adm.dischargeSummary}</span>
                           </div>
                         ))}
                       </div>
 
-                      <div className="flex items-center justify-between p-2 rounded-xl bg-slate-800/80 text-xs">
-                        <span className="text-slate-400">Emergency Contact:</span>
+                      <div className="flex items-center justify-between p-2 rounded-xl bg-teal-50 border border-teal-200 text-xs">
+                        <span className="text-slate-600">Emergency Contact:</span>
                         <a 
                           href={`tel:${currentAssignment.restrictedHistory.emergencyContact.phone}`}
-                          className="font-bold text-teal-400 hover:underline flex items-center gap-1"
+                          className="font-bold text-teal-700 hover:underline flex items-center gap-1"
                         >
-                          <Phone className="w-3 h-3" />
+                          <Phone className="w-3 h-3 text-teal-600" />
                           <span>{currentAssignment.restrictedHistory.emergencyContact.name} ({currentAssignment.restrictedHistory.emergencyContact.relation})</span>
                         </a>
                       </div>
@@ -1582,7 +1584,7 @@ export const ParamedicPortal: React.FC = () => {
                       onClick={() => setNotificationFilter(cat)}
                       className={`px-3 py-1 rounded-xl whitespace-nowrap cursor-pointer transition-colors ${
                         notificationFilter === cat
-                          ? 'bg-slate-900 text-white font-bold'
+                          ? 'bg-sky-600 text-white font-bold shadow-xs'
                           : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
                       }`}
                     >
@@ -2319,31 +2321,31 @@ export const ParamedicPortal: React.FC = () => {
       {/* ======================================================== */}
       {isRadioModalOpen && (
         <div 
-          className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-hidden animate-in fade-in"
+          className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-hidden animate-in fade-in"
           onClick={() => setIsRadioModalOpen(false)}
         >
           <div 
-            className="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full shadow-2xl flex flex-col max-h-[90vh] overflow-hidden text-white animate-in zoom-in-95"
+            className="bg-white border border-slate-200 rounded-3xl max-w-md w-full shadow-2xl flex flex-col max-h-[90vh] overflow-hidden text-slate-800 animate-in zoom-in-95"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between p-4 border-b border-slate-800 flex-shrink-0 bg-slate-900">
+            <div className="flex items-center justify-between p-4 border-b border-slate-200 flex-shrink-0 bg-white">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
-                <h3 className="font-bold text-sm">Two-Way Dispatcher Comms</h3>
-                <span className="text-[10px] font-mono text-teal-400 bg-teal-500/20 px-1.5 py-0.5 rounded">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping" />
+                <h3 className="font-black text-sm text-slate-900">Two-Way Dispatcher Comms</h3>
+                <span className="text-[10px] font-mono text-sky-700 bg-sky-50 border border-sky-200 px-1.5 py-0.5 rounded font-bold">
                   Ch 4 (Trauma Hub)
                 </span>
               </div>
               <button
                 onClick={() => setIsRadioModalOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-white"
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-600 cursor-pointer"
               >
                 <XCircle className="w-5 h-5" />
               </button>
             </div>
 
             {/* Chat Stream */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-3 text-xs overscroll-contain">
+            <div className="flex-1 overflow-y-auto p-4 space-y-3 text-xs overscroll-contain bg-slate-50">
               {radioMessages.map((msg, idx) => (
                 <div
                   key={idx}
@@ -2355,8 +2357,8 @@ export const ParamedicPortal: React.FC = () => {
                   <div
                     className={`p-3 rounded-2xl max-w-[85%] leading-relaxed ${
                       msg.isParamedic
-                        ? 'bg-teal-600 text-white rounded-tr-none'
-                        : 'bg-slate-800 text-slate-200 border border-slate-700 rounded-tl-none'
+                        ? 'bg-sky-600 text-white rounded-tr-none shadow-xs'
+                        : 'bg-white text-slate-800 border border-slate-200 rounded-tl-none shadow-xs'
                     }`}
                   >
                     {msg.text}
@@ -2366,17 +2368,17 @@ export const ParamedicPortal: React.FC = () => {
             </div>
 
             {/* Radio Input */}
-            <form onSubmit={handleSendRadioMessage} className="p-3 border-t border-slate-800 flex items-center gap-2 bg-slate-950 flex-shrink-0">
+            <form onSubmit={handleSendRadioMessage} className="p-3 border-t border-slate-200 flex items-center gap-2 bg-white flex-shrink-0">
               <input
                 type="text"
                 value={newRadioText}
                 onChange={(e) => setNewRadioText(e.target.value)}
                 placeholder="Type dispatch transmission or radio message..."
-                className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white focus:outline-none focus:ring-1 focus:ring-teal-400"
+                className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-sky-500/20"
               />
               <button
                 type="submit"
-                className="p-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white cursor-pointer"
+                className="p-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white cursor-pointer shadow-xs"
               >
                 <Send className="w-4 h-4" />
               </button>
@@ -2390,7 +2392,7 @@ export const ParamedicPortal: React.FC = () => {
       {/* ======================================================== */}
       {isNavModalOpen && currentAssignment && (
         <div 
-          className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-hidden animate-in fade-in"
+          className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-hidden animate-in fade-in"
           onClick={() => setIsNavModalOpen(false)}
         >
           <div 
@@ -2399,47 +2401,47 @@ export const ParamedicPortal: React.FC = () => {
           >
             <div className="flex items-center justify-between p-4 border-b border-slate-200 bg-white flex-shrink-0">
               <div className="flex items-center gap-2">
-                <Navigation className="w-5 h-5 text-teal-600" />
+                <Navigation className="w-5 h-5 text-sky-600" />
                 <h3 className="font-extrabold text-sm text-slate-900">Live GPS Corridor Navigation</h3>
               </div>
-              <button onClick={() => setIsNavModalOpen(false)} className="p-1 text-slate-400 hover:text-slate-600">
+              <button onClick={() => setIsNavModalOpen(false)} className="p-1 text-slate-400 hover:text-slate-600 cursor-pointer">
                 <XCircle className="w-5 h-5" />
               </button>
             </div>
 
             {/* Simulated Map Canvas */}
-            <div className="relative h-64 bg-slate-900 flex items-center justify-center overflow-hidden">
-              <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#2dd4bf_1px,transparent_1px)] [background-size:16px_16px]" />
+            <div className="relative h-64 bg-slate-100 border-y border-slate-200 flex items-center justify-center overflow-hidden">
+              <div className="absolute inset-0 opacity-40 bg-[radial-gradient(#0284c7_1px,transparent_1px)] [background-size:16px_16px]" />
               
               {/* Pickup Marker */}
               <div className="absolute left-1/4 top-1/3 flex flex-col items-center">
                 <div className="w-4 h-4 rounded-full bg-rose-500 ring-4 ring-rose-500/30 animate-pulse" />
-                <span className="text-[10px] font-bold text-white bg-slate-900/80 px-1.5 py-0.5 rounded mt-1">
+                <span className="text-[10px] font-bold text-slate-800 bg-white shadow-xs border border-slate-200 px-1.5 py-0.5 rounded mt-1">
                   Pickup Scene
                 </span>
               </div>
 
               {/* Destination Marker */}
               <div className="absolute right-1/4 bottom-1/3 flex flex-col items-center">
-                <div className="w-4 h-4 rounded-full bg-teal-500 ring-4 ring-teal-500/30" />
-                <span className="text-[10px] font-bold text-white bg-slate-900/80 px-1.5 py-0.5 rounded mt-1 truncate max-w-[120px]">
+                <div className="w-4 h-4 rounded-full bg-sky-600 ring-4 ring-sky-500/30" />
+                <span className="text-[10px] font-bold text-slate-800 bg-white shadow-xs border border-slate-200 px-1.5 py-0.5 rounded mt-1 truncate max-w-[120px]">
                   {currentAssignment.destinationHospital.name}
                 </span>
               </div>
 
               {/* Connecting Simulated Route line */}
               <svg className="absolute inset-0 w-full h-full pointer-events-none">
-                <line x1="25%" y1="35%" x2="75%" y2="65%" stroke="#14b8a6" strokeWidth="3" strokeDasharray="6" className="animate-pulse" />
+                <line x1="25%" y1="35%" x2="75%" y2="65%" stroke="#0284c7" strokeWidth="3" strokeDasharray="6" className="animate-pulse" />
               </svg>
 
-              <div className="absolute bottom-3 left-3 right-3 bg-slate-950/80 backdrop-blur-xs p-3 rounded-2xl border border-slate-800 text-white text-xs flex justify-between items-center">
+              <div className="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-xs p-3 rounded-2xl border border-slate-200 text-slate-800 text-xs flex justify-between items-center shadow-md">
                 <div>
-                  <span className="text-[10px] text-slate-400 uppercase font-bold block">Distance Remaining</span>
-                  <span className="font-mono font-bold text-teal-300">{currentAssignment.distanceKm} km &bull; ~{currentAssignment.etaMinutes} mins</span>
+                  <span className="text-[10px] text-slate-500 uppercase font-bold block">Distance Remaining</span>
+                  <span className="font-mono font-bold text-sky-700">{currentAssignment.distanceKm} km &bull; ~{currentAssignment.etaMinutes} mins</span>
                 </div>
                 <button
                   onClick={handleNotifyHospitalApproaching}
-                  className="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs cursor-pointer shadow-xs"
                 >
                   Send ETA Pre-Alert
                 </button>

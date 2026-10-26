@@ -1,4 +1,4 @@
-export type UserRole = 'patient' | 'doctor' | 'clinic' | 'admin' | 'hospital' | 'pharmacy' | 'bloodbank' | 'ambulance' | 'paramedic' | 'laboratory' | 'radiology' | 'equipment';
+export type UserRole = 'patient' | 'doctor' | 'clinic' | 'admin' | 'hospital' | 'pharmacy' | 'bloodbank' | 'ambulance' | 'paramedic' | 'laboratory' | 'radiology' | 'equipment' | 'support';
 
 export * from './clinic';
 
@@ -57,25 +57,26 @@ export interface AdminUser {
   twoFactorEnabled: boolean;
 }
 
-export type PatientScreen = 
-  | 'home' 
-  | 'doctors' 
-  | 'doctor-detail' 
-  | 'appointments' 
+export type PatientScreen =
+  | 'home'
+  | 'doctors'
+  | 'doctor-detail'
+  | 'appointments'
   | 'telehealth'
-  | 'lab-radiology' 
-  | 'pharmacy' 
-  | 'emergency' 
-  | 'blood-bank' 
+  | 'lab-radiology'
+  | 'pharmacy'
+  | 'emergency'
+  | 'blood-bank'
   | 'paramedical'
   | 'clinics'
-  | 'yoga-wellness' 
-  | 'insurance' 
-  | 'records' 
+  | 'yoga-wellness'
+  | 'insurance'
+  | 'records'
   | 'profile'
   | 'payments'
   | 'referrals'
-  | 'share-settings';
+  | 'share-settings'
+  | 'support';
 
 export interface PaymentRecord {
   id: string;
@@ -98,15 +99,16 @@ export interface PaymentRecord {
   };
 }
 
-export type DoctorScreen = 
-  | 'dashboard' 
-  | 'consultation' 
-  | 'appointments' 
-  | 'patients' 
-  | 'schedule' 
-  | 'earnings' 
+export type DoctorScreen =
+  | 'dashboard'
+  | 'consultation'
+  | 'appointments'
+  | 'patients'
+  | 'schedule'
+  | 'earnings'
   | 'pharmacy-referrals'
-  | 'profile';
+  | 'profile'
+  | 'support';
 
 export interface PharmacyPartner {
   id: string;
@@ -149,14 +151,14 @@ export interface UserReferralRecord {
   bonusDiscountGiven: number;
 }
 
-export type AdminScreen = 
-  | 'dashboard' 
-  | 'verifications' 
+export type AdminScreen =
+  | 'dashboard'
+  | 'verifications'
   | 'users'
   | 'payments'
   | 'staff'
   | 'reviews'
-  | 'support' 
+  | 'support'
   | 'settings';
 
 export interface Doctor {
@@ -298,21 +300,7 @@ export interface Ambulance {
   equipment: string[];
 }
 
-export interface SupportTicket {
-  id: string;
-  ticketNumber: string;
-  userName: string;
-  userRole: 'patient' | 'doctor' | 'clinic';
-  userAvatar: string;
-  category: 'Booking & Schedule' | 'Billing & Refund' | 'Prescription Issue' | 'Provider Dispute' | 'Technical';
-  subject: string;
-  priority: 'Urgent' | 'High' | 'Medium' | 'Low';
-  status: 'Open' | 'In Progress' | 'Resolved' | 'Escalated';
-  assignedTo: string;
-  createdAt: string;
-  slaRemainingMinutes: number;
-  description: string;
-}
+export * from './support';
 
 export interface NotificationItem {
   id: string;
@@ -405,16 +393,16 @@ export interface HospitalFacility {
 
 export type BloodGroup = 'A+' | 'A-' | 'B+' | 'B-' | 'AB+' | 'AB-' | 'O+' | 'O-';
 
-export type BloodComponent = 
-  | 'Whole Blood' 
-  | 'Packed Red Blood Cells (PRBC)' 
-  | 'Platelets' 
-  | 'Fresh Frozen Plasma (FFP)' 
+export type BloodComponent =
+  | 'Whole Blood'
+  | 'Packed Red Blood Cells (PRBC)'
+  | 'Platelets'
+  | 'Fresh Frozen Plasma (FFP)'
   | 'Cryoprecipitate';
 
 export type BloodRequestPriority = 'Critical' | 'Urgent' | 'Routine';
 
-export type BloodRequestStatus = 
+export type BloodRequestStatus =
   | 'New'
   | 'Under Review'
   | 'Accepted'
@@ -580,13 +568,13 @@ export type AmbulanceRequestSource = 'Patient' | 'Hospital' | 'Doctor' | 'Clinic
 
 export type AmbulancePriority = 'Critical' | 'Urgent' | 'Routine';
 
-export type AmbulanceCategory = 
-  | 'Advanced Life Support (ALS)' 
-  | 'Basic Life Support (BLS)' 
-  | 'Patient Transport Ambulance' 
+export type AmbulanceCategory =
+  | 'Advanced Life Support (ALS)'
+  | 'Basic Life Support (BLS)'
+  | 'Patient Transport Ambulance'
   | 'Neonatal Intensive Care (NICU)';
 
-export type AmbulanceTripStatus = 
+export type AmbulanceTripStatus =
   | 'Available'
   | 'Assigned'
   | 'En Route to Pickup'
@@ -675,7 +663,7 @@ export type ParamedicTab = 'home' | 'assignments' | 'patients' | 'notifications'
 
 export type EmergencyPriority = 'Critical' | 'Urgent' | 'Routine';
 
-export type ParamedicWorkflowStage = 
+export type ParamedicWorkflowStage =
   | 'Assignment Received'
   | 'Assignment Accepted'
   | 'Arrived at Scene'
@@ -800,14 +788,14 @@ export interface HospitalHandoverRecord {
 export interface ParamedicNotification {
   id: string;
   incidentId: string;
-  category: 
-    | 'New Assignment'
-    | 'Emergency Update'
-    | 'Hospital Destination Change'
-    | 'Patient Status Update'
-    | 'Dispatcher Message'
-    | 'Handover Reminder'
-    | 'Assignment Cancellation';
+  category:
+  | 'New Assignment'
+  | 'Emergency Update'
+  | 'Hospital Destination Change'
+  | 'Patient Status Update'
+  | 'Dispatcher Message'
+  | 'Handover Reminder'
+  | 'Assignment Cancellation';
   priority: EmergencyPriority;
   requestingOrg: string;
   location: string;

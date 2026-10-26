@@ -20,17 +20,13 @@ import { usePlatform } from '../../context/PlatformContext';
 
 interface ClinicProfileViewProps {
   profile: ClinicProfile;
-  branches?: ClinicBranch[];
-  branchesCount?: number;
-  doctorsCount?: number;
+  branches: ClinicBranch[];
   onUpdateProfile: (updated: ClinicProfile) => void;
 }
 
 export const ClinicProfileView: React.FC<ClinicProfileViewProps> = ({
   profile,
-  branches = [],
-  branchesCount,
-  doctorsCount,
+  branches,
   onUpdateProfile
 }) => {
   const { showToast } = usePlatform();
@@ -73,7 +69,7 @@ export const ClinicProfileView: React.FC<ClinicProfileViewProps> = ({
 
   return (
     <div className="space-y-6">
-      
+
       {/* Profile Header Card */}
       <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-card">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
@@ -86,11 +82,10 @@ export const ClinicProfileView: React.FC<ClinicProfileViewProps> = ({
                 <h1 className="text-xl sm:text-2xl font-black text-slate-900">
                   {profile.name}
                 </h1>
-                <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border flex items-center gap-1 ${
-                  profile.verificationStatus === 'Verified'
+                <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border flex items-center gap-1 ${profile.verificationStatus === 'Verified'
                     ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                     : 'bg-amber-50 text-amber-700 border-amber-200'
-                }`}>
+                  }`}>
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>{profile.verificationStatus}</span>
                 </span>
@@ -136,7 +131,7 @@ export const ClinicProfileView: React.FC<ClinicProfileViewProps> = ({
 
         {/* Form Body / View Details */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-          
+
           {/* General Information */}
           <div className="space-y-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
@@ -284,7 +279,7 @@ export const ClinicProfileView: React.FC<ClinicProfileViewProps> = ({
 
       {/* Specialties & Accreditations */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        
+
         {/* Clinical Specialties */}
         <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-card space-y-3">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -305,13 +300,12 @@ export const ClinicProfileView: React.FC<ClinicProfileViewProps> = ({
                   key={sp}
                   onClick={() => handleToggleSpecialty(sp)}
                   disabled={!isEditing}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
-                    isSelected
+                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${isSelected
                       ? 'bg-sky-50 text-sky-800 border-sky-300 shadow-2xs'
                       : isEditing
-                      ? 'bg-slate-50 text-slate-400 border-slate-200 hover:border-slate-300'
-                      : 'hidden'
-                  }`}
+                        ? 'bg-slate-50 text-slate-400 border-slate-200 hover:border-slate-300'
+                        : 'hidden'
+                    }`}
                 >
                   {sp}
                 </button>
@@ -354,10 +348,10 @@ export const ClinicProfileView: React.FC<ClinicProfileViewProps> = ({
       {/* Network Branches Overview */}
       <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-card">
         <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 pb-3 border-b border-slate-100">
-          Clinic Branches Under This License ({branches?.length || branchesCount || 0} Registered Centers)
+          Clinic Branches Under This License ({branches.length} Registered Centers)
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-          {(branches || []).map(br => (
+          {branches.map(br => (
             <div key={br.id} className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
               <div className="flex items-center justify-between">
                 <h4 className="text-xs font-bold text-slate-900">{br.name}</h4>
@@ -369,7 +363,7 @@ export const ClinicProfileView: React.FC<ClinicProfileViewProps> = ({
               <p className="text-xs text-slate-600">{br.address}</p>
               <div className="pt-2 border-t border-slate-200/60 flex justify-between text-[11px]">
                 <span className="text-slate-500">Assigned Doctors:</span>
-                <span className="font-bold text-slate-900">{br.assignedDoctorIds?.length || 0}</span>
+                <span className="font-bold text-slate-900">{br.assignedDoctorIds.length}</span>
               </div>
             </div>
           ))}

@@ -99,7 +99,7 @@ export const PatientPayments: React.FC = () => {
             const userEmail = patientAuth.user?.email || 'arjun.sharma@prancura.in';
             showToast('info', 'Statements Exported', `Full financial statement for FY 2026-27 sent to ${userEmail}`);
           }}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition-colors"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
         >
           <Download className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">Export All</span>
@@ -107,13 +107,11 @@ export const PatientPayments: React.FC = () => {
       </div>
 
       {/* Financial Summary Card */}
-      <div className="bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 text-white rounded-3xl p-5 shadow-elevated border border-slate-800 relative overflow-hidden">
-        <div className="absolute -right-8 -bottom-8 w-40 h-40 bg-sky-500/10 rounded-full blur-2xl pointer-events-none" />
-        
+      <div className="bg-white rounded-3xl p-5 shadow-card border border-slate-200 relative overflow-hidden">
         <div className="relative z-10">
-          <div className="flex items-center justify-between text-xs pb-3 border-b border-white/10">
-            <span className="text-slate-300">Healthcare Expenditure Ledger</span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+          <div className="flex items-center justify-between text-xs pb-3 border-b border-slate-100">
+            <span className="text-slate-500 font-semibold">Healthcare Expenditure Ledger</span>
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
               ABHA Connected
             </span>
           </div>
@@ -121,20 +119,20 @@ export const PatientPayments: React.FC = () => {
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-3">
             <div>
               <span className="text-[10px] uppercase font-bold text-slate-400">Total Spent</span>
-              <p className="text-xl font-extrabold text-white mt-0.5">₹{totalSpent.toLocaleString()}</p>
-              <p className="text-[10px] text-emerald-400 mt-0.5">Across {paymentRecords.length} orders</p>
+              <p className="text-xl font-extrabold text-slate-900 mt-0.5">₹{totalSpent.toLocaleString()}</p>
+              <p className="text-[10px] text-emerald-600 font-semibold mt-0.5">Across {paymentRecords.length} orders</p>
             </div>
 
             <div>
               <span className="text-[10px] uppercase font-bold text-slate-400">Refunds Processed</span>
-              <p className="text-xl font-extrabold text-amber-300 mt-0.5">₹{totalRefunded.toLocaleString()}</p>
-              <p className="text-[10px] text-slate-300 mt-0.5">Credited to source</p>
+              <p className="text-xl font-extrabold text-amber-700 mt-0.5">₹{totalRefunded.toLocaleString()}</p>
+              <p className="text-[10px] text-slate-500 mt-0.5">Credited to source</p>
             </div>
 
             <div className="col-span-2 sm:col-span-1">
               <span className="text-[10px] uppercase font-bold text-slate-400">Primary Payment Mode</span>
-              <p className="text-xs font-bold text-sky-200 mt-1 flex items-center gap-1.5">
-                <CreditCard className="w-3.5 h-3.5 text-sky-400" />
+              <p className="text-xs font-bold text-slate-800 mt-1 flex items-center gap-1.5">
+                <CreditCard className="w-3.5 h-3.5 text-sky-600" />
                 <span>UPI / HDFC Card (4819)</span>
               </p>
             </div>

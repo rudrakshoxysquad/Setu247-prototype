@@ -185,7 +185,7 @@ export const AIChatbotDrawer: React.FC = () => {
                 className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold ${
                   msg.sender === 'user'
                     ? 'bg-sky-600 text-white'
-                    : 'bg-slate-900 text-sky-400'
+                    : 'bg-teal-600 text-white shadow-xs'
                 }`}
               >
                 {msg.sender === 'user' ? <User className="w-3.5 h-3.5" /> : <Bot className="w-3.5 h-3.5" />}
