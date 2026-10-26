@@ -1,15 +1,15 @@
 import React from 'react';
 import { useImaging } from '../../hooks/useImaging';
-import { 
-  FileText, 
-  Calendar, 
-  Activity, 
-  Clock, 
-  CheckCircle2, 
-  AlertTriangle, 
-  PlusCircle, 
-  Search, 
-  Eye, 
+import {
+  FileText,
+  Calendar,
+  Activity,
+  Clock,
+  CheckCircle2,
+  AlertTriangle,
+  PlusCircle,
+  Search,
+  Eye,
   ArrowRight,
   TrendingUp,
   Cpu,
@@ -455,23 +455,21 @@ export const ImagingDashboard: React.FC<ImagingDashboardProps> = ({
               <div key={item.modality} className="p-3 rounded-lg border border-slate-200/80 bg-slate-50/50 hover:bg-slate-50 transition-colors">
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="text-xs font-bold text-slate-800">{item.modality}</span>
-                  <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
-                    item.utilizationPct >= 90 ? 'bg-rose-100 text-rose-700' :
-                    item.utilizationPct >= 75 ? 'bg-emerald-100 text-emerald-800' :
-                    'bg-slate-100 text-slate-700'
-                  }`}>
+                  <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${item.utilizationPct >= 90 ? 'bg-rose-100 text-rose-700' :
+                      item.utilizationPct >= 75 ? 'bg-emerald-100 text-emerald-800' :
+                        'bg-slate-100 text-slate-700'
+                    }`}>
                     {item.utilizationPct}% Utilized
                   </span>
                 </div>
 
                 {/* Clean Progress Bar */}
                 <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden mb-2">
-                  <div 
-                    className={`h-full rounded-full transition-all duration-500 ${
-                      item.utilizationPct >= 90 ? 'bg-gradient-to-r from-amber-500 to-rose-500' :
-                      item.utilizationPct >= 75 ? 'bg-gradient-to-r from-teal-500 to-emerald-500' :
-                      'bg-gradient-to-r from-indigo-500 to-sky-500'
-                    }`}
+                  <div
+                    className={`h-full rounded-full transition-all duration-500 ${item.utilizationPct >= 90 ? 'bg-gradient-to-r from-amber-500 to-rose-500' :
+                        item.utilizationPct >= 75 ? 'bg-gradient-to-r from-teal-500 to-emerald-500' :
+                          'bg-gradient-to-r from-indigo-500 to-sky-500'
+                      }`}
                     style={{ width: `${item.utilizationPct}%` }}
                   />
                 </div>
@@ -500,12 +498,11 @@ export const ImagingDashboard: React.FC<ImagingDashboardProps> = ({
               <div key={act.id} className="flex items-start gap-2.5 text-xs">
                 <span className="font-mono text-[11px] text-slate-400 shrink-0 mt-0.5">{act.time}</span>
                 <div className="space-y-0.5">
-                  <span className={`font-bold inline-block ${
-                    act.type === 'urgent' ? 'text-rose-600' :
-                    act.type === 'checkin' ? 'text-blue-600' :
-                    act.type === 'verified' ? 'text-emerald-600' :
-                    'text-slate-800'
-                  }`}>
+                  <span className={`font-bold inline-block ${act.type === 'urgent' ? 'text-rose-600' :
+                      act.type === 'checkin' ? 'text-blue-600' :
+                        act.type === 'verified' ? 'text-emerald-600' :
+                          'text-slate-800'
+                    }`}>
                     {act.event}
                   </span>
                   <p className="text-slate-600 leading-snug">{act.description}</p>

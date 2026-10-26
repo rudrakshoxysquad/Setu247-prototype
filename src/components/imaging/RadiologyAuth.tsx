@@ -188,21 +188,19 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
           <div className="flex items-center bg-slate-200/80 p-1 rounded-xl self-start sm:self-auto">
             <button
               onClick={() => setAuthMode('signin')}
-              className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                authMode === 'signin'
+              className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${authMode === 'signin'
                   ? 'bg-white text-indigo-700 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
             >
               Staff Sign In
             </button>
             <button
               onClick={() => setAuthMode('register')}
-              className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                authMode === 'register'
+              className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${authMode === 'register'
                   ? 'bg-white text-indigo-700 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
             >
               Register Facility / Staff
             </button>
@@ -271,18 +269,16 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
                 <button
                   type="button"
                   onClick={() => setLoginMethod('email')}
-                  className={`text-xs font-bold pb-1 cursor-pointer transition-colors ${
-                    loginMethod === 'email' ? 'text-indigo-600 border-b-2 border-indigo-600' : 'text-slate-500 hover:text-slate-800'
-                  }`}
+                  className={`text-xs font-bold pb-1 cursor-pointer transition-colors ${loginMethod === 'email' ? 'text-indigo-600 border-b-2 border-indigo-600' : 'text-slate-500 hover:text-slate-800'
+                    }`}
                 >
                   Sign in with Institutional Email
                 </button>
                 <button
                   type="button"
                   onClick={() => setLoginMethod('license')}
-                  className={`text-xs font-bold pb-1 cursor-pointer transition-colors ${
-                    loginMethod === 'license' ? 'text-indigo-600 border-b-2 border-indigo-600' : 'text-slate-500 hover:text-slate-800'
-                  }`}
+                  className={`text-xs font-bold pb-1 cursor-pointer transition-colors ${loginMethod === 'license' ? 'text-indigo-600 border-b-2 border-indigo-600' : 'text-slate-500 hover:text-slate-800'
+                    }`}
                 >
                   Sign in with Medical Council Reg / AERB ID
                 </button>

@@ -1,23 +1,23 @@
 import React, { useState, useMemo } from 'react';
 import { useImaging } from '../../hooks/useImaging';
-import { 
-  ImagingServiceItem, 
-  ImagingModality, 
-  BodyRegion 
+import {
+  ImagingServiceItem,
+  ImagingModality,
+  BodyRegion
 } from '../../types/imaging';
-import { 
-  Search, 
-  Filter, 
-  Clock, 
-  Tag, 
-  CheckCircle2, 
-  XCircle, 
-  AlertTriangle, 
-  Info, 
-  Eye, 
-  PlusCircle, 
-  LayoutGrid, 
-  List, 
+import {
+  Search,
+  Filter,
+  Clock,
+  Tag,
+  CheckCircle2,
+  XCircle,
+  AlertTriangle,
+  Info,
+  Eye,
+  PlusCircle,
+  LayoutGrid,
+  List,
   X,
   FileCheck,
   ShieldAlert,
@@ -106,22 +106,20 @@ export const ImagingServiceCatalog: React.FC<ImagingServiceCatalogProps> = ({
         <div className="flex items-center gap-1 bg-white border border-slate-200 p-1 rounded-xl shadow-sm self-start sm:self-auto">
           <button
             onClick={() => setViewMode('cards')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-              viewMode === 'cards'
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${viewMode === 'cards'
                 ? 'bg-indigo-600 text-white shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
-            }`}
+              }`}
           >
             <LayoutGrid className="w-3.5 h-3.5" />
             <span>Cards</span>
           </button>
           <button
             onClick={() => setViewMode('table')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-              viewMode === 'table'
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${viewMode === 'table'
                 ? 'bg-indigo-600 text-white shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
-            }`}
+              }`}
           >
             <List className="w-3.5 h-3.5" />
             <span>Compact Table</span>
@@ -133,11 +131,10 @@ export const ImagingServiceCatalog: React.FC<ImagingServiceCatalogProps> = ({
       <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin">
         <button
           onClick={() => setSelectedModality('All')}
-          className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all shrink-0 cursor-pointer ${
-            selectedModality === 'All'
+          className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all shrink-0 cursor-pointer ${selectedModality === 'All'
               ? 'bg-slate-900 text-white shadow-sm'
               : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
-          }`}
+            }`}
         >
           All Modalities
         </button>
@@ -145,11 +142,10 @@ export const ImagingServiceCatalog: React.FC<ImagingServiceCatalogProps> = ({
           <button
             key={mod}
             onClick={() => setSelectedModality(mod)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all shrink-0 cursor-pointer ${
-              selectedModality === mod
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all shrink-0 cursor-pointer ${selectedModality === mod
                 ? 'bg-indigo-600 text-white shadow-sm'
                 : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
-            }`}
+              }`}
           >
             <ModalityIcon modality={mod} className="w-3.5 h-3.5" />
             <span>{mod}</span>
@@ -361,11 +357,10 @@ export const ImagingServiceCatalog: React.FC<ImagingServiceCatalogProps> = ({
                       {item.turnaroundTime}
                     </td>
                     <td className="py-3 px-4">
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                        item.contrastRequirement !== 'None'
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${item.contrastRequirement !== 'None'
                           ? 'bg-indigo-50 text-indigo-700 border border-indigo-200'
                           : 'bg-slate-100 text-slate-600'
-                      }`}>
+                        }`}>
                         {item.contrastRequirement}
                       </span>
                     </td>

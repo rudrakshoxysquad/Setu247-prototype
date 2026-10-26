@@ -1,18 +1,18 @@
 import React, { useState } from 'react';
 import { useEquipmentHub } from '../../hooks/useEquipmentHub';
 import { EquipmentUserRole } from '../../types/equipment';
-import { 
-  HeartHandshake, 
-  ShieldCheck, 
-  PackageCheck, 
-  Users, 
-  LogIn, 
-  UserPlus, 
-  Sparkles, 
-  Building2, 
-  Heart, 
-  Stethoscope, 
-  CheckCircle2, 
+import {
+  HeartHandshake,
+  ShieldCheck,
+  PackageCheck,
+  Users,
+  LogIn,
+  UserPlus,
+  Sparkles,
+  Building2,
+  Heart,
+  Stethoscope,
+  CheckCircle2,
   AlertCircle,
   Eye,
   EyeOff,
@@ -127,7 +127,7 @@ export const EquipmentWelcomeAuth: React.FC<EquipmentWelcomeAuthProps> = ({ onAu
       <div className="max-w-4xl mx-auto w-full mb-6">
         <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
           <div className="absolute right-0 top-0 translate-x-12 -translate-y-12 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none" />
-          
+
           <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div className="space-y-2 max-w-xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-emerald-100 text-xs font-semibold tracking-wide">
@@ -232,38 +232,35 @@ export const EquipmentWelcomeAuth: React.FC<EquipmentWelcomeAuthProps> = ({ onAu
 
       {/* Main Authentication Card */}
       <div className="max-w-md mx-auto w-full bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
-        
+
         {/* Navigation Tabs */}
         <div className="flex border-b border-slate-200 bg-slate-50/70 p-1.5 m-3 rounded-2xl">
           <button
             onClick={() => setAuthMode('welcome')}
-            className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              authMode === 'welcome'
+            className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${authMode === 'welcome'
                 ? 'bg-white text-slate-900 shadow-sm'
                 : 'text-slate-500 hover:text-slate-900'
-            }`}
+              }`}
           >
             How It Works
           </button>
           <button
             id="tab-btn-login"
             onClick={() => setAuthMode('login')}
-            className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              authMode === 'login'
+            className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${authMode === 'login'
                 ? 'bg-white text-emerald-700 shadow-sm'
                 : 'text-slate-500 hover:text-slate-900'
-            }`}
+              }`}
           >
             Log In
           </button>
           <button
             id="tab-btn-register"
             onClick={() => setAuthMode('register')}
-            className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              authMode === 'register'
+            className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${authMode === 'register'
                 ? 'bg-white text-emerald-700 shadow-sm'
                 : 'text-slate-500 hover:text-slate-900'
-            }`}
+              }`}
           >
             Create Account
           </button>
@@ -274,7 +271,7 @@ export const EquipmentWelcomeAuth: React.FC<EquipmentWelcomeAuthProps> = ({ onAu
           <div className="p-6 space-y-6">
             <div className="space-y-4">
               <h2 className="text-lg font-black text-slate-900">How the Resource Hub Works</h2>
-              
+
               <div className="space-y-3">
                 <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-100">
                   <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">

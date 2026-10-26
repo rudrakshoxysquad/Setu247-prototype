@@ -35,17 +35,17 @@ import { LabPathologistVerification } from './LabPathologistVerification';
 import { LabTestCatalogAdmin } from './LabTestCatalogAdmin';
 import { labService } from '../../services/labService';
 
-export type LaboratoryTab = 
-  | 'dashboard' 
-  | 'sample-receiving' 
-  | 'result-entry' 
-  | 'verification' 
+export type LaboratoryTab =
+  | 'dashboard'
+  | 'sample-receiving'
+  | 'result-entry'
+  | 'verification'
   | 'packages-pricing'
   | 'appointments'
   | 'doctor-referrals'
   | 'reports'
   | 'billing-payments'
-  | 'admin-catalog' 
+  | 'admin-catalog'
   | 'report-preview';
 
 export const LaboratoryPortal: React.FC = () => {
@@ -104,11 +104,11 @@ export const LaboratoryPortal: React.FC = () => {
 
   return (
     <div className="min-h-[calc(100vh-64px)] bg-slate-100 flex flex-col md:flex-row">
-      
+
       {/* Laboratory Sidebar Navigation - Responsive Horizontal Tabs on Mobile, Vertical Sidebar on Desktop */}
       <aside className="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200/90 p-3 sm:p-5 flex flex-col justify-between flex-shrink-0">
         <div className="space-y-3 sm:space-y-5">
-          
+
           {/* Active Lab Staff Profile Pill */}
           <div className="p-2.5 sm:p-3.5 rounded-2xl bg-gradient-to-br from-indigo-50 to-purple-50/70 border border-indigo-100 shadow-2xs">
             <div className="flex items-center justify-between md:justify-start gap-2.5">
@@ -155,20 +155,18 @@ export const LaboratoryPortal: React.FC = () => {
                 <button
                   key={item.id}
                   onClick={() => setActiveTab(item.id)}
-                  className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all text-left cursor-pointer whitespace-nowrap md:whitespace-normal ${
-                    isActive
+                  className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all text-left cursor-pointer whitespace-nowrap md:whitespace-normal ${isActive
                       ? 'bg-purple-600 text-white shadow-xs font-bold'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center gap-2 sm:gap-2.5">
                     <Icon className="w-4 h-4 stroke-[2.2] flex-shrink-0" />
                     <span>{item.name}</span>
                   </div>
                   {item.id === 'verification' && (
-                    <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ml-1.5 flex-shrink-0 ${
-                      isActive ? 'bg-white/20 text-white' : 'bg-purple-100 text-purple-800'
-                    }`}>
+                    <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ml-1.5 flex-shrink-0 ${isActive ? 'bg-white/20 text-white' : 'bg-purple-100 text-purple-800'
+                      }`}>
                       {labService.getDashboardStats().awaitingVerification}
                     </span>
                   )}
@@ -196,7 +194,7 @@ export const LaboratoryPortal: React.FC = () => {
             <span>Jump to Doctor Portal</span>
             <span className="text-[10px] text-sky-600 font-bold">Doctor →</span>
           </button>
-          
+
           <button
             onClick={() => setRole('patient')}
             className="w-full flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-medium cursor-pointer"

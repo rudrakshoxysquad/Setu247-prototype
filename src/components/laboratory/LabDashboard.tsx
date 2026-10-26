@@ -34,7 +34,7 @@ interface LabDashboardProps {
 export const LabDashboard: React.FC<LabDashboardProps> = ({ onSelectOrder, onNavigateTab }) => {
   const [stats, setStats] = useState<LabDashboardStats>(labService.getDashboardStats());
   const [orders, setOrders] = useState<LabOrder[]>(labService.getOrders());
-  
+
   // Filter & Search states
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedStatus, setSelectedStatus] = useState<SampleStatus | 'all'>('all');
@@ -63,11 +63,11 @@ export const LabDashboard: React.FC<LabDashboardProps> = ({ onSelectOrder, onNav
 
   return (
     <div className="space-y-6 animate-fadeIn">
-      
+
       {/* Top Banner: Clinical Laboratory Operating Summary */}
       <div className="bg-gradient-to-r from-sky-900 via-slate-900 to-indigo-950 rounded-2xl p-6 text-white shadow-lg border border-slate-700/50 relative overflow-hidden">
         <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-radial from-teal-500/10 to-transparent pointer-events-none" />
-        
+
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
           <div>
             <div className="flex items-center gap-2">
@@ -105,13 +105,12 @@ export const LabDashboard: React.FC<LabDashboardProps> = ({ onSelectOrder, onNav
 
       {/* KPI Summary Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-        
+
         {/* 1. Pending Samples */}
         <div
           onClick={() => setSelectedStatus(selectedStatus === 'sample_collected' ? 'all' : 'sample_collected')}
-          className={`p-4 rounded-2xl bg-white border transition-all cursor-pointer shadow-subtle hover:shadow-card ${
-            selectedStatus === 'sample_collected' ? 'ring-2 ring-sky-500 border-sky-400' : 'border-slate-200'
-          }`}
+          className={`p-4 rounded-2xl bg-white border transition-all cursor-pointer shadow-subtle hover:shadow-card ${selectedStatus === 'sample_collected' ? 'ring-2 ring-sky-500 border-sky-400' : 'border-slate-200'
+            }`}
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Pending Samples</span>
@@ -128,9 +127,8 @@ export const LabDashboard: React.FC<LabDashboardProps> = ({ onSelectOrder, onNav
         {/* 2. In Progress / Assays */}
         <div
           onClick={() => setSelectedStatus(selectedStatus === 'in_testing' ? 'all' : 'in_testing')}
-          className={`p-4 rounded-2xl bg-white border transition-all cursor-pointer shadow-subtle hover:shadow-card ${
-            selectedStatus === 'in_testing' ? 'ring-2 ring-indigo-500 border-indigo-400' : 'border-slate-200'
-          }`}
+          className={`p-4 rounded-2xl bg-white border transition-all cursor-pointer shadow-subtle hover:shadow-card ${selectedStatus === 'in_testing' ? 'ring-2 ring-indigo-500 border-indigo-400' : 'border-slate-200'
+            }`}
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">In Testing</span>
@@ -147,9 +145,8 @@ export const LabDashboard: React.FC<LabDashboardProps> = ({ onSelectOrder, onNav
         {/* 3. Awaiting Verification */}
         <div
           onClick={() => setSelectedStatus(selectedStatus === 'results_entered' ? 'all' : 'results_entered')}
-          className={`p-4 rounded-2xl bg-white border transition-all cursor-pointer shadow-subtle hover:shadow-card ${
-            selectedStatus === 'results_entered' ? 'ring-2 ring-purple-500 border-purple-400' : 'border-slate-200'
-          }`}
+          className={`p-4 rounded-2xl bg-white border transition-all cursor-pointer shadow-subtle hover:shadow-card ${selectedStatus === 'results_entered' ? 'ring-2 ring-purple-500 border-purple-400' : 'border-slate-200'
+            }`}
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Awaiting Verification</span>
@@ -168,9 +165,8 @@ export const LabDashboard: React.FC<LabDashboardProps> = ({ onSelectOrder, onNav
           onClick={() => {
             setSelectedPriority('STAT');
           }}
-          className={`p-4 rounded-2xl bg-rose-50/70 border border-rose-200 transition-all cursor-pointer shadow-subtle hover:shadow-card ${
-            stats.criticalAlerts > 0 ? 'ring-2 ring-rose-400/80 animate-pulse' : ''
-          }`}
+          className={`p-4 rounded-2xl bg-rose-50/70 border border-rose-200 transition-all cursor-pointer shadow-subtle hover:shadow-card ${stats.criticalAlerts > 0 ? 'ring-2 ring-rose-400/80 animate-pulse' : ''
+            }`}
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-rose-800 uppercase tracking-wider">Critical Alerts</span>
@@ -187,9 +183,8 @@ export const LabDashboard: React.FC<LabDashboardProps> = ({ onSelectOrder, onNav
         {/* 5. Completed Today */}
         <div
           onClick={() => setSelectedStatus(selectedStatus === 'released' ? 'all' : 'released')}
-          className={`p-4 rounded-2xl bg-white border transition-all cursor-pointer shadow-subtle hover:shadow-card ${
-            selectedStatus === 'released' ? 'ring-2 ring-emerald-500 border-emerald-400' : 'border-slate-200'
-          }`}
+          className={`p-4 rounded-2xl bg-white border transition-all cursor-pointer shadow-subtle hover:shadow-card ${selectedStatus === 'released' ? 'ring-2 ring-emerald-500 border-emerald-400' : 'border-slate-200'
+            }`}
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Completed Today</span>
@@ -208,7 +203,7 @@ export const LabDashboard: React.FC<LabDashboardProps> = ({ onSelectOrder, onNav
       {/* Worklist Filter and Controls Toolbar */}
       <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-subtle space-y-3">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          
+
           {/* Universal Worklist Search */}
           <div className="relative flex-1 min-w-[240px]">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -231,7 +226,7 @@ export const LabDashboard: React.FC<LabDashboardProps> = ({ onSelectOrder, onNav
 
           {/* Quick Filter Selectors */}
           <div className="flex items-center gap-2 flex-wrap text-xs">
-            
+
             {/* Priority Selector */}
             <select
               value={selectedPriority}
@@ -367,13 +362,12 @@ export const LabDashboard: React.FC<LabDashboardProps> = ({ onSelectOrder, onNav
                   return (
                     <tr
                       key={order.id}
-                      className={`transition-colors hover:bg-slate-50/80 ${
-                        isStat
+                      className={`transition-colors hover:bg-slate-50/80 ${isStat
                           ? 'bg-rose-50/50 border-l-4 border-l-rose-500'
                           : order.status === 'sample_rejected'
-                          ? 'bg-slate-50/40 opacity-75'
-                          : ''
-                      }`}
+                            ? 'bg-slate-50/40 opacity-75'
+                            : ''
+                        }`}
                     >
                       {/* Barcode & ID */}
                       <td className="py-3.5 px-4 font-mono">

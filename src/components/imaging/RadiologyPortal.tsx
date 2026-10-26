@@ -10,17 +10,17 @@ import { ImagingWorklist } from './ImagingWorklist';
 import { ImagingBillingPayment } from './ImagingBillingPayment';
 import { ImagingDoctorReferrals } from './ImagingDoctorReferrals';
 import { RadiologyAuth } from './RadiologyAuth';
-import { 
+import {
   LayoutDashboard,
-  Layers, 
-  PlusCircle, 
-  Calendar, 
-  FileText, 
+  Layers,
+  PlusCircle,
+  Calendar,
+  FileText,
   Receipt,
   Stethoscope,
   UserCheck,
   Scan,
-  ShieldCheck, 
+  ShieldCheck,
   Sparkles,
   AlertTriangle,
   RotateCcw,
@@ -30,14 +30,14 @@ import {
   Activity
 } from 'lucide-react';
 
-export type RadiologyTab = 
-  | 'dashboard' 
-  | 'catalog' 
-  | 'create-order' 
-  | 'schedule' 
-  | 'worklist' 
-  | 'billing' 
-  | 'referrals' 
+export type RadiologyTab =
+  | 'dashboard'
+  | 'catalog'
+  | 'create-order'
+  | 'schedule'
+  | 'worklist'
+  | 'billing'
+  | 'referrals'
   | 'auth';
 
 export const RadiologyPortal: React.FC = () => {
@@ -82,11 +82,11 @@ export const RadiologyPortal: React.FC = () => {
 
   return (
     <div className="min-h-[calc(100vh-64px)] bg-slate-100 flex flex-col md:flex-row">
-      
+
       {/* Left Sidebar Navigation - Responsive Horizontal Tabs on Mobile, Vertical Sidebar on Desktop */}
       <aside className="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200/90 p-3 sm:p-5 flex flex-col justify-between flex-shrink-0">
         <div className="space-y-3 sm:space-y-5">
-          
+
           {/* Active Radiology Staff Profile Pill */}
           <div className="p-2.5 sm:p-3.5 rounded-2xl bg-gradient-to-br from-indigo-50 to-sky-50/70 border border-indigo-100 shadow-2xs">
             <div className="flex items-center justify-between md:justify-start gap-2.5">
@@ -133,11 +133,10 @@ export const RadiologyPortal: React.FC = () => {
                 <button
                   key={item.id}
                   onClick={() => setActiveTab(item.id)}
-                  className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all text-left cursor-pointer whitespace-nowrap md:whitespace-normal ${
-                    isActive
+                  className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all text-left cursor-pointer whitespace-nowrap md:whitespace-normal ${isActive
                       ? 'bg-indigo-600 text-white shadow-xs font-bold'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center gap-2 sm:gap-2.5 truncate">
                     <Icon className="w-4 h-4 stroke-[2.2] flex-shrink-0" />
@@ -145,23 +144,21 @@ export const RadiologyPortal: React.FC = () => {
                   </div>
 
                   {item.badge && (
-                    <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ml-1 flex-shrink-0 ${
-                      isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
-                    }`}>
+                    <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ml-1 flex-shrink-0 ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
+                      }`}>
                       {item.badge}
                     </span>
                   )}
 
                   {typeof item.count === 'number' && item.count > 0 && (
-                    <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ml-1 flex-shrink-0 ${
-                      isActive
+                    <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ml-1 flex-shrink-0 ${isActive
                         ? 'bg-white/20 text-white'
                         : item.id === 'worklist'
-                        ? 'bg-amber-100 text-amber-800'
-                        : item.id === 'billing'
-                        ? 'bg-rose-100 text-rose-800'
-                        : 'bg-indigo-100 text-indigo-800'
-                    }`}>
+                          ? 'bg-amber-100 text-amber-800'
+                          : item.id === 'billing'
+                            ? 'bg-rose-100 text-rose-800'
+                            : 'bg-indigo-100 text-indigo-800'
+                      }`}>
                       {item.count} {item.countLabel || ''}
                     </span>
                   )}
@@ -241,7 +238,7 @@ export const RadiologyPortal: React.FC = () => {
         {activeTab === 'create-order' && (
           <CreateImagingOrder
             initialService={preselectedServiceForOrder}
-            onOrderCreated={() => {}}
+            onOrderCreated={() => { }}
             onNavigateTab={(tab) => setActiveTab(tab as any)}
           />
         )}

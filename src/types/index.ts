@@ -1,4 +1,6 @@
-export type UserRole = 'patient' | 'doctor' | 'admin' | 'hospital' | 'pharmacy' | 'bloodbank' | 'ambulance' | 'paramedic' | 'laboratory' | 'radiology' | 'equipment';
+export type UserRole = 'patient' | 'doctor' | 'clinic' | 'admin' | 'hospital' | 'pharmacy' | 'bloodbank' | 'ambulance' | 'paramedic' | 'laboratory' | 'radiology' | 'equipment';
+
+export * from './clinic';
 
 export interface PatientUser {
   id: string;

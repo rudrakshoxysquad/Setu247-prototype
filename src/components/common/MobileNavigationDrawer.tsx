@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { usePlatform } from '../../context/PlatformContext';
-import { 
+import {
   X,
   Search,
   ChevronDown,
@@ -39,7 +39,12 @@ import {
   Clock,
   Compass,
   AlertTriangle,
-  Navigation
+  Navigation,
+  Building,
+  Users,
+  Bell,
+  Settings,
+  Store
 } from 'lucide-react';
 import { UserRole, PatientScreen, DoctorScreen, AdminScreen } from '../../types';
 
@@ -66,6 +71,7 @@ export const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({
     patientAuth,
     doctorAuth,
     adminAuth,
+    clinicAuth,
     logoutPatient,
     logoutDoctor,
     logoutAdmin,
@@ -212,6 +218,32 @@ export const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({
             { id: 'pharmacy-referrals', label: 'Pharmacy Referrals & Rewards', icon: Building2 },
             { id: 'schedule', label: 'OPD Availability & Slot Manager', icon: Calendar },
             { id: 'earnings', label: 'Financial Earnings & Payouts', icon: CreditCard },
+          ]
+        },
+        {
+          id: 'clinic' as UserRole,
+          name: 'Clinic Portal / Polyclinic Network',
+          icon: Building,
+          color: 'from-sky-600 to-teal-600',
+          textColor: 'text-sky-800',
+          bgColor: 'bg-sky-50',
+          borderColor: 'border-sky-200',
+          badge: clinicAuth.isAuthenticated ? 'Multi-Branch Active' : 'Demo Auth',
+          badgeColor: 'bg-emerald-100 text-emerald-800',
+          subItems: [
+            { id: 'dashboard', label: 'Clinic Operations & KPI Dashboard', icon: Activity },
+            { id: 'profile', label: 'Clinic Profile & Specializations', icon: Building },
+            { id: 'branches', label: 'Multi-Branch Network (3 Centers)', icon: Layers },
+            { id: 'doctors', label: 'Doctor Roster & Multi-Branch Allocations', icon: Stethoscope },
+            { id: 'patients', label: 'Patient Management & Registration', icon: Users },
+            { id: 'appointments', label: 'Centralized Appointment Queue', icon: Calendar },
+            { id: 'calendar', label: 'Multi-Doctor Schedule Calendar', icon: Calendar },
+            { id: 'prescriptions', label: 'E-Prescription Management', icon: Pill },
+            { id: 'billing', label: 'Billing, Invoices & Revenue', icon: CreditCard },
+            { id: 'pharmacy-referrals', label: 'Pharmacy Partner Referrals', icon: Store },
+            { id: 'lab-referrals', label: 'Laboratory Diagnostic Referrals', icon: FlaskConical },
+            { id: 'notifications', label: 'Operational Alert Center', icon: Bell },
+            { id: 'settings', label: 'Clinic Settings & ABDM Governance', icon: Settings }
           ]
         },
         {
@@ -420,22 +452,22 @@ export const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({
 
   return createPortal(
     <div className="fixed inset-0 z-[9999] flex" id="mobile-nav-drawer-root">
-      
+
       {/* Backdrop with fade-in animation */}
-      <div 
+      <div
         className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity duration-300 animate-in fade-in cursor-pointer"
         onClick={onClose}
         aria-hidden="true"
       />
 
       {/* Slide-in Drawer Container */}
-      <div 
+      <div
         role="dialog"
         aria-modal="true"
         aria-label="Application Navigation Menu"
         className="relative flex flex-col w-[85vw] max-w-[340px] sm:max-w-sm bg-white shadow-2xl h-full z-10 animate-in slide-in-from-left duration-300 ease-out select-none"
       >
-        
+
         {/* Drawer Top Header */}
         <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-gradient-to-r from-slate-900 via-slate-800 to-sky-950 text-white flex-shrink-0">
           <div className="flex items-center gap-2.5">
@@ -612,16 +644,15 @@ export const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({
                       const isRoleExpanded = expandedRoles[item.id] || searchQuery.trim().length > 0;
 
                       return (
-                        <div 
+                        <div
                           key={item.id}
-                          className={`rounded-2xl border transition-all ${
-                            isCurrentRole 
-                              ? 'border-sky-300 bg-sky-50/70 shadow-xs' 
+                          className={`rounded-2xl border transition-all ${isCurrentRole
+                              ? 'border-sky-300 bg-sky-50/70 shadow-xs'
                               : 'border-slate-200/80 bg-white hover:border-slate-300'
-                          }`}
+                            }`}
                         >
                           {/* Role Top Item Header */}
-                          <div 
+                          <div
                             onClick={() => handleSelectRole(item.id)}
                             className="flex items-center justify-between p-2.5 cursor-pointer"
                           >
@@ -670,11 +701,10 @@ export const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({
                                     key={sub.id}
                                     type="button"
                                     onClick={() => handleSelectRole(item.id, sub.id)}
-                                    className={`w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-[11px] font-semibold text-left transition-colors cursor-pointer min-h-[38px] ${
-                                      isSubActive
+                                    className={`w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-[11px] font-semibold text-left transition-colors cursor-pointer min-h-[38px] ${isSubActive
                                         ? 'bg-sky-600 text-white font-bold shadow-xs'
                                         : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                                    }`}
+                                      }`}
                                   >
                                     <SubIcon className={`w-3.5 h-3.5 flex-shrink-0 ${isSubActive ? 'text-white' : 'text-slate-400'}`} />
                                     <span className="truncate">{sub.label}</span>

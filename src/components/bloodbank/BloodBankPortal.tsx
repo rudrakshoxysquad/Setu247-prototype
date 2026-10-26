@@ -1,48 +1,48 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { usePlatform } from '../../context/PlatformContext';
-import { 
+import {
   Droplet,
-  ShieldAlert, 
-  HeartPulse, 
-  Clock, 
-  Building2, 
-  User, 
-  CheckCircle2, 
-  XCircle, 
-  AlertTriangle, 
-  Truck, 
-  MapPin, 
-  Search, 
-  Filter, 
-  RefreshCw, 
-  ChevronRight, 
-  ArrowRight, 
-  Eye, 
-  Calendar, 
-  FileText, 
-  Check, 
-  ChevronDown, 
-  CheckSquare, 
-  Sparkles, 
-  Navigation, 
-  Phone, 
-  Activity, 
-  BarChart2, 
-  PieChart, 
-  Layers, 
-  PackageCheck, 
-  AlertCircle, 
-  Lock, 
-  LogIn, 
-  LogOut, 
-  ArrowUpDown, 
-  ShieldCheck, 
-  Thermometer, 
-  Radio, 
-  Flame, 
-  Award, 
-  SlidersHorizontal, 
-  UserCheck, 
+  ShieldAlert,
+  HeartPulse,
+  Clock,
+  Building2,
+  User,
+  CheckCircle2,
+  XCircle,
+  AlertTriangle,
+  Truck,
+  MapPin,
+  Search,
+  Filter,
+  RefreshCw,
+  ChevronRight,
+  ArrowRight,
+  Eye,
+  Calendar,
+  FileText,
+  Check,
+  ChevronDown,
+  CheckSquare,
+  Sparkles,
+  Navigation,
+  Phone,
+  Activity,
+  BarChart2,
+  PieChart,
+  Layers,
+  PackageCheck,
+  AlertCircle,
+  Lock,
+  LogIn,
+  LogOut,
+  ArrowUpDown,
+  ShieldCheck,
+  Thermometer,
+  Radio,
+  Flame,
+  Award,
+  SlidersHorizontal,
+  UserCheck,
   Stethoscope,
   Info,
   ChevronLeft,
@@ -55,18 +55,18 @@ import {
   Plus,
   Ban
 } from 'lucide-react';
-import { 
-  BloodGroup, 
-  BloodComponent, 
-  BloodRequestPriority, 
-  BloodRequestStatus, 
-  BloodRequest, 
-  BloodInventoryItem, 
-  BloodBankInstitution, 
-  BloodBankDoctor, 
-  BloodBankAlert, 
-  BloodBankDispatchRecord, 
-  BloodBankAuditLog 
+import {
+  BloodGroup,
+  BloodComponent,
+  BloodRequestPriority,
+  BloodRequestStatus,
+  BloodRequest,
+  BloodInventoryItem,
+  BloodBankInstitution,
+  BloodBankDoctor,
+  BloodBankAlert,
+  BloodBankDispatchRecord,
+  BloodBankAuditLog
 } from '../../types';
 
 // ==========================================
@@ -531,18 +531,18 @@ export const BloodBankPortal: React.FC = () => {
   const [showForgotPasswordModal, setShowForgotPasswordModal] = useState(false);
 
   // Active Navigation Tab
-  type BloodBankTab = 
-    | 'dashboard' 
-    | 'urgent-requests' 
-    | 'all-requests' 
-    | 'inventory' 
-    | 'institutions' 
-    | 'doctors' 
-    | 'dispatch' 
-    | 'geo-map' 
-    | 'notifications' 
-    | 'analytics' 
-    | 'audit-logs' 
+  type BloodBankTab =
+    | 'dashboard'
+    | 'urgent-requests'
+    | 'all-requests'
+    | 'inventory'
+    | 'institutions'
+    | 'doctors'
+    | 'dispatch'
+    | 'geo-map'
+    | 'notifications'
+    | 'analytics'
+    | 'audit-logs'
     | 'profile';
 
   const [activeTab, setActiveTab] = useState<BloodBankTab>('dashboard');
@@ -570,7 +570,7 @@ export const BloodBankPortal: React.FC = () => {
   const [isAllocationModalOpen, setIsAllocationModalOpen] = useState(false);
   const [allocationUnits, setAllocationUnits] = useState<number>(1);
   const [allocationNote, setAllocationNote] = useState('Verified ABO/Rh compatibility and crossmatch negative. Units allocated for patient reserve.');
-  
+
   // Rejection Modal
   const [isRejectModalOpen, setIsRejectModalOpen] = useState(false);
   const [rejectionReason, setRejectionReason] = useState('');
@@ -625,7 +625,7 @@ export const BloodBankPortal: React.FC = () => {
     const awaitingConfirmation = requests.filter(r => r.status === 'New' || r.status === 'Under Review').length;
     const inPreparation = requests.filter(r => r.status === 'Accepted' || r.status === 'Partially Fulfilled' || r.status === 'Ready for Dispatch').length;
     const completedRequests = requests.filter(r => r.status === 'Completed').length;
-    
+
     // Total PRBC units available
     const totalPrbcAvailable = inventory
       .filter(i => i.component === 'Packed Red Blood Cells (PRBC)')
@@ -660,7 +660,7 @@ export const BloodBankPortal: React.FC = () => {
   const filteredRequests = useMemo(() => {
     return requests.filter(req => {
       // Search
-      const matchesSearch = 
+      const matchesSearch =
         req.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
         req.hospitalName.toLowerCase().includes(searchQuery.toLowerCase()) ||
         req.doctorName.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -694,7 +694,7 @@ export const BloodBankPortal: React.FC = () => {
   // -------------------------------------------------------------
   // ACTIONS & WORKFLOW HANDLERS
   // -------------------------------------------------------------
-  
+
   const handleOpenDetails = (req: BloodRequest) => {
     setSelectedRequest(req);
     setIsDetailsModalOpen(true);
@@ -712,8 +712,8 @@ export const BloodBankPortal: React.FC = () => {
     if (!selectedRequest) return;
 
     // Check available inventory
-    const matchingInventory = inventory.find(i => 
-      i.bloodGroup === selectedRequest.bloodGroup && 
+    const matchingInventory = inventory.find(i =>
+      i.bloodGroup === selectedRequest.bloodGroup &&
       i.component === selectedRequest.component
     );
 
@@ -1013,8 +1013,8 @@ export const BloodBankPortal: React.FC = () => {
           stage: newReqType === 'Hospital' ? 'Hospital Direct Requisition Submitted' : 'Patient Requisition (Hospital Ref) Ingested',
           timestamp: timeStr,
           actor: newReqType === 'Hospital' ? `${newReqDoctor} (${newReqHospital})` : `${newReqAttendantName} (Patient Attendant)`,
-          note: newReqType === 'Hospital' 
-            ? 'STAT emergency requisition placed directly by hospital clinical team.' 
+          note: newReqType === 'Hospital'
+            ? 'STAT emergency requisition placed directly by hospital clinical team.'
             : `Requisition submitted with verified hospital reference from ${newReqRefHospital} (${newReqRefCaseNo}).`
         }
       ]
@@ -1148,7 +1148,7 @@ export const BloodBankPortal: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-800 flex flex-col font-sans">
-      
+
       {/* ======================================================== */}
       {/* PERSISTENT DEMO DISCLAIMER BANNER (STICKY) */}
       {/* ======================================================== */}
@@ -1294,11 +1294,10 @@ export const BloodBankPortal: React.FC = () => {
                       setLoginStaffId('STF-BB-402');
                       setLoginPassword('demo123');
                     }}
-                    className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
-                      loginStaffId === 'STF-BB-402'
+                    className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${loginStaffId === 'STF-BB-402'
                         ? 'border-rose-300 bg-rose-50/70 text-rose-900 font-bold shadow-xs'
                         : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
-                    }`}
+                      }`}
                   >
                     <p className="font-bold text-[11px] truncate">Dr. Devendra Roy</p>
                     <p className="text-[10px] text-slate-500 font-mono">STF-BB-402 (Director)</p>
@@ -1310,11 +1309,10 @@ export const BloodBankPortal: React.FC = () => {
                       setLoginStaffId('STF-BB-308');
                       setLoginPassword('demo123');
                     }}
-                    className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
-                      loginStaffId === 'STF-BB-308'
+                    className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${loginStaffId === 'STF-BB-308'
                         ? 'border-rose-300 bg-rose-50/70 text-rose-900 font-bold shadow-xs'
                         : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
-                    }`}
+                      }`}
                   >
                     <p className="font-bold text-[11px] truncate">Pooja Deshmukh</p>
                     <p className="text-[10px] text-slate-500 font-mono">STF-BB-308 (Technician)</p>
@@ -1349,13 +1347,12 @@ export const BloodBankPortal: React.FC = () => {
         /* AUTHENTICATED BLOOD BANK OPERATIONAL WORKSPACE */
         /* ======================================================== */
         <div className="flex-1 flex flex-col md:flex-row min-h-0">
-          
+
           {/* ====================================================== */}
           {/* SIDEBAR NAVIGATION */}
           {/* ====================================================== */}
-          <aside className={`w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200 flex flex-col transition-all duration-300 ${
-            sidebarCollapsed ? 'md:w-16' : 'md:w-64'
-          }`}>
+          <aside className={`w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200 flex flex-col transition-all duration-300 ${sidebarCollapsed ? 'md:w-16' : 'md:w-64'
+            }`}>
             {/* Blood Bank Identity Header */}
             <div className="p-3 sm:p-4 border-b border-slate-200 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
@@ -1391,11 +1388,10 @@ export const BloodBankPortal: React.FC = () => {
             <nav className="p-2 flex md:flex-col gap-1 overflow-x-auto no-scrollbar flex-1 md:overflow-y-auto text-xs font-semibold">
               <button
                 onClick={() => setActiveTab('dashboard')}
-                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
-                  activeTab === 'dashboard'
+                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${activeTab === 'dashboard'
                     ? 'bg-rose-600 text-white shadow-sm'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
-                }`}
+                  }`}
               >
                 <Activity className="w-4 h-4 flex-shrink-0" />
                 <span>Dashboard</span>
@@ -1403,11 +1399,10 @@ export const BloodBankPortal: React.FC = () => {
 
               <button
                 onClick={() => setActiveTab('urgent-requests')}
-                className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
-                  activeTab === 'urgent-requests'
+                className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${activeTab === 'urgent-requests'
                     ? 'bg-rose-600 text-white shadow-sm'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
-                }`}
+                  }`}
               >
                 <div className="flex items-center gap-2 sm:gap-3">
                   <Flame className="w-4 h-4 flex-shrink-0 text-amber-300" />
@@ -1422,11 +1417,10 @@ export const BloodBankPortal: React.FC = () => {
 
               <button
                 onClick={() => setActiveTab('all-requests')}
-                className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
-                  activeTab === 'all-requests'
+                className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${activeTab === 'all-requests'
                     ? 'bg-rose-600 text-white shadow-sm'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
-                }`}
+                  }`}
               >
                 <div className="flex items-center gap-2 sm:gap-3">
                   <FileText className="w-4 h-4 flex-shrink-0" />
@@ -1437,11 +1431,10 @@ export const BloodBankPortal: React.FC = () => {
 
               <button
                 onClick={() => setActiveTab('inventory')}
-                className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
-                  activeTab === 'inventory'
+                className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${activeTab === 'inventory'
                     ? 'bg-rose-600 text-white shadow-sm'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
-                }`}
+                  }`}
               >
                 <div className="flex items-center gap-2 sm:gap-3">
                   <Boxes className="w-4 h-4 flex-shrink-0" />
@@ -1456,11 +1449,10 @@ export const BloodBankPortal: React.FC = () => {
 
               <button
                 onClick={() => setActiveTab('institutions')}
-                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
-                  activeTab === 'institutions'
+                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${activeTab === 'institutions'
                     ? 'bg-rose-600 text-white shadow-sm'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
-                }`}
+                  }`}
               >
                 <Building2 className="w-4 h-4 flex-shrink-0" />
                 <span>Accredited Hospitals</span>
@@ -1468,11 +1460,10 @@ export const BloodBankPortal: React.FC = () => {
 
               <button
                 onClick={() => setActiveTab('doctors')}
-                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
-                  activeTab === 'doctors'
+                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${activeTab === 'doctors'
                     ? 'bg-rose-600 text-white shadow-sm'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
-                }`}
+                  }`}
               >
                 <Stethoscope className="w-4 h-4 flex-shrink-0" />
                 <span>Requesting Doctors</span>
@@ -1480,11 +1471,10 @@ export const BloodBankPortal: React.FC = () => {
 
               <button
                 onClick={() => setActiveTab('dispatch')}
-                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
-                  activeTab === 'dispatch'
+                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${activeTab === 'dispatch'
                     ? 'bg-rose-600 text-white shadow-sm'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
-                }`}
+                  }`}
               >
                 <Truck className="w-4 h-4 flex-shrink-0" />
                 <span>Dispatch & Transport</span>
@@ -1492,11 +1482,10 @@ export const BloodBankPortal: React.FC = () => {
 
               <button
                 onClick={() => setActiveTab('geo-map')}
-                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
-                  activeTab === 'geo-map'
+                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${activeTab === 'geo-map'
                     ? 'bg-rose-600 text-white shadow-sm'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
-                }`}
+                  }`}
               >
                 <MapPin className="w-4 h-4 flex-shrink-0" />
                 <span>Geographic Map</span>
@@ -1504,11 +1493,10 @@ export const BloodBankPortal: React.FC = () => {
 
               <button
                 onClick={() => setActiveTab('notifications')}
-                className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
-                  activeTab === 'notifications'
+                className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${activeTab === 'notifications'
                     ? 'bg-rose-600 text-white shadow-sm'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
-                }`}
+                  }`}
               >
                 <div className="flex items-center gap-2 sm:gap-3">
                   <ShieldAlert className="w-4 h-4 flex-shrink-0" />
@@ -1519,11 +1507,10 @@ export const BloodBankPortal: React.FC = () => {
 
               <button
                 onClick={() => setActiveTab('analytics')}
-                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
-                  activeTab === 'analytics'
+                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${activeTab === 'analytics'
                     ? 'bg-rose-600 text-white shadow-sm'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
-                }`}
+                  }`}
               >
                 <BarChart2 className="w-4 h-4 flex-shrink-0" />
                 <span>Reports & Analytics</span>
@@ -1531,11 +1518,10 @@ export const BloodBankPortal: React.FC = () => {
 
               <button
                 onClick={() => setActiveTab('audit-logs')}
-                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
-                  activeTab === 'audit-logs'
+                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${activeTab === 'audit-logs'
                     ? 'bg-rose-600 text-white shadow-sm'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
-                }`}
+                  }`}
               >
                 <CheckSquare className="w-4 h-4 flex-shrink-0" />
                 <span>Audit Log</span>
@@ -1543,11 +1529,10 @@ export const BloodBankPortal: React.FC = () => {
 
               <button
                 onClick={() => setActiveTab('profile')}
-                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
-                  activeTab === 'profile'
+                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${activeTab === 'profile'
                     ? 'bg-rose-600 text-white shadow-sm'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
-                }`}
+                  }`}
               >
                 <Award className="w-4 h-4 flex-shrink-0" />
                 <span>Depot Profile</span>
@@ -1591,7 +1576,7 @@ export const BloodBankPortal: React.FC = () => {
           {/* MAIN CONTENT AREA */}
           {/* ====================================================== */}
           <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
-            
+
             {/* Top Operational Status Header */}
             <div className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
@@ -1639,7 +1624,7 @@ export const BloodBankPortal: React.FC = () => {
             {/* ==================================================== */}
             {activeTab === 'dashboard' && (
               <div className="space-y-6">
-                
+
                 {/* 1. Dashboard Metric Cards */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
@@ -1738,11 +1723,10 @@ export const BloodBankPortal: React.FC = () => {
                             setSelectedBloodGroupFilter(group);
                             setActiveTab('inventory');
                           }}
-                          className={`p-3 rounded-xl border text-center transition-all cursor-pointer hover:shadow-md ${
-                            isLow 
-                              ? 'bg-rose-50/80 border-rose-300 text-rose-950' 
+                          className={`p-3 rounded-xl border text-center transition-all cursor-pointer hover:shadow-md ${isLow
+                              ? 'bg-rose-50/80 border-rose-300 text-rose-950'
                               : 'bg-slate-50/80 border-slate-200 hover:border-slate-300'
-                          }`}
+                            }`}
                         >
                           <div className="flex items-center justify-center gap-1">
                             <span className="text-base font-black tracking-tight">{group}</span>
@@ -1754,11 +1738,10 @@ export const BloodBankPortal: React.FC = () => {
                             {count} <span className="text-[10px] font-normal text-slate-500">units</span>
                           </div>
                           <div className="mt-1.5">
-                            <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
-                              isLow 
-                                ? 'bg-rose-200 text-rose-900' 
+                            <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${isLow
+                                ? 'bg-rose-200 text-rose-900'
                                 : 'bg-emerald-100 text-emerald-800'
-                            }`}>
+                              }`}>
                               {item?.stockStatus || 'Sufficient'}
                             </span>
                           </div>
@@ -1904,7 +1887,7 @@ export const BloodBankPortal: React.FC = () => {
             {/* ==================================================== */}
             {(activeTab === 'urgent-requests' || activeTab === 'all-requests') && (
               <div className="space-y-5">
-                
+
                 {/* Regulatory Policy Banner */}
                 <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-900 via-rose-950 to-slate-900 text-white border border-rose-500/30 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div className="flex items-start gap-3">
@@ -2073,12 +2056,11 @@ export const BloodBankPortal: React.FC = () => {
                       return (
                         <div
                           key={req.id}
-                          className={`bg-white rounded-2xl p-5 border transition-all hover:shadow-md ${
-                            isCritical ? 'border-rose-300 shadow-rose-500/5' : 'border-slate-200'
-                          }`}
+                          className={`bg-white rounded-2xl p-5 border transition-all hover:shadow-md ${isCritical ? 'border-rose-300 shadow-rose-500/5' : 'border-slate-200'
+                            }`}
                         >
                           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
-                            
+
                             {/* Request Info Block */}
                             <div className="space-y-2.5 flex-1">
                               <div className="flex items-center gap-2 flex-wrap">
@@ -2324,9 +2306,8 @@ export const BloodBankPortal: React.FC = () => {
                                 {item.reservedUnits} units
                               </td>
                               <td className="py-3 px-4">
-                                <span className={`font-mono font-black text-sm ${
-                                  item.unitsAvailableForAllocation <= 2 ? 'text-rose-600' : 'text-emerald-700'
-                                }`}>
+                                <span className={`font-mono font-black text-sm ${item.unitsAvailableForAllocation <= 2 ? 'text-rose-600' : 'text-emerald-700'
+                                  }`}>
                                   {item.unitsAvailableForAllocation} units
                                 </span>
                               </td>
@@ -2341,15 +2322,14 @@ export const BloodBankPortal: React.FC = () => {
                                 {item.expiryDate}
                               </td>
                               <td className="py-3 px-4">
-                                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                                  item.stockStatus === 'Critical Shortage'
+                                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${item.stockStatus === 'Critical Shortage'
                                     ? 'bg-rose-100 text-rose-800 border border-rose-300'
                                     : item.stockStatus === 'Low Stock'
-                                    ? 'bg-amber-100 text-amber-800 border border-amber-300'
-                                    : item.stockStatus === 'Near Expiry'
-                                    ? 'bg-purple-100 text-purple-800 border border-purple-300'
-                                    : 'bg-emerald-100 text-emerald-800'
-                                }`}>
+                                      ? 'bg-amber-100 text-amber-800 border border-amber-300'
+                                      : item.stockStatus === 'Near Expiry'
+                                        ? 'bg-purple-100 text-purple-800 border border-purple-300'
+                                        : 'bg-emerald-100 text-emerald-800'
+                                  }`}>
                                   {item.stockStatus}
                                 </span>
                               </td>
@@ -2584,7 +2564,7 @@ export const BloodBankPortal: React.FC = () => {
 
                 {/* Simulated Canvas Map View */}
                 <div className="bg-slate-900 rounded-3xl p-6 relative h-[520px] overflow-hidden border border-slate-800 shadow-xl flex items-center justify-center">
-                  
+
                   {/* Grid Lines Background */}
                   <div className="absolute inset-0 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:24px_24px] opacity-30" />
 
@@ -2613,11 +2593,10 @@ export const BloodBankPortal: React.FC = () => {
                         className="absolute z-30 -translate-x-1/2 -translate-y-1/2 cursor-pointer group"
                         onClick={() => setSelectedMapInstitution(inst)}
                       >
-                        <div className={`w-8 h-8 rounded-full flex items-center justify-center shadow-lg transition-transform group-hover:scale-125 ${
-                          isCritical 
-                            ? 'bg-rose-600 text-white ring-4 ring-rose-500/40 animate-bounce' 
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center shadow-lg transition-transform group-hover:scale-125 ${isCritical
+                            ? 'bg-rose-600 text-white ring-4 ring-rose-500/40 animate-bounce'
                             : 'bg-teal-500 text-white ring-2 ring-teal-400/40'
-                        }`}>
+                          }`}>
                           <Building2 className="w-4 h-4" />
                         </div>
                         <div className="absolute top-9 left-1/2 -translate-x-1/2 whitespace-nowrap bg-slate-950/90 px-2 py-0.5 rounded text-[10px] font-bold text-slate-200 border border-slate-700 shadow-lg pointer-events-none">
@@ -2793,19 +2772,17 @@ export const BloodBankPortal: React.FC = () => {
                   {alerts.map(alert => (
                     <div
                       key={alert.id}
-                      className={`p-4 rounded-2xl border transition-all ${
-                        alert.priority === 'critical'
+                      className={`p-4 rounded-2xl border transition-all ${alert.priority === 'critical'
                           ? 'bg-rose-50/70 border-rose-300'
                           : alert.priority === 'high'
-                          ? 'bg-amber-50/70 border-amber-300'
-                          : 'bg-white border-slate-200'
-                      }`}
+                            ? 'bg-amber-50/70 border-amber-300'
+                            : 'bg-white border-slate-200'
+                        }`}
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-start gap-3">
-                          <div className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 ${
-                            alert.priority === 'critical' ? 'bg-rose-600 text-white' : 'bg-amber-500 text-white'
-                          }`}>
+                          <div className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 ${alert.priority === 'critical' ? 'bg-rose-600 text-white' : 'bg-amber-500 text-white'
+                            }`}>
                             <AlertTriangle className="w-4 h-4" />
                           </div>
                           <div>
@@ -3048,15 +3025,15 @@ export const BloodBankPortal: React.FC = () => {
       {/* MODAL 1: FULL BLOOD REQUISITION DETAILS & AUDIT */}
       {/* ======================================================== */}
       {isDetailsModalOpen && selectedRequest && (
-        <div 
+        <div
           className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-hidden animate-in fade-in duration-150"
           onClick={() => setIsDetailsModalOpen(false)}
         >
-          <div 
+          <div
             className="bg-white rounded-2xl sm:rounded-3xl max-w-3xl w-full border border-slate-200 shadow-2xl flex flex-col max-h-[92vh] sm:max-h-[88vh] overflow-hidden relative animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
-            
+
             {/* Modal Header (Pinned at top) */}
             <div className="flex items-start justify-between p-5 sm:p-6 pb-4 border-b border-slate-200 bg-white flex-shrink-0 z-10">
               <div className="pr-4">
@@ -3100,7 +3077,7 @@ export const BloodBankPortal: React.FC = () => {
 
             {/* Requisition Breakdown (Scrollable Body) */}
             <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4 text-xs overscroll-contain">
-              
+
               {/* Requester Profile & Hospital Reference Dossier */}
               {selectedRequest.requesterType === 'Patient (Hospital Referred)' ? (
                 <div className="space-y-3">
@@ -3351,11 +3328,11 @@ export const BloodBankPortal: React.FC = () => {
       {/* MODAL 2: ALLOCATE STOCK WORKFLOW */}
       {/* ======================================================== */}
       {isAllocationModalOpen && selectedRequest && (
-        <div 
+        <div
           className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-hidden animate-in fade-in duration-150"
           onClick={() => setIsAllocationModalOpen(false)}
         >
-          <div 
+          <div
             className="bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full border border-slate-200 shadow-2xl flex flex-col max-h-[90vh] overflow-hidden animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
@@ -3454,11 +3431,11 @@ export const BloodBankPortal: React.FC = () => {
       {/* MODAL 3: DISPATCH WORKFLOW MODAL */}
       {/* ======================================================== */}
       {isDispatchModalOpen && selectedRequest && (
-        <div 
+        <div
           className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-hidden animate-in fade-in duration-150"
           onClick={() => setIsDispatchModalOpen(false)}
         >
-          <div 
+          <div
             className="bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full border border-slate-200 shadow-2xl flex flex-col max-h-[90vh] overflow-hidden animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
@@ -3556,11 +3533,11 @@ export const BloodBankPortal: React.FC = () => {
       {/* MODAL 4: REJECTION REASON MODAL */}
       {/* ======================================================== */}
       {isRejectModalOpen && selectedRequest && (
-        <div 
+        <div
           className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-hidden animate-in fade-in duration-150"
           onClick={() => setIsRejectModalOpen(false)}
         >
-          <div 
+          <div
             className="bg-white rounded-2xl sm:rounded-3xl max-w-md w-full p-6 border border-slate-200 shadow-2xl space-y-4 animate-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
@@ -3620,11 +3597,11 @@ export const BloodBankPortal: React.FC = () => {
       {/* MODAL 5: ADD BATCH / REPLENISH MODAL */}
       {/* ======================================================== */}
       {isAddBatchModalOpen && (
-        <div 
+        <div
           className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-hidden animate-in fade-in duration-150"
           onClick={() => setIsAddBatchModalOpen(false)}
         >
-          <div 
+          <div
             className="bg-white rounded-2xl sm:rounded-3xl max-w-md w-full border border-slate-200 shadow-2xl flex flex-col max-h-[90vh] overflow-hidden animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
@@ -3720,11 +3697,11 @@ export const BloodBankPortal: React.FC = () => {
       {/* MODAL 6: FORGOT PASSWORD */}
       {/* ======================================================== */}
       {showForgotPasswordModal && (
-        <div 
+        <div
           className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150"
           onClick={() => setShowForgotPasswordModal(false)}
         >
-          <div 
+          <div
             className="bg-white rounded-2xl sm:rounded-3xl max-w-sm w-full p-6 border border-slate-200 shadow-2xl space-y-4 animate-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
@@ -3758,11 +3735,11 @@ export const BloodBankPortal: React.FC = () => {
       {/* MODAL 7: OFFICIAL BLOOD REQUISITION INTAKE MODAL */}
       {/* ======================================================== */}
       {isCreateRequisitionModalOpen && (
-        <div 
+        <div
           className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-hidden animate-in fade-in duration-150"
           onClick={() => setIsCreateRequisitionModalOpen(false)}
         >
-          <div 
+          <div
             className="bg-white rounded-2xl sm:rounded-3xl max-w-2xl w-full border border-slate-200 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden relative animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
@@ -3796,7 +3773,7 @@ export const BloodBankPortal: React.FC = () => {
 
             {/* Modal Body */}
             <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4 text-xs overscroll-contain">
-              
+
               {/* Channel Switcher Tabs */}
               <div>
                 <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-2">
@@ -3806,11 +3783,10 @@ export const BloodBankPortal: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setNewReqType('Hospital')}
-                    className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                      newReqType === 'Hospital'
+                    className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${newReqType === 'Hospital'
                         ? 'bg-white text-blue-700 shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
-                    }`}
+                      }`}
                   >
                     <Building2 className="w-4 h-4 text-blue-600" />
                     <span>Accredited Hospital Direct</span>
@@ -3819,11 +3795,10 @@ export const BloodBankPortal: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setNewReqType('Patient (Hospital Referred)')}
-                    className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                      newReqType === 'Patient (Hospital Referred)'
+                    className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${newReqType === 'Patient (Hospital Referred)'
                         ? 'bg-white text-purple-700 shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
-                    }`}
+                      }`}
                   >
                     <UserCheck className="w-4 h-4 text-purple-600" />
                     <span>Patient (Hospital Reference)</span>

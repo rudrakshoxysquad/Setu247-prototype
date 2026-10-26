@@ -1325,7 +1325,7 @@ export const AmbulancePortal: React.FC = () => {
               <button
                 onClick={() => setActiveTab('home')}
                 className={`flex flex-col items-center gap-1 transition-all cursor-pointer ${
-                  activeTab === 'home' ? 'text-amber-400' : 'text-slate-500 hover:text-slate-300'
+                  activeTab === 'home' ? 'text-sky-400' : 'text-slate-500 hover:text-slate-300'
                 }`}
               >
                 <Activity className="w-5 h-5" />
@@ -1335,7 +1335,7 @@ export const AmbulancePortal: React.FC = () => {
               <button
                 onClick={() => setActiveTab('requests')}
                 className={`flex flex-col items-center gap-1 relative transition-all cursor-pointer ${
-                  activeTab === 'requests' ? 'text-amber-400' : 'text-slate-500 hover:text-slate-300'
+                  activeTab === 'requests' ? 'text-sky-400' : 'text-slate-500 hover:text-slate-300'
                 }`}
               >
                 <FileText className="w-5 h-5" />
@@ -1348,7 +1348,7 @@ export const AmbulancePortal: React.FC = () => {
               <button
                 onClick={() => setActiveTab('map')}
                 className={`flex flex-col items-center gap-1 transition-all cursor-pointer ${
-                  activeTab === 'map' ? 'text-amber-400' : 'text-slate-500 hover:text-slate-300'
+                  activeTab === 'map' ? 'text-sky-400' : 'text-slate-500 hover:text-slate-300'
                 }`}
               >
                 <Compass className="w-5 h-5" />
@@ -1358,7 +1358,7 @@ export const AmbulancePortal: React.FC = () => {
               <button
                 onClick={() => setActiveTab('notifications')}
                 className={`flex flex-col items-center gap-1 transition-all cursor-pointer ${
-                  activeTab === 'notifications' ? 'text-amber-400' : 'text-slate-500 hover:text-slate-300'
+                  activeTab === 'notifications' ? 'text-sky-400' : 'text-slate-500 hover:text-slate-300'
                 }`}
               >
                 <MessageSquare className="w-5 h-5" />
@@ -1368,7 +1368,7 @@ export const AmbulancePortal: React.FC = () => {
               <button
                 onClick={() => setActiveTab('profile')}
                 className={`flex flex-col items-center gap-1 transition-all cursor-pointer ${
-                  activeTab === 'profile' ? 'text-amber-400' : 'text-slate-500 hover:text-slate-300'
+                  activeTab === 'profile' ? 'text-sky-400' : 'text-slate-500 hover:text-slate-300'
                 }`}
               >
                 <Gauge className="w-5 h-5" />

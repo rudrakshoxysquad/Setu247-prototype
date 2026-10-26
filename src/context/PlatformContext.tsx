@@ -173,6 +173,22 @@ interface PlatformContextType {
   loginAdmin: (user?: Partial<AdminUser>) => void;
   logoutAdmin: () => void;
 
+  clinicAuth: {
+    isAuthenticated: boolean;
+    user: {
+      clinicId: string;
+      name: string;
+      contactPerson: string;
+      email: string;
+      phone: string;
+      licenseNumber: string;
+      role: string;
+      verificationStatus: 'Verified' | 'Pending Verification';
+    } | null;
+  };
+  loginClinic: (user?: any) => void;
+  logoutClinic: () => void;
+
   // AI Chatbot Drawer
   isAiDrawerOpen: boolean;
   setIsAiDrawerOpen: (open: boolean) => void;
@@ -457,6 +473,33 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const logoutAdmin = () => {
     setAdminAuth({ isAuthenticated: false, user: null });
     showToast('warning', 'Admin Console Locked', 'Super Admin session terminated and audit-logged.');
+  };
+
+  const DEFAULT_CLINIC_USER = {
+    clinicId: 'clinic-careplus-01',
+    name: 'CarePlus Multi-Specialty Clinics & Polyclinics',
+    contactPerson: 'Dr. Arvind Mehta (Chief Medical Director)',
+    email: 'director@careplusclinics.prancura.com',
+    phone: '+91 (022) 4892-1100',
+    licenseNumber: 'CLN-2024-MH-8921',
+    role: 'Clinic Super Admin',
+    verificationStatus: 'Verified' as const
+  };
+
+  const [clinicAuth, setClinicAuth] = useState<{ isAuthenticated: boolean; user: typeof DEFAULT_CLINIC_USER | null }>({
+    isAuthenticated: true,
+    user: DEFAULT_CLINIC_USER
+  });
+
+  const loginClinic = (userOverrides?: any) => {
+    const user = { ...DEFAULT_CLINIC_USER, ...userOverrides };
+    setClinicAuth({ isAuthenticated: true, user });
+    showToast('success', 'Clinic Session Authenticated', `Logged in as ${user.name}`);
+  };
+
+  const logoutClinic = () => {
+    setClinicAuth({ isAuthenticated: false, user: null });
+    showToast('info', 'Clinic Session Ended', 'Signed out of Clinic Portal.');
   };
 
   // Referral & Reward Points States
@@ -827,6 +870,9 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         adminAuth,
         loginAdmin,
         logoutAdmin,
+        clinicAuth,
+        loginClinic,
+        logoutClinic,
         notifications,
         markNotificationAsRead,
         isAiDrawerOpen,

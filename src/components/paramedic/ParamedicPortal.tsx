@@ -1749,7 +1749,7 @@ export const ParamedicPortal: React.FC = () => {
               id="paramedic-nav-home"
               onClick={() => setActiveTab('home')}
               className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl cursor-pointer transition-all ${
-                activeTab === 'home' ? 'text-teal-600 font-bold scale-105' : 'text-slate-400 hover:text-slate-600'
+                activeTab === 'home' ? 'text-sky-600 font-bold scale-105' : 'text-slate-400 hover:text-slate-600'
               }`}
             >
               <HeartPulse className="w-5 h-5" />
@@ -1760,7 +1760,7 @@ export const ParamedicPortal: React.FC = () => {
               id="paramedic-nav-assignments"
               onClick={() => setActiveTab('assignments')}
               className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl cursor-pointer transition-all ${
-                activeTab === 'assignments' ? 'text-teal-600 font-bold scale-105' : 'text-slate-400 hover:text-slate-600'
+                activeTab === 'assignments' ? 'text-sky-600 font-bold scale-105' : 'text-slate-400 hover:text-slate-600'
               }`}
             >
               <Activity className="w-5 h-5" />
@@ -1771,7 +1771,7 @@ export const ParamedicPortal: React.FC = () => {
               id="paramedic-nav-patients"
               onClick={() => setActiveTab('patients')}
               className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl cursor-pointer transition-all ${
-                activeTab === 'patients' ? 'text-teal-600 font-bold scale-105' : 'text-slate-400 hover:text-slate-600'
+                activeTab === 'patients' ? 'text-sky-600 font-bold scale-105' : 'text-slate-400 hover:text-slate-600'
               }`}
             >
               <FileText className="w-5 h-5" />
@@ -1782,7 +1782,7 @@ export const ParamedicPortal: React.FC = () => {
               id="paramedic-nav-notifications"
               onClick={() => setActiveTab('notifications')}
               className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl cursor-pointer transition-all relative ${
-                activeTab === 'notifications' ? 'text-teal-600 font-bold scale-105' : 'text-slate-400 hover:text-slate-600'
+                activeTab === 'notifications' ? 'text-sky-600 font-bold scale-105' : 'text-slate-400 hover:text-slate-600'
               }`}
             >
               <div className="relative">
@@ -1800,7 +1800,7 @@ export const ParamedicPortal: React.FC = () => {
               id="paramedic-nav-profile"
               onClick={() => setActiveTab('profile')}
               className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl cursor-pointer transition-all ${
-                activeTab === 'profile' ? 'text-teal-600 font-bold scale-105' : 'text-slate-400 hover:text-slate-600'
+                activeTab === 'profile' ? 'text-sky-600 font-bold scale-105' : 'text-slate-400 hover:text-slate-600'
               }`}
             >
               <User className="w-5 h-5" />

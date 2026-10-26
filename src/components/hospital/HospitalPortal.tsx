@@ -911,7 +911,7 @@ export const HospitalPortal: React.FC = () => {
               onClick={() => setActiveNavTab('dashboard')}
               className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                 activeNavTab === 'dashboard'
-                  ? 'bg-teal-600 text-white font-bold shadow-xs'
+                  ? 'bg-sky-600 text-white font-bold shadow-xs'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
@@ -925,7 +925,7 @@ export const HospitalPortal: React.FC = () => {
               onClick={() => setActiveNavTab('verify-otp')}
               className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                 activeNavTab === 'verify-otp'
-                  ? 'bg-teal-600 text-white font-bold shadow-xs'
+                  ? 'bg-sky-600 text-white font-bold shadow-xs'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
@@ -949,7 +949,7 @@ export const HospitalPortal: React.FC = () => {
               }}
               className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                 activeNavTab === 'patient-ehr'
-                  ? 'bg-teal-600 text-white font-bold shadow-xs'
+                  ? 'bg-sky-600 text-white font-bold shadow-xs'
                   : isUnlocked
                   ? 'text-teal-700 bg-teal-50/70 hover:bg-teal-100/70'
                   : 'text-slate-400 hover:bg-slate-50'
@@ -968,7 +968,7 @@ export const HospitalPortal: React.FC = () => {
               onClick={() => setActiveNavTab('recent-patients')}
               className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                 activeNavTab === 'recent-patients'
-                  ? 'bg-teal-600 text-white font-bold shadow-xs'
+                  ? 'bg-sky-600 text-white font-bold shadow-xs'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
@@ -983,7 +983,7 @@ export const HospitalPortal: React.FC = () => {
               onClick={() => setActiveNavTab('lab-directory')}
               className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                 activeNavTab === 'lab-directory'
-                  ? 'bg-teal-600 text-white font-bold shadow-xs'
+                  ? 'bg-sky-600 text-white font-bold shadow-xs'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
@@ -998,7 +998,7 @@ export const HospitalPortal: React.FC = () => {
               onClick={() => setActiveNavTab('prescriptions-dir')}
               className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                 activeNavTab === 'prescriptions-dir'
-                  ? 'bg-teal-600 text-white font-bold shadow-xs'
+                  ? 'bg-sky-600 text-white font-bold shadow-xs'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
@@ -1013,7 +1013,7 @@ export const HospitalPortal: React.FC = () => {
               onClick={() => setActiveNavTab('timeline')}
               className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                 activeNavTab === 'timeline'
-                  ? 'bg-teal-600 text-white font-bold shadow-xs'
+                  ? 'bg-sky-600 text-white font-bold shadow-xs'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
@@ -1027,7 +1027,7 @@ export const HospitalPortal: React.FC = () => {
               onClick={() => setActiveNavTab('add-record')}
               className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                 activeNavTab === 'add-record'
-                  ? 'bg-teal-600 text-white font-bold shadow-xs'
+                  ? 'bg-sky-600 text-white font-bold shadow-xs'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
@@ -1042,7 +1042,7 @@ export const HospitalPortal: React.FC = () => {
               onClick={() => setActiveNavTab('audit-log')}
               className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                 activeNavTab === 'audit-log'
-                  ? 'bg-teal-600 text-white font-bold shadow-xs'
+                  ? 'bg-sky-600 text-white font-bold shadow-xs'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
@@ -1056,7 +1056,7 @@ export const HospitalPortal: React.FC = () => {
               onClick={() => setActiveNavTab('profile-certs')}
               className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                 activeNavTab === 'profile-certs'
-                  ? 'bg-teal-600 text-white font-bold shadow-xs'
+                  ? 'bg-sky-600 text-white font-bold shadow-xs'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >

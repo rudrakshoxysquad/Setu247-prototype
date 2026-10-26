@@ -178,10 +178,10 @@ export const EquipmentCatalog: React.FC<EquipmentCatalogProps> = ({
 
   return (
     <div className="space-y-6">
-      
+
       {/* Top Search & Filter Bar */}
       <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-xs space-y-4">
-        
+
         {/* Header with Search and Sort */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="relative flex-1">
@@ -224,11 +224,10 @@ export const EquipmentCatalog: React.FC<EquipmentCatalogProps> = ({
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-                selectedCategory === cat
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${selectedCategory === cat
                   ? 'bg-emerald-600 text-white shadow-xs'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-              }`}
+                }`}
             >
               {cat}
             </button>
@@ -433,11 +432,10 @@ export const EquipmentCatalog: React.FC<EquipmentCatalogProps> = ({
                   id={`reserve-btn-${item.id}`}
                   onClick={() => handleOpenReservation(item)}
                   disabled={item.quantityAvailable === 0}
-                  className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer ${
-                    item.quantityAvailable > 0
+                  className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer ${item.quantityAvailable > 0
                       ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
                       : 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                  }`}
+                    }`}
                 >
                   <span>{item.quantityAvailable > 0 ? 'Reserve Item' : 'Out of Stock'}</span>
                 </button>
@@ -451,7 +449,7 @@ export const EquipmentCatalog: React.FC<EquipmentCatalogProps> = ({
       {activeItemDetails && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
-            
+
             {/* Modal Header */}
             <div className="relative h-56 bg-slate-100">
               <img
@@ -556,11 +554,10 @@ export const EquipmentCatalog: React.FC<EquipmentCatalogProps> = ({
                   handleOpenReservation(target);
                 }}
                 disabled={activeItemDetails.quantityAvailable === 0}
-                className={`px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md transition-all cursor-pointer ${
-                  activeItemDetails.quantityAvailable > 0
+                className={`px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md transition-all cursor-pointer ${activeItemDetails.quantityAvailable > 0
                     ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
                     : 'bg-slate-300 text-slate-500 cursor-not-allowed'
-                }`}
+                  }`}
               >
                 <PackageCheck className="w-4 h-4" />
                 <span>Request / Reserve Item</span>
@@ -575,7 +572,7 @@ export const EquipmentCatalog: React.FC<EquipmentCatalogProps> = ({
       {reservationItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
           <div className="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
-            
+
             <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">

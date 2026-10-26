@@ -636,7 +636,7 @@ export const PharmacyPortal: React.FC = () => {
   // Filtered prescription history
   const filteredHistory = useMemo(() => {
     return pastPrescriptions.filter(p => {
-      const matchQuery = !historySearchQuery.trim() || 
+      const matchQuery = !historySearchQuery.trim() ||
         p.medicineName.toLowerCase().includes(historySearchQuery.toLowerCase()) ||
         p.genericName.toLowerCase().includes(historySearchQuery.toLowerCase()) ||
         p.doctorName.toLowerCase().includes(historySearchQuery.toLowerCase()) ||
@@ -674,7 +674,7 @@ export const PharmacyPortal: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-800 flex flex-col font-sans">
-      
+
       {/* ======================================================== */}
       {/* PERSISTENT PROTOTYPE DISCLAIMER BANNER */}
       {/* ======================================================== */}
@@ -880,15 +880,14 @@ export const PharmacyPortal: React.FC = () => {
         /* AUTHENTICATED PHARMACY WORKSPACE */
         /* ======================================================== */
         <div className="flex-1 flex flex-col md:flex-row">
-          
+
           {/* ======================================================== */}
           {/* 8. PHARMACY NAVIGATION SIDEBAR (Collapsible) */}
           {/* ======================================================== */}
-          <aside className={`w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200 flex flex-col justify-between flex-shrink-0 transition-all duration-200 ${
-            isSidebarCollapsed ? 'md:w-16' : 'md:w-64'
-          }`}>
+          <aside className={`w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200 flex flex-col justify-between flex-shrink-0 transition-all duration-200 ${isSidebarCollapsed ? 'md:w-16' : 'md:w-64'
+            }`}>
             <div className="p-3 sm:p-4 space-y-3 sm:space-y-4">
-              
+
               {/* Pharmacy Identity in Sidebar */}
               <div className="flex items-center justify-between pb-2 sm:pb-3 border-b border-slate-100">
                 <div className="min-w-0">
@@ -938,11 +937,10 @@ export const PharmacyPortal: React.FC = () => {
                     <button
                       key={item.id}
                       onClick={() => setActiveNav(item.id as any)}
-                      className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
-                        isActive
+                      className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${isActive
                           ? 'bg-teal-600 text-white shadow-xs'
                           : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
-                      }`}
+                        }`}
                       title={item.label}
                     >
                       <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
@@ -951,9 +949,8 @@ export const PharmacyPortal: React.FC = () => {
                       </div>
 
                       {item.count !== undefined && (
-                        <span className={`text-[10px] px-1.5 py-0.2 rounded-full ml-1 flex-shrink-0 ${
-                          isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
-                        }`}>
+                        <span className={`text-[10px] px-1.5 py-0.2 rounded-full ml-1 flex-shrink-0 ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
+                          }`}>
                           {item.count}
                         </span>
                       )}
@@ -1030,7 +1027,7 @@ export const PharmacyPortal: React.FC = () => {
             {/* ======================================================== */}
             {activeNav === 'dashboard' && (
               <div className="space-y-6">
-                
+
                 {/* 2. Dashboard Statistics Cards */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                   <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs space-y-1">
@@ -1130,7 +1127,7 @@ export const PharmacyPortal: React.FC = () => {
 
                 {/* Dashboard Split View: Active Referrals & Quick Dispensing Queue */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  
+
                   {/* Doctor Referrals Highlight */}
                   <div className="bg-white rounded-3xl p-5 border border-slate-200 shadow-card space-y-4">
                     <div className="flex items-center justify-between">
@@ -1222,7 +1219,7 @@ export const PharmacyPortal: React.FC = () => {
 
                 {/* Step Card */}
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl space-y-6">
-                  
+
                   {/* Step Header */}
                   <div className="flex items-start justify-between border-b border-slate-100 pb-4">
                     <div className="space-y-1">
@@ -1282,11 +1279,10 @@ export const PharmacyPortal: React.FC = () => {
                           key={pat.id}
                           type="button"
                           onClick={() => handleSelectPatientChip(pat)}
-                          className={`px-2.5 py-1 rounded-xl text-[11px] font-bold border transition-all cursor-pointer flex items-center gap-1.5 ${
-                            matchedPatient?.id === pat.id
+                          className={`px-2.5 py-1 rounded-xl text-[11px] font-bold border transition-all cursor-pointer flex items-center gap-1.5 ${matchedPatient?.id === pat.id
                               ? 'bg-teal-50 text-teal-800 border-teal-300 ring-1 ring-teal-400'
                               : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
-                          }`}
+                            }`}
                         >
                           <span>{pat.name}</span>
                           <span className="text-[9px] text-slate-400">({pat.bloodGroup})</span>
@@ -1475,8 +1471,8 @@ export const PharmacyPortal: React.FC = () => {
                         </div>
 
                         <p className="text-xs text-slate-500">
-                          Patient ID: <strong className="font-mono text-slate-700">{matchedPatient ? matchedPatient.id : 'pat-101'}</strong> • 
-                          Age: <strong>{matchedPatient ? matchedPatient.age : 34} Yrs</strong> ({matchedPatient ? matchedPatient.gender : 'Male'}) • 
+                          Patient ID: <strong className="font-mono text-slate-700">{matchedPatient ? matchedPatient.id : 'pat-101'}</strong> •
+                          Age: <strong>{matchedPatient ? matchedPatient.age : 34} Yrs</strong> ({matchedPatient ? matchedPatient.gender : 'Male'}) •
                           Phone: <strong>{matchedPatient ? matchedPatient.phone : '+91 98765 43210'}</strong>
                         </p>
                       </div>
@@ -1549,35 +1545,32 @@ export const PharmacyPortal: React.FC = () => {
                       return (
                         <div
                           key={rx.id}
-                          className={`bg-white rounded-3xl p-5 border transition-all space-y-4 shadow-card ${
-                            rx.allergyWarning
+                          className={`bg-white rounded-3xl p-5 border transition-all space-y-4 shadow-card ${rx.allergyWarning
                               ? 'border-amber-300 ring-1 ring-amber-300'
                               : 'border-slate-200 hover:border-teal-300'
-                          }`}
+                            }`}
                         >
                           {/* Header of card */}
                           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                             <div className="flex items-start gap-3">
-                              <div className={`w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0 border ${
-                                rx.allergyWarning
+                              <div className={`w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0 border ${rx.allergyWarning
                                   ? 'bg-amber-50 text-amber-700 border-amber-200'
                                   : 'bg-teal-50 text-teal-700 border-teal-200'
-                              }`}>
+                                }`}>
                                 <Pill className="w-5 h-5 stroke-[2]" />
                               </div>
                               <div>
                                 <div className="flex items-center gap-2 flex-wrap">
                                   <h4 className="text-base font-bold text-slate-900">{rx.medicineName}</h4>
                                   <span className="text-xs font-semibold text-slate-500">({rx.genericName})</span>
-                                  <span className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded border ${
-                                    rx.status === 'Active'
+                                  <span className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded border ${rx.status === 'Active'
                                       ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                       : rx.status === 'Partially Dispensed'
-                                      ? 'bg-amber-50 text-amber-700 border-amber-200'
-                                      : rx.status === 'Dispensed'
-                                      ? 'bg-blue-50 text-blue-700 border-blue-200'
-                                      : 'bg-slate-100 text-slate-500 border-slate-200'
-                                  }`}>
+                                        ? 'bg-amber-50 text-amber-700 border-amber-200'
+                                        : rx.status === 'Dispensed'
+                                          ? 'bg-blue-50 text-blue-700 border-blue-200'
+                                          : 'bg-slate-100 text-slate-500 border-slate-200'
+                                    }`}>
                                     {rx.status}
                                   </span>
                                 </div>
@@ -1650,13 +1643,12 @@ export const PharmacyPortal: React.FC = () => {
                                 type="button"
                                 disabled={isExpired || isCancelled || isFullyDispensed}
                                 onClick={() => handleOpenDispenseModal(rx)}
-                                className={`px-4 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
-                                  isFullyDispensed
+                                className={`px-4 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${isFullyDispensed
                                     ? 'bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200'
                                     : isCancelled || isExpired
-                                    ? 'bg-rose-50 text-rose-400 cursor-not-allowed border border-rose-200'
-                                    : 'bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white shadow-sm hover:shadow-md cursor-pointer'
-                                }`}
+                                      ? 'bg-rose-50 text-rose-400 cursor-not-allowed border border-rose-200'
+                                      : 'bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white shadow-sm hover:shadow-md cursor-pointer'
+                                  }`}
                               >
                                 <Package className="w-3.5 h-3.5" />
                                 <span>{isFullyDispensed ? 'Fully Dispensed' : 'Dispense Medicine'}</span>
@@ -1678,7 +1670,7 @@ export const PharmacyPortal: React.FC = () => {
             {/* ======================================================== */}
             {activeNav === 'rx-history' && (
               <div className="space-y-5">
-                
+
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <h3 className="text-sm font-bold text-slate-900">Historical Prescriptions Archive</h3>
@@ -1791,7 +1783,7 @@ export const PharmacyPortal: React.FC = () => {
             {/* ======================================================== */}
             {activeNav === 'referrals' && (
               <div className="space-y-6">
-                
+
                 <div>
                   <h3 className="text-sm font-bold text-slate-900">Doctor &amp; Pharmacy Clinical Referral Tracking</h3>
                   <p className="text-xs text-slate-500">Transparent doctor referral pipeline connecting prescribing physicians directly to partner pharmacies</p>
@@ -1804,7 +1796,7 @@ export const PharmacyPortal: React.FC = () => {
                   </span>
 
                   <div className="flex flex-col md:flex-row items-center justify-between gap-4 py-2">
-                    
+
                     {/* Node 1: Doctor / Hospital */}
                     <div className="flex items-center gap-3 bg-white/10 p-3.5 rounded-2xl border border-white/15 w-full md:w-auto">
                       <div className="w-10 h-10 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center font-bold">
@@ -1862,11 +1854,10 @@ export const PharmacyPortal: React.FC = () => {
                     return (
                       <div
                         key={ref.id}
-                        className={`bg-white rounded-3xl p-6 border shadow-card transition-all space-y-4 ${
-                          isForThisPharmacy
+                        className={`bg-white rounded-3xl p-6 border shadow-card transition-all space-y-4 ${isForThisPharmacy
                             ? 'border-indigo-300 ring-2 ring-indigo-200'
                             : 'border-slate-200'
-                        }`}
+                          }`}
                       >
                         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                           <div className="space-y-1">
@@ -2132,7 +2123,7 @@ export const PharmacyPortal: React.FC = () => {
       {viewingRx && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in">
           <div className="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 p-6 sm:p-8 space-y-5 max-h-[90vh] flex flex-col animate-in zoom-in-95">
-            
+
             {/* Header / Hospital Letterhead */}
             <div className="flex items-start justify-between pb-4 border-b-2 border-slate-100 flex-shrink-0">
               <div className="flex items-center gap-3">
@@ -2153,7 +2144,7 @@ export const PharmacyPortal: React.FC = () => {
 
             {/* Document Content */}
             <div className="flex-1 overflow-y-auto space-y-4 pr-1 text-xs">
-              
+
               {/* Doctor & Patient Information */}
               <div className="grid grid-cols-2 gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
                 <div>
@@ -2264,7 +2255,7 @@ export const PharmacyPortal: React.FC = () => {
       {dispensingModalRx && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in">
           <div className="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 p-6 space-y-5 animate-in zoom-in-95">
-            
+
             <div className="flex items-start justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
                 <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center border border-teal-200">
@@ -2281,7 +2272,7 @@ export const PharmacyPortal: React.FC = () => {
             </div>
 
             <form onSubmit={handleConfirmDispensing} className="space-y-4 text-xs">
-              
+
               {/* Medication Card */}
               <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
                 <div className="flex justify-between">

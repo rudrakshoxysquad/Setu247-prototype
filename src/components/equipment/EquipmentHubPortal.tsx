@@ -91,7 +91,7 @@ export const EquipmentHubPortal: React.FC = () => {
   const navItems = [
     { id: 'dashboard' as const, name: 'Overview', icon: LayoutDashboard },
     { id: 'catalog' as const, name: 'Browse Equipment', icon: Layers, badge: `${stats.availableEquipment} units` },
-    
+
     // Donor / Org specific
     ...((isDonor || isOrg || isAdmin) ? [
       { id: 'donate' as const, name: 'Donate Equipment', icon: PlusCircle },
@@ -121,11 +121,11 @@ export const EquipmentHubPortal: React.FC = () => {
 
   return (
     <div className="min-h-[calc(100vh-64px)] bg-slate-100 flex flex-col md:flex-row">
-      
+
       {/* LEFT SIDEBAR NAVIGATION - Responsive Horizontal Tabs on Mobile, Vertical Sidebar on Desktop */}
       <aside className="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200/90 p-3 sm:p-5 flex flex-col justify-between flex-shrink-0">
         <div className="space-y-3 sm:space-y-5">
-          
+
           {/* Active User Profile Pill */}
           <div className="p-2.5 sm:p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 shadow-2xs">
             <div className="flex items-center justify-between md:justify-start gap-2.5">
@@ -186,11 +186,10 @@ export const EquipmentHubPortal: React.FC = () => {
                       setSelectedItemForDetails(null);
                     }
                   }}
-                  className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
-                    isActive
+                  className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${isActive
                       ? 'bg-emerald-600 text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 bg-slate-50 md:bg-transparent'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center gap-2 sm:gap-2.5 truncate">
                     <Icon className={`w-4 h-4 flex-shrink-0 ${isActive ? 'text-white' : 'text-slate-400'}`} />
@@ -199,13 +198,12 @@ export const EquipmentHubPortal: React.FC = () => {
 
                   {item.count !== undefined && item.count > 0 && (
                     <span
-                      className={`px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ml-1 flex-shrink-0 ${
-                        item.alert
+                      className={`px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ml-1 flex-shrink-0 ${item.alert
                           ? 'bg-amber-400 text-slate-900'
                           : isActive
-                          ? 'bg-emerald-700 text-white'
-                          : 'bg-emerald-100 text-emerald-800'
-                      }`}
+                            ? 'bg-emerald-700 text-white'
+                            : 'bg-emerald-100 text-emerald-800'
+                        }`}
                     >
                       {item.count}
                     </span>
@@ -213,9 +211,8 @@ export const EquipmentHubPortal: React.FC = () => {
 
                   {item.badge && !item.count && (
                     <span
-                      className={`text-[10px] font-semibold ml-1 flex-shrink-0 ${
-                        isActive ? 'text-emerald-100' : 'text-slate-400'
-                      }`}
+                      className={`text-[10px] font-semibold ml-1 flex-shrink-0 ${isActive ? 'text-emerald-100' : 'text-slate-400'
+                        }`}
                     >
                       {item.badge}
                     </span>
@@ -249,7 +246,7 @@ export const EquipmentHubPortal: React.FC = () => {
 
       {/* RIGHT MAIN VIEWPORT */}
       <main className="flex-1 p-3.5 sm:p-6 lg:p-8 overflow-y-auto">
-        
+
         {/* Fast Persona Quick Switcher Banner (allows instant switching from any screen) */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 bg-white p-3 rounded-2xl border border-slate-200/80 shadow-2xs">
           <div className="flex items-center gap-2">
@@ -273,11 +270,10 @@ export const EquipmentHubPortal: React.FC = () => {
                 switchDemoUser('donor');
                 showToast('success', 'Perspective Switched', 'Viewing Hub as Individual Donor (Ramesh Sharma)');
               }}
-              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                isDonor
+              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${isDonor
                   ? 'bg-emerald-600 text-white shadow-xs'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-              }`}
+                }`}
             >
               Donor
             </button>
@@ -288,11 +284,10 @@ export const EquipmentHubPortal: React.FC = () => {
                 switchDemoUser('requester');
                 showToast('success', 'Perspective Switched', 'Viewing Hub as Requester / Caregiver (Priya Patel)');
               }}
-              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                isRequester
+              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${isRequester
                   ? 'bg-sky-600 text-white shadow-xs'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-              }`}
+                }`}
             >
               Requester
             </button>
@@ -303,11 +298,10 @@ export const EquipmentHubPortal: React.FC = () => {
                 switchDemoUser('organization');
                 showToast('success', 'Perspective Switched', 'Viewing Hub as Hospital Partner (St. Jude Clinic)');
               }}
-              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                isOrg
+              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${isOrg
                   ? 'bg-purple-600 text-white shadow-xs'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-              }`}
+                }`}
             >
               Hospital / NGO
             </button>
@@ -318,11 +312,10 @@ export const EquipmentHubPortal: React.FC = () => {
                 switchDemoUser('admin');
                 showToast('success', 'Perspective Switched', 'Viewing Hub as Administrator (Dr. Ananya Roy)');
               }}
-              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                isAdmin
+              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${isAdmin
                   ? 'bg-amber-500 text-slate-900 font-black shadow-xs'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-              }`}
+                }`}
             >
               Hub Admin
             </button>

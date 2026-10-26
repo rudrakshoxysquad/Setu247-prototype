@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, CheckCircle2, ArrowRight, ShieldCheck, Stethoscope, User, Zap, Sparkles } from 'lucide-react';
+import { X, CheckCircle2, ArrowRight, ShieldCheck, Stethoscope, User, Zap, Sparkles, Building } from 'lucide-react';
 
 interface EcosystemGuideModalProps {
   isOpen: boolean;
@@ -38,35 +38,45 @@ export const EcosystemGuideModal: React.FC<EcosystemGuideModalProps> = ({ isOpen
         {/* Content */}
         <div className="space-y-6 mt-6 text-sm text-slate-600">
           
-          {/* Persona Overview */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="p-4 rounded-2xl bg-sky-50/60 border border-sky-100">
+          {/* Persona Overview - 4 Primary Interfaces */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="p-3.5 rounded-2xl bg-sky-50/60 border border-sky-100">
               <div className="w-8 h-8 rounded-xl bg-sky-600 text-white flex items-center justify-center mb-2">
                 <User className="w-4 h-4" />
               </div>
               <h4 className="font-bold text-slate-900 text-xs">1. Patient Mobile App</h4>
               <p className="text-[11px] text-slate-600 mt-1">
-                Doctor discovery, lab test booking, pharmacy ordering, 1-tap SOS emergency, blood donor finder & AI health navigation.
+                Doctor discovery, lab booking, pharmacy ordering, 1-tap SOS emergency & AI symptom check.
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-tealbrand-50/60 border border-tealbrand-100">
+            <div className="p-3.5 rounded-2xl bg-tealbrand-50/60 border border-tealbrand-100">
               <div className="w-8 h-8 rounded-xl bg-tealbrand-600 text-white flex items-center justify-center mb-2">
                 <Stethoscope className="w-4 h-4" />
               </div>
               <h4 className="font-bold text-slate-900 text-xs">2. Doctor Web Portal</h4>
               <p className="text-[11px] text-slate-600 mt-1">
-                Queue management, interactive telehealth room, clinical notes, diagnosis, e-prescription generator & schedule builder.
+                Queue management, interactive telehealth room, clinical notes, e-prescriptions & schedules.
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-100">
+            <div className="p-3.5 rounded-2xl bg-teal-50/60 border border-teal-100">
+              <div className="w-8 h-8 rounded-xl bg-teal-600 text-white flex items-center justify-center mb-2">
+                <Building className="w-4 h-4" />
+              </div>
+              <h4 className="font-bold text-slate-900 text-xs">3. Clinic Portal (CMS)</h4>
+              <p className="text-[11px] text-slate-600 mt-1">
+                Multi-branch operations, multi-doctor roster, patient dossier, calendar, billing & referrals.
+              </p>
+            </div>
+
+            <div className="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-100">
               <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center mb-2">
                 <ShieldCheck className="w-4 h-4" />
               </div>
-              <h4 className="font-bold text-slate-900 text-xs">3. Super Admin Dashboard</h4>
+              <h4 className="font-bold text-slate-900 text-xs">4. Super Admin Dashboard</h4>
               <p className="text-[11px] text-slate-600 mt-1">
-                Provider credential verification workflow, patient/doctor management, SLA support desk & platform commission controls.
+                Provider credential verification workflow, patient/doctor management & platform commissions.
               </p>
             </div>
           </div>

@@ -14,6 +14,7 @@ import { ParamedicPortal } from './components/paramedic/ParamedicPortal';
 import { LaboratoryPortal } from './components/laboratory/LaboratoryPortal';
 import { RadiologyPortal } from './components/imaging/RadiologyPortal';
 import { EquipmentHubPortal } from './components/equipment/EquipmentHubPortal';
+import { ClinicPortal } from './components/clinic/ClinicPortal';
 
 const PrototypeRoot: React.FC = () => {
   const { role } = usePlatform();
@@ -28,6 +29,7 @@ const PrototypeRoot: React.FC = () => {
       <div className="flex-1">
         {role === 'patient' && <PatientApp />}
         {role === 'doctor' && <DoctorPortal />}
+        {role === 'clinic' && <ClinicPortal />}
         {role === 'hospital' && <HospitalPortal />}
         {role === 'laboratory' && <LaboratoryPortal />}
         {role === 'radiology' && <RadiologyPortal />}

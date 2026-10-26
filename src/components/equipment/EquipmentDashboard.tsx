@@ -44,8 +44,8 @@ export const EquipmentDashboard: React.FC<EquipmentDashboardProps> = ({
   const userRequests = requests.filter(r => r.requesterId === currentUser.id);
 
   // High demand equipment items
-  const highDemandItems = equipment.filter(e => 
-    e.category === 'Respiratory Care' || 
+  const highDemandItems = equipment.filter(e =>
+    e.category === 'Respiratory Care' ||
     e.category === 'Hospital and Clinical Equipment' ||
     e.name.includes('Wheelchair')
   ).slice(0, 3);
@@ -55,7 +55,7 @@ export const EquipmentDashboard: React.FC<EquipmentDashboardProps> = ({
 
   return (
     <div className="space-y-6">
-      
+
       {/* Welcome & Role Context Header */}
       <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-700 rounded-3xl p-6 text-white shadow-lg relative overflow-hidden">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -120,7 +120,7 @@ export const EquipmentDashboard: React.FC<EquipmentDashboardProps> = ({
 
       {/* Role-Adapted Summary Metric Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
-        
+
         {/* Card 1: Available Equipment */}
         <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between text-slate-500 mb-2">
@@ -238,7 +238,7 @@ export const EquipmentDashboard: React.FC<EquipmentDashboardProps> = ({
 
       {/* Grid: Recently Added Equipment & Hub Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
+
         {/* Left 2 Cols: Recently Added Equipment Catalog Preview */}
         <div className="lg:col-span-2 bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between mb-4">
@@ -303,7 +303,7 @@ export const EquipmentDashboard: React.FC<EquipmentDashboardProps> = ({
 
         {/* Right Col: Logistics & Handover Activity */}
         <div className="space-y-4">
-          
+
           {/* Nearby Availability Panel */}
           <div className="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-xs">
             <h2 className="text-sm font-black text-slate-900 mb-1 flex items-center gap-2">

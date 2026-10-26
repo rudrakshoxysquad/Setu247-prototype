@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import { usePlatform } from '../../context/PlatformContext';
-import { 
-  Activity, 
-  Smartphone, 
-  Monitor, 
-  ShieldAlert, 
-  Stethoscope, 
-  User, 
-  RotateCcw, 
-  Bell, 
-  Info, 
+import {
+  Activity,
+  Smartphone,
+  Monitor,
+  ShieldAlert,
+  Stethoscope,
+  User,
+  RotateCcw,
+  Bell,
+  Info,
   ChevronRight,
   ExternalLink,
   CheckCircle2,
@@ -24,7 +24,8 @@ import {
   FlaskConical,
   Scan,
   HeartHandshake,
-  Menu
+  Menu,
+  Building
 } from 'lucide-react';
 import { MobileNavigationDrawer } from './MobileNavigationDrawer';
 
@@ -33,13 +34,13 @@ interface TopNavBarProps {
 }
 
 export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
-  const { 
-    role, 
-    setRole, 
-    patientViewMode, 
-    setPatientViewMode, 
-    notifications, 
-    markNotificationAsRead, 
+  const {
+    role,
+    setRole,
+    patientViewMode,
+    setPatientViewMode,
+    notifications,
+    markNotificationAsRead,
     resetAllDemoData,
     appointments,
     doctors,
@@ -47,12 +48,15 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
     patientAuth,
     doctorAuth,
     adminAuth,
+    clinicAuth,
     logoutPatient,
     logoutDoctor,
     logoutAdmin,
+    logoutClinic,
     loginPatient,
     loginDoctor,
-    loginAdmin
+    loginAdmin,
+    loginClinic
   } = usePlatform();
 
   const [showNotifications, setShowNotifications] = useState(false);
@@ -68,22 +72,24 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
         return { label: 'User App', icon: User, color: 'text-sky-700 bg-sky-50 border-sky-200' };
       case 'doctor':
         return { label: 'Doctor', icon: Stethoscope, color: 'text-sky-700 bg-sky-50 border-sky-200' };
+      case 'clinic':
+        return { label: 'Clinic Portal', icon: Building, color: 'text-sky-700 bg-sky-50 border-sky-200' };
       case 'hospital':
-        return { label: 'Hospital EHR', icon: Building2, color: 'text-teal-700 bg-teal-50 border-teal-200' };
+        return { label: 'Hospital EHR', icon: Building2, color: 'text-sky-700 bg-sky-50 border-sky-200' };
       case 'laboratory':
-        return { label: 'Laboratory', icon: FlaskConical, color: 'text-purple-700 bg-purple-50 border-purple-200' };
+        return { label: 'Laboratory', icon: FlaskConical, color: 'text-sky-700 bg-sky-50 border-sky-200' };
       case 'radiology':
-        return { label: 'Imaging', icon: Scan, color: 'text-indigo-700 bg-indigo-50 border-indigo-200' };
+        return { label: 'Imaging', icon: Scan, color: 'text-sky-700 bg-sky-50 border-sky-200' };
       case 'pharmacy':
-        return { label: 'Pharmacy', icon: Pill, color: 'text-indigo-700 bg-indigo-50 border-indigo-200' };
+        return { label: 'Pharmacy', icon: Pill, color: 'text-sky-700 bg-sky-50 border-sky-200' };
       case 'bloodbank':
-        return { label: 'Blood Bank', icon: Droplet, color: 'text-rose-700 bg-rose-50 border-rose-200' };
+        return { label: 'Blood Bank', icon: Droplet, color: 'text-sky-700 bg-sky-50 border-sky-200' };
       case 'ambulance':
-        return { label: 'Ambulance', icon: Siren, color: 'text-amber-800 bg-amber-50 border-amber-200' };
+        return { label: 'Ambulance', icon: Siren, color: 'text-sky-700 bg-sky-50 border-sky-200' };
       case 'paramedic':
-        return { label: 'Paramedic', icon: HeartPulse, color: 'text-teal-700 bg-teal-50 border-teal-200' };
+        return { label: 'Paramedic', icon: HeartPulse, color: 'text-sky-700 bg-sky-50 border-sky-200' };
       case 'equipment':
-        return { label: 'Equipment Hub', icon: HeartHandshake, color: 'text-emerald-700 bg-emerald-50 border-emerald-200' };
+        return { label: 'Equipment Hub', icon: HeartHandshake, color: 'text-sky-700 bg-sky-50 border-sky-200' };
       case 'admin':
         return { label: 'Super Admin', icon: ShieldAlert, color: 'text-slate-800 bg-slate-100 border-slate-300' };
       default:
@@ -98,7 +104,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm w-full">
       <div className="w-full max-w-[1920px] mx-auto px-2.5 sm:px-4 lg:px-6">
         <div className="flex items-center justify-between h-16 gap-2 sm:gap-3 w-full">
-          
+
           {/* Left: Mobile Hamburger + Logo + Compact Active Portal Badge */}
           <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0 min-w-0">
             {/* Hamburger Button (☰) on Mobile, Tablets & Laptops (< 2xl) */}
@@ -113,7 +119,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
             </button>
 
             {/* Logo & Platform Name - Guaranteed flex-shrink-0 */}
-            <div 
+            <div
               onClick={() => setIsMobileDrawerOpen(true)}
               className="flex items-center gap-1.5 sm:gap-2.5 cursor-pointer select-none flex-shrink-0 group"
               title="Open Navigation Menu"
@@ -154,11 +160,10 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
             <button
               id="role-btn-patient"
               onClick={() => setRole('patient')}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                role === 'patient'
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${role === 'patient'
                   ? 'bg-white text-sky-700 shadow-sm border border-slate-200/80'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
             >
               <User className="w-3.5 h-3.5 flex-shrink-0" />
               <span>User App</span>
@@ -174,11 +179,10 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
             <button
               id="role-btn-doctor"
               onClick={() => setRole('doctor')}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                role === 'doctor'
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${role === 'doctor'
                   ? 'bg-white text-sky-700 shadow-sm border border-slate-200/80'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
             >
               <Stethoscope className="w-3.5 h-3.5 flex-shrink-0" />
               <span>Doctor</span>
@@ -192,13 +196,31 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
             </button>
 
             <button
-              id="role-btn-hospital"
-              onClick={() => setRole('hospital')}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                role === 'hospital'
+              id="role-btn-clinic"
+              onClick={() => setRole('clinic')}
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${role === 'clinic'
                   ? 'bg-white text-sky-700 shadow-sm border border-slate-200/80'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
+            >
+              <Building className="w-3.5 h-3.5 flex-shrink-0" />
+              <span>Clinic Portal</span>
+              {clinicAuth.isAuthenticated ? (
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse ml-0.5 flex-shrink-0" title="Clinic Logged In" />
+              ) : (
+                <span title="Clinic Logged Out" className="inline-flex items-center flex-shrink-0">
+                  <Lock className="w-2.5 h-2.5 text-slate-400 ml-0.5" />
+                </span>
+              )}
+            </button>
+
+            <button
+              id="role-btn-hospital"
+              onClick={() => setRole('hospital')}
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${role === 'hospital'
+                  ? 'bg-white text-sky-700 shadow-sm border border-slate-200/80'
+                  : 'text-slate-600 hover:text-slate-900'
+                }`}
             >
               <Building2 className="w-3.5 h-3.5 flex-shrink-0" />
               <span>Hospital</span>
@@ -208,69 +230,64 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
             <button
               id="role-btn-laboratory"
               onClick={() => setRole('laboratory')}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                role === 'laboratory'
-                  ? 'bg-white text-purple-700 shadow-sm border border-slate-200/80'
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${role === 'laboratory'
+                  ? 'bg-white text-sky-700 shadow-sm border border-slate-200/80'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
             >
-              <FlaskConical className="w-3.5 h-3.5 text-purple-600 flex-shrink-0" />
+              <FlaskConical className="w-3.5 h-3.5 flex-shrink-0" />
               <span>Laboratory</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse ml-0.5 flex-shrink-0" title="Clinical Lab Suite Ready" />
+              <span className="w-1.5 h-1.5 rounded-full bg-teal-500 ml-0.5 flex-shrink-0" title="Clinical Lab Suite Ready" />
             </button>
 
             <button
               id="role-btn-radiology"
               onClick={() => setRole('radiology')}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                role === 'radiology'
-                  ? 'bg-white text-indigo-700 shadow-sm border border-slate-200/80'
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${role === 'radiology'
+                  ? 'bg-white text-sky-700 shadow-sm border border-slate-200/80'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
             >
-              <Scan className="w-3.5 h-3.5 text-indigo-600 flex-shrink-0" />
-              <span>Imaging</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse ml-0.5 flex-shrink-0" title="Radiology & Imaging Suite Active" />
+              <Scan className="w-3.5 h-3.5 flex-shrink-0" />
+              <span>Diagnostic center</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-teal-500 ml-0.5 flex-shrink-0" title="Radiology & Imaging Suite Active" />
             </button>
 
             <button
               id="role-btn-pharmacy"
               onClick={() => setRole('pharmacy')}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                role === 'pharmacy'
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${role === 'pharmacy'
                   ? 'bg-white text-sky-700 shadow-sm border border-slate-200/80'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
             >
-              <Pill className="w-3.5 h-3.5 text-indigo-600 flex-shrink-0" />
+              <Pill className="w-3.5 h-3.5 flex-shrink-0" />
               <span>Pharmacy</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 ml-0.5 flex-shrink-0" title="Pharmacy Portal Ready" />
+              <span className="w-1.5 h-1.5 rounded-full bg-teal-500 ml-0.5 flex-shrink-0" title="Pharmacy Portal Ready" />
             </button>
 
             <button
               id="role-btn-bloodbank"
               onClick={() => setRole('bloodbank')}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                role === 'bloodbank'
-                  ? 'bg-white text-rose-700 shadow-sm border border-slate-200/80'
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${role === 'bloodbank'
+                  ? 'bg-white text-sky-700 shadow-sm border border-slate-200/80'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
             >
-              <Droplet className="w-3.5 h-3.5 text-rose-600 fill-rose-500/20 flex-shrink-0" />
+              <Droplet className="w-3.5 h-3.5 flex-shrink-0" />
               <span>Blood Bank</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse ml-0.5 flex-shrink-0" title="Blood Bank Operational" />
+              <span className="w-1.5 h-1.5 rounded-full bg-teal-500 ml-0.5 flex-shrink-0" title="Blood Bank Operational" />
             </button>
 
             <button
               id="role-btn-ambulance"
               onClick={() => setRole('ambulance')}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                role === 'ambulance'
-                  ? 'bg-white text-amber-700 shadow-sm border border-slate-200/80'
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${role === 'ambulance'
+                  ? 'bg-white text-sky-700 shadow-sm border border-slate-200/80'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
             >
-              <Siren className="w-3.5 h-3.5 text-amber-600 flex-shrink-0" />
+              <Siren className="w-3.5 h-3.5 flex-shrink-0" />
               <span>Ambulance</span>
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500 ml-0.5 flex-shrink-0" title="Ambulance Service Ready" />
             </button>
@@ -278,39 +295,36 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
             <button
               id="role-btn-paramedic"
               onClick={() => setRole('paramedic')}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                role === 'paramedic'
-                  ? 'bg-white text-teal-700 shadow-sm border border-slate-200/80'
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${role === 'paramedic'
+                  ? 'bg-white text-sky-700 shadow-sm border border-slate-200/80'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
             >
-              <HeartPulse className="w-3.5 h-3.5 text-teal-600 flex-shrink-0" />
+              <HeartPulse className="w-3.5 h-3.5 flex-shrink-0" />
               <span>Paramedic</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse ml-0.5 flex-shrink-0" title="Paramedic Mobile Interface Active" />
+              <span className="w-1.5 h-1.5 rounded-full bg-teal-500 ml-0.5 flex-shrink-0" title="Paramedic Mobile Interface Active" />
             </button>
 
             <button
               id="role-btn-equipment"
               onClick={() => setRole('equipment')}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                role === 'equipment'
-                  ? 'bg-white text-emerald-700 shadow-sm border border-slate-200/80'
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${role === 'equipment'
+                  ? 'bg-white text-sky-700 shadow-sm border border-slate-200/80'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
             >
-              <HeartHandshake className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
+              <HeartHandshake className="w-3.5 h-3.5 flex-shrink-0" />
               <span>Equipment</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse ml-0.5 flex-shrink-0" title="Medical Equipment Hub Active" />
+              <span className="w-1.5 h-1.5 rounded-full bg-teal-500 ml-0.5 flex-shrink-0" title="Medical Equipment Hub Active" />
             </button>
 
             <button
               id="role-btn-admin"
               onClick={() => setRole('admin')}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                role === 'admin'
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${role === 'admin'
                   ? 'bg-white text-sky-700 shadow-sm border border-slate-200/80'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
             >
               <ShieldAlert className="w-3.5 h-3.5 flex-shrink-0" />
               <span>Super Admin</span>
@@ -332,17 +346,16 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
 
           {/* Right Action Controls - Guaranteed flex-shrink-0 */}
           <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
-            
+
             {/* View Mode Toggle when Patient role is active */}
             {role === 'patient' && (
               <div className="hidden md:flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-xs text-slate-600 flex-shrink-0">
                 <button
                   onClick={() => setPatientViewMode('mobile-frame')}
-                  className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-all cursor-pointer ${
-                    patientViewMode === 'mobile-frame'
+                  className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-all cursor-pointer ${patientViewMode === 'mobile-frame'
                       ? 'bg-white text-sky-700 font-semibold shadow-xs'
                       : 'hover:text-slate-900'
-                  }`}
+                    }`}
                   title="Mobile Device Mockup Frame"
                 >
                   <Smartphone className="w-3.5 h-3.5" />
@@ -350,11 +363,10 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
                 </button>
                 <button
                   onClick={() => setPatientViewMode('responsive')}
-                  className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-all cursor-pointer ${
-                    patientViewMode === 'responsive'
+                  className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-all cursor-pointer ${patientViewMode === 'responsive'
                       ? 'bg-white text-sky-700 font-semibold shadow-xs'
                       : 'hover:text-slate-900'
-                  }`}
+                    }`}
                   title="Fluid Responsive View"
                 >
                   <Monitor className="w-3.5 h-3.5" />
@@ -506,8 +518,8 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
                   </div>
                   <div className="max-h-64 overflow-y-auto divide-y divide-slate-100 my-1">
                     {notifications.map((n) => (
-                      <div 
-                        key={n.id} 
+                      <div
+                        key={n.id}
                         onClick={() => markNotificationAsRead(n.id)}
                         className={`p-2.5 rounded-xl cursor-pointer transition-colors ${n.unread ? 'bg-sky-50/60' : 'hover:bg-slate-50'}`}
                       >
