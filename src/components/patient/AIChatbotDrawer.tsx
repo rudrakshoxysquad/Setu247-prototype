@@ -141,24 +141,24 @@ export const AIChatbotDrawer: React.FC = () => {
       } flex flex-col shadow-2xl overflow-hidden animate-in slide-in-from-bottom duration-200`}>
         
         {/* Drawer Header */}
-        <div className="p-4 bg-gradient-to-r from-slate-900 to-sky-950 text-white flex items-center justify-between">
+        <div className="p-4 bg-white border-b border-slate-200 text-slate-900 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-400 to-teal-400 text-slate-950 flex items-center justify-center font-black">
-              <Sparkles className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 border border-sky-100 flex items-center justify-center font-black">
+              <Sparkles className="w-5 h-5 text-sky-600" />
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <h3 className="font-bold text-sm">Prancura AI Navigator</h3>
-                <span className="text-[9px] font-bold bg-sky-500/30 text-sky-200 px-1.5 py-0.2 rounded border border-sky-400/30">
+                <h3 className="font-bold text-sm text-slate-900">Prancura AI Navigator</h3>
+                <span className="text-[9px] font-bold bg-sky-50 text-sky-700 px-1.5 py-0.2 rounded border border-sky-200">
                   Slide 23 Safe AI
                 </span>
               </div>
-              <p className="text-[10px] text-slate-400">Healthcare Information & Triage Navigation</p>
+              <p className="text-[10px] text-slate-500">Healthcare Information &amp; Triage Navigation</p>
             </div>
           </div>
           <button
             onClick={() => setIsAiDrawerOpen(false)}
-            className="p-1 rounded-xl text-slate-400 hover:text-white"
+            className="p-1 rounded-xl text-slate-400 hover:text-slate-800 hover:bg-slate-100 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>

@@ -230,7 +230,7 @@ export const LabSampleReceiving: React.FC<LabSampleReceivingProps> = ({ onOrderP
                   <span className="text-slate-600 block">{selectedOrder.patientAge} Years • {selectedOrder.patientGender}</span>
                   <span className="text-slate-500 block">{selectedOrder.patientPhone}</span>
                   {selectedOrder.patientAbhaId && (
-                    <span className="text-[10px] text-purple-700 font-mono block mt-1">ABHA ID: {selectedOrder.patientAbhaId}</span>
+                    <span className="text-[10px] text-sky-700 font-mono block mt-1">ABHA ID: {selectedOrder.patientAbhaId}</span>
                   )}
                 </div>
 
@@ -270,11 +270,11 @@ export const LabSampleReceiving: React.FC<LabSampleReceivingProps> = ({ onOrderP
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-purple-50/60 border border-purple-200 text-xs">
-                  <span className="font-bold text-purple-900 block mb-1">Required Assays for this Container:</span>
+                <div className="p-3 rounded-xl bg-sky-50/60 border border-sky-200 text-xs">
+                  <span className="font-bold text-sky-900 block mb-1">Required Assays for this Container:</span>
                   <div className="flex flex-wrap gap-1.5">
                     {selectedOrder.testPanelNames.map((p, idx) => (
-                      <span key={idx} className="px-2.5 py-1 rounded-lg bg-white border border-purple-200 text-purple-800 font-semibold text-xs">
+                      <span key={idx} className="px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-sky-800 font-semibold text-xs">
                         {p}
                       </span>
                     ))}

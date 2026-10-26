@@ -42,7 +42,7 @@ export const ModalityIcon: React.FC<{ modality: ImagingModality; className?: str
 export const ModalityBadge: React.FC<{ modality: ImagingModality; size?: 'sm' | 'md' }> = ({ modality, size = 'sm' }) => {
   const colorMap: Record<ImagingModality, { bg: string; text: string; border: string }> = {
     'X-ray / Radiography': { bg: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-200' },
-    'CT Scan': { bg: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-200' },
+    'CT Scan': { bg: 'bg-sky-50', text: 'text-sky-700', border: 'border-sky-200' },
     'MRI': { bg: 'bg-purple-50', text: 'text-purple-700', border: 'border-purple-200' },
     'Ultrasound': { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200' },
     'Mammography': { bg: 'bg-pink-50', text: 'text-pink-700', border: 'border-pink-200' },

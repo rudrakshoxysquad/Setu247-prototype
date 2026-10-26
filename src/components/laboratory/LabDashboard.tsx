@@ -65,21 +65,19 @@ export const LabDashboard: React.FC<LabDashboardProps> = ({ onSelectOrder, onNav
     <div className="space-y-6 animate-fadeIn">
 
       {/* Top Banner: Clinical Laboratory Operating Summary */}
-      <div className="bg-gradient-to-r from-sky-900 via-slate-900 to-indigo-950 rounded-2xl p-6 text-white shadow-lg border border-slate-700/50 relative overflow-hidden">
-        <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-radial from-teal-500/10 to-transparent pointer-events-none" />
-
+      <div className="bg-white rounded-3xl p-6 text-slate-900 shadow-card border border-slate-200/80 relative overflow-hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
           <div>
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-teal-500/20 text-teal-300 border border-teal-500/30">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-sky-50 text-sky-700 border border-sky-200">
                 NABL ISO-15189 Accredited
               </span>
-              <span className="text-xs text-slate-300 font-mono">LAB-FACILITY-DEL-01</span>
+              <span className="text-xs text-slate-500 font-mono">LAB-FACILITY-DEL-01</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white mt-1">
+            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 mt-1">
               Clinical Laboratory Supervisor Worklist
             </h1>
-            <p className="text-xs text-slate-300 mt-1 max-w-2xl leading-relaxed">
+            <p className="text-xs text-slate-500 mt-1 max-w-2xl leading-relaxed">
               Real-time specimen tracking, automated bidirectional analyzer interfaces, delta checks, and CAP-compliant pathologist verification queue.
             </p>
           </div>
@@ -87,7 +85,7 @@ export const LabDashboard: React.FC<LabDashboardProps> = ({ onSelectOrder, onNav
           <div className="flex items-center gap-2.5 flex-wrap">
             <button
               onClick={() => onNavigateTab('sample-receiving')}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold shadow-md shadow-teal-900/40 transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-md shadow-sky-600/20 transition-all cursor-pointer"
             >
               <Barcode className="w-4 h-4" />
               <span>Receive / Scan Specimen</span>
@@ -95,7 +93,7 @@ export const LabDashboard: React.FC<LabDashboardProps> = ({ onSelectOrder, onNav
             <button
               onClick={refreshData}
               title="Refresh Worklist"
-              className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 border border-white/10 transition-colors cursor-pointer"
+              className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 transition-colors cursor-pointer"
             >
               <RefreshCw className="w-4 h-4" />
             </button>
@@ -145,18 +143,18 @@ export const LabDashboard: React.FC<LabDashboardProps> = ({ onSelectOrder, onNav
         {/* 3. Awaiting Verification */}
         <div
           onClick={() => setSelectedStatus(selectedStatus === 'results_entered' ? 'all' : 'results_entered')}
-          className={`p-4 rounded-2xl bg-white border transition-all cursor-pointer shadow-subtle hover:shadow-card ${selectedStatus === 'results_entered' ? 'ring-2 ring-purple-500 border-purple-400' : 'border-slate-200'
+          className={`p-4 rounded-2xl bg-white border transition-all cursor-pointer shadow-subtle hover:shadow-card ${selectedStatus === 'results_entered' ? 'ring-2 ring-sky-500 border-sky-400' : 'border-slate-200'
             }`}
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Awaiting Verification</span>
-            <div className="w-8 h-8 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center">
               <FileText className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
             <span className="text-2xl font-black text-slate-900">{stats.awaitingVerification}</span>
-            <span className="text-[10px] text-purple-600 font-semibold">Pathologist Review</span>
+            <span className="text-[10px] text-sky-600 font-semibold">Pathologist Review</span>
           </div>
         </div>
 
@@ -461,7 +459,7 @@ export const LabDashboard: React.FC<LabDashboardProps> = ({ onSelectOrder, onNav
                         ) : order.status === 'results_entered' ? (
                           <button
                             onClick={() => onSelectOrder(order.id, 'verification')}
-                            className="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-2xs transition-colors cursor-pointer"
+                            className="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-2xs transition-colors cursor-pointer"
                           >
                             Verify & Release
                           </button>

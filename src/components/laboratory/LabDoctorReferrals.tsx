@@ -140,8 +140,8 @@ export const LabDoctorReferrals: React.FC = () => {
         <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-subtle">
           <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Partner Points Awarded</span>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-black text-purple-700">{totalPoints} pts</span>
-            <span className="text-[10px] text-purple-600 font-bold">Wallet Credits</span>
+            <span className="text-2xl font-black text-sky-700">{totalPoints} pts</span>
+            <span className="text-[10px] text-sky-600 font-bold">Wallet Credits</span>
           </div>
         </div>
 
@@ -260,7 +260,7 @@ export const LabDoctorReferrals: React.FC = () => {
 
                     {/* Points / Commission */}
                     <td className="py-3 px-4">
-                      <span className="font-black text-purple-700 block">+{ref.rewardPoints} pts</span>
+                      <span className="font-black text-sky-700 block">+{ref.rewardPoints} pts</span>
                       <span className="text-[10px] font-semibold text-slate-500 block">
                         ₹{ref.commissionEarned} {ref.paymentSettled ? '• Settled' : '• Pending'}
                       </span>

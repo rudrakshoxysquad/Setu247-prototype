@@ -57,24 +57,23 @@ export const ImagingDashboard: React.FC<ImagingDashboardProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Banner / Department Header */}
-      <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-6 shadow-md border border-slate-800 relative overflow-hidden">
-        <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-radial from-indigo-500/10 to-transparent pointer-events-none" />
+      <div className="bg-white text-slate-900 rounded-3xl p-6 shadow-card border border-slate-200/80 relative overflow-hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 flex items-center gap-1">
-                <ShieldCheck className="w-3 h-3 text-indigo-400" />
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sky-50 text-sky-700 border border-sky-200 flex items-center gap-1">
+                <ShieldCheck className="w-3 h-3 text-sky-600" />
                 DICOM / PACS Level 3 Connected
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 All 8 Modalities Online
               </span>
             </div>
-            <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight text-white">
+            <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight text-slate-900">
               Diagnostic Imaging Department Dashboard
             </h1>
-            <p className="text-slate-300 text-sm mt-1 max-w-2xl">
+            <p className="text-slate-500 text-sm mt-1 max-w-2xl">
               Real-time departmental oversight, multi-modality acquisition worklist, PACS reporting pipeline, and clinical order routing.
             </p>
           </div>
@@ -82,16 +81,16 @@ export const ImagingDashboard: React.FC<ImagingDashboardProps> = ({
           <div className="flex items-center gap-2.5 flex-wrap">
             <button
               onClick={() => onNavigateTab('create-order')}
-              className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white text-sm font-semibold rounded-xl shadow-lg shadow-indigo-600/30 transition-all cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2.5 bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold rounded-xl shadow-md shadow-sky-600/20 transition-all cursor-pointer"
             >
               <PlusCircle className="w-4 h-4" />
               <span>Create Imaging Order</span>
             </button>
             <button
               onClick={() => onNavigateTab('schedule')}
-              className="flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/15 text-white text-sm font-semibold rounded-xl border border-white/20 transition-all cursor-pointer backdrop-blur-sm"
+              className="flex items-center gap-2 px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl border border-slate-200 transition-all cursor-pointer"
             >
-              <Calendar className="w-4 h-4 text-indigo-300" />
+              <Calendar className="w-4 h-4 text-sky-600" />
               <span>Schedule Exam</span>
             </button>
           </div>
@@ -104,7 +103,7 @@ export const ImagingDashboard: React.FC<ImagingDashboardProps> = ({
         <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-all">
           <div className="flex items-center justify-between text-slate-500 text-xs font-semibold mb-2">
             <span>Total Imaging Orders</span>
-            <div className="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <div className="w-7 h-7 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center">
               <FileText className="w-4 h-4" />
             </div>
           </div>
@@ -170,7 +169,7 @@ export const ImagingDashboard: React.FC<ImagingDashboardProps> = ({
           <div className="flex items-center gap-2 flex-wrap flex-1 justify-end">
             <button
               onClick={() => onNavigateTab('create-order')}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-50 text-sky-700 hover:bg-sky-100 transition-colors cursor-pointer"
             >
               <PlusCircle className="w-3.5 h-3.5" />
               <span>Create Imaging Order</span>
@@ -310,7 +309,7 @@ export const ImagingDashboard: React.FC<ImagingDashboardProps> = ({
                           if (onSelectOrder) onSelectOrder(order);
                           onNavigateTab('worklist');
                         }}
-                        className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 hover:underline flex items-center gap-0.5 cursor-pointer"
+                        className="text-xs font-semibold text-sky-600 hover:text-sky-800 hover:underline flex items-center gap-0.5 cursor-pointer"
                       >
                         <span>Review & Sign</span>
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -392,14 +391,14 @@ export const ImagingDashboard: React.FC<ImagingDashboardProps> = ({
           <div className="p-4 border-b border-slate-100 flex items-center justify-between">
             <div>
               <h2 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                <FileText className="w-4 h-4 text-indigo-600" />
+                <FileText className="w-4 h-4 text-sky-600" />
                 Recent Imaging Orders
               </h2>
               <p className="text-xs text-slate-500">Newly placed requests from hospital wards & OPD</p>
             </div>
             <button
               onClick={() => onNavigateTab('worklist')}
-              className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 hover:underline flex items-center gap-1 cursor-pointer"
+              className="text-xs font-semibold text-sky-600 hover:text-sky-800 hover:underline flex items-center gap-1 cursor-pointer"
             >
               <span>View All</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -440,7 +439,7 @@ export const ImagingDashboard: React.FC<ImagingDashboardProps> = ({
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <TrendingUp className="w-5 h-5 text-indigo-600" />
+                <TrendingUp className="w-5 h-5 text-sky-600" />
                 Modality Equipment & Suite Utilization
               </h2>
               <p className="text-xs text-slate-500">Daily throughput capacity, active gantries, and peak workload distribution</p>

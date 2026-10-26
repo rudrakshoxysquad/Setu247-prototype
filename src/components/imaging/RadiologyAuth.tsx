@@ -122,25 +122,25 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Active Session Card if user is already authenticated */}
       {currentUser.isAuthenticated && (
-        <div className="bg-gradient-to-r from-indigo-900 to-slate-900 text-white rounded-2xl p-6 shadow-md border border-indigo-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-white text-slate-900 rounded-2xl p-6 shadow-card border border-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <img
               src={currentUser.avatar}
               alt={currentUser.name}
-              className="w-16 h-16 rounded-2xl border-2 border-indigo-400 object-cover shadow-md"
+              className="w-16 h-16 rounded-2xl border-2 border-sky-200 object-cover shadow-sm"
             />
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   Authenticated Session
                 </span>
-                <span className="text-xs text-indigo-200">
-                  AERB: <strong className="text-white">{currentUser.aerbRegistrationNo}</strong>
+                <span className="text-xs text-slate-500">
+                  AERB: <strong className="text-slate-900">{currentUser.aerbRegistrationNo}</strong>
                 </span>
               </div>
-              <h2 className="text-xl font-bold text-white">{currentUser.name}</h2>
-              <p className="text-xs text-indigo-200 mt-0.5">
+              <h2 className="text-xl font-bold text-slate-900">{currentUser.name}</h2>
+              <p className="text-xs text-slate-500 mt-0.5">
                 {currentUser.role} • {currentUser.facilityName}
               </p>
             </div>
@@ -149,7 +149,7 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
           <div className="flex items-center gap-2">
             <button
               onClick={() => logout()}
-              className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold rounded-xl border border-white/20 transition-all cursor-pointer"
+              className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-all cursor-pointer"
             >
               Sign Out
             </button>
@@ -158,7 +158,7 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
                 setAuthMode('signin');
                 handleQuickDemo('radiologist');
               }}
-              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl shadow-sm transition-all cursor-pointer"
+              className="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-xl shadow-xs transition-all cursor-pointer"
             >
               Switch Role
             </button>
@@ -171,7 +171,7 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
         {/* Header Banner */}
         <div className="p-6 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-indigo-700 to-sky-600 text-white flex items-center justify-center shadow-md shadow-indigo-600/20">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-sky-600 to-cyan-600 text-white flex items-center justify-center shadow-md shadow-sky-600/20">
               <Scan className="w-6 h-6" />
             </div>
             <div>
@@ -189,7 +189,7 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
             <button
               onClick={() => setAuthMode('signin')}
               className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${authMode === 'signin'
-                  ? 'bg-white text-indigo-700 shadow-xs'
+                  ? 'bg-white text-sky-700 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
                 }`}
             >
@@ -198,7 +198,7 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
             <button
               onClick={() => setAuthMode('register')}
               className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${authMode === 'register'
-                  ? 'bg-white text-indigo-700 shadow-xs'
+                  ? 'bg-white text-sky-700 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
                 }`}
             >
@@ -209,8 +209,8 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
 
         {/* Notice feedback */}
         {notice && (
-          <div className="m-6 mb-0 p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs font-medium flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0" />
+          <div className="m-6 mb-0 p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-xs font-medium flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
             <span>{notice}</span>
           </div>
         )}
@@ -222,16 +222,16 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
               {/* Quick Preset Selector for Easy Demo Testing */}
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5 mb-2.5">
-                  <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+                  <Sparkles className="w-3.5 h-3.5 text-sky-600" />
                   Quick Demo 1-Click Role Login:
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   <button
                     type="button"
                     onClick={() => handleQuickDemo('radiologist')}
-                    className="p-2.5 rounded-xl border border-indigo-200 bg-white hover:bg-indigo-50 text-indigo-950 text-left transition-all cursor-pointer hover:shadow-xs group"
+                    className="p-2.5 rounded-xl border border-sky-200 bg-white hover:bg-sky-50 text-slate-900 text-left transition-all cursor-pointer hover:shadow-xs group"
                   >
-                    <span className="font-bold text-xs block text-indigo-700">Chief Radiologist</span>
+                    <span className="font-bold text-xs block text-sky-700">Chief Radiologist</span>
                     <span className="text-[10px] text-slate-500 block truncate">Dr. Vikramaditya Sen</span>
                   </button>
 
@@ -269,7 +269,7 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
                 <button
                   type="button"
                   onClick={() => setLoginMethod('email')}
-                  className={`text-xs font-bold pb-1 cursor-pointer transition-colors ${loginMethod === 'email' ? 'text-indigo-600 border-b-2 border-indigo-600' : 'text-slate-500 hover:text-slate-800'
+                  className={`text-xs font-bold pb-1 cursor-pointer transition-colors ${loginMethod === 'email' ? 'text-sky-600 border-b-2 border-sky-600' : 'text-slate-500 hover:text-slate-800'
                     }`}
                 >
                   Sign in with Institutional Email
@@ -277,7 +277,7 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
                 <button
                   type="button"
                   onClick={() => setLoginMethod('license')}
-                  className={`text-xs font-bold pb-1 cursor-pointer transition-colors ${loginMethod === 'license' ? 'text-indigo-600 border-b-2 border-indigo-600' : 'text-slate-500 hover:text-slate-800'
+                  className={`text-xs font-bold pb-1 cursor-pointer transition-colors ${loginMethod === 'license' ? 'text-sky-600 border-b-2 border-sky-600' : 'text-slate-500 hover:text-slate-800'
                     }`}
                 >
                   Sign in with Medical Council Reg / AERB ID
@@ -289,7 +289,7 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
                 {loginMethod === 'email' ? (
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                      <Mail className="w-3.5 h-3.5 text-indigo-600" />
+                      <Mail className="w-3.5 h-3.5 text-sky-600" />
                       Institutional Email Address
                     </label>
                     <input
@@ -297,13 +297,13 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
                       value={email}
                       onChange={e => setEmail(e.target.value)}
                       placeholder="e.g. radiology.head@prancura.health"
-                      className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                      className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
                     />
                   </div>
                 ) : (
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                      <FileText className="w-3.5 h-3.5 text-indigo-600" />
+                      <FileText className="w-3.5 h-3.5 text-sky-600" />
                       Medical Registration No. / AERB Safety Code
                     </label>
                     <input
@@ -311,14 +311,14 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
                       value={licenseNo}
                       onChange={e => setLicenseNo(e.target.value)}
                       placeholder="e.g. MCI-RAD-2009-4821"
-                      className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 font-mono"
+                      className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 font-mono"
                     />
                   </div>
                 )}
 
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                    <Lock className="w-3.5 h-3.5 text-indigo-600" />
+                    <Lock className="w-3.5 h-3.5 text-sky-600" />
                     Workstation Password
                   </label>
                   <div className="relative">
@@ -326,7 +326,7 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
                       type={showPassword ? 'text' : 'password'}
                       value={password}
                       onChange={e => setPassword(e.target.value)}
-                      className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 pr-10"
+                      className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 pr-10"
                     />
                     <button
                       type="button"
@@ -340,7 +340,7 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
 
                 <button
                   type="submit"
-                  className="w-full py-2.5 px-4 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md shadow-indigo-600/20 transition-all cursor-pointer"
+                  className="w-full py-2.5 px-4 bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-indigo-500 hover:to-sky-500 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md shadow-sky-600/20 transition-all cursor-pointer"
                 >
                   Authenticate & Open Diagnostic Workstation
                 </button>
@@ -358,7 +358,7 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
                     value={name}
                     onChange={e => setName(e.target.value)}
                     placeholder="e.g. Dr. Rajeshwari Varma, MD"
-                    className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                    className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
                   />
                 </div>
 
@@ -367,7 +367,7 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
                   <select
                     value={role}
                     onChange={e => setRole(e.target.value as any)}
-                    className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 font-semibold"
+                    className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 font-semibold"
                   >
                     <option value="Chief Radiologist">Chief Radiologist</option>
                     <option value="Senior Consultant Radiologist">Senior Consultant Radiologist</option>
@@ -385,7 +385,7 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
                     value={regEmail}
                     onChange={e => setRegEmail(e.target.value)}
                     placeholder="e.g. r.varma@prancura.health"
-                    className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                    className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
                   />
                 </div>
 
@@ -396,7 +396,7 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
                     value={phone}
                     onChange={e => setPhone(e.target.value)}
                     placeholder="+91 98765 43210"
-                    className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                    className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
                   />
                 </div>
 
@@ -407,7 +407,7 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
                     value={regLicense}
                     onChange={e => setRegLicense(e.target.value)}
                     placeholder="e.g. MCI-RAD-2026-9014"
-                    className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 font-mono"
+                    className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 font-mono"
                   />
                 </div>
 
@@ -418,7 +418,7 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
                     value={aerbCode}
                     onChange={e => setAerbCode(e.target.value)}
                     placeholder="e.g. AERB/MED/RAD-2026/8941"
-                    className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 font-mono"
+                    className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 font-mono"
                   />
                 </div>
               </div>
@@ -429,13 +429,13 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
                   type="text"
                   value={facilityName}
                   onChange={e => setFacilityName(e.target.value)}
-                  className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                  className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-2.5 px-4 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md shadow-indigo-600/20 transition-all cursor-pointer mt-2"
+                className="w-full py-2.5 px-4 bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-indigo-500 hover:to-sky-500 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md shadow-sky-600/20 transition-all cursor-pointer mt-2"
               >
                 Register & Initialize Department Profile
               </button>

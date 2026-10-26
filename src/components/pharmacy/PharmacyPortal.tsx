@@ -673,59 +673,19 @@ export const PharmacyPortal: React.FC = () => {
   const isReferredToThisPharmacy = activePatientReferral && activePatientReferral.referredPharmacyId === selectedPharmacy.id;
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-800 flex flex-col font-sans">
+    <div className="min-h-[calc(100vh-64px)] bg-slate-100 text-slate-800 flex flex-col font-sans">
 
-      {/* ======================================================== */}
-      {/* PERSISTENT PROTOTYPE DISCLAIMER BANNER */}
-      {/* ======================================================== */}
-      <div className="sticky top-0 z-30 bg-amber-500 text-slate-950 px-4 py-1.5 text-[11px] font-extrabold flex items-center justify-between shadow-xs select-none">
-        <div className="flex items-center gap-2 max-w-7xl mx-auto w-full justify-between">
-          <span className="flex items-center gap-1.5 uppercase tracking-wider">
-            <AlertTriangle className="w-3.5 h-3.5 text-slate-950" />
-            <span>DEMO ENVIRONMENT — FICTIONAL DATA ONLY — NOT FOR REAL MEDICAL USE</span>
-          </span>
-          <span className="hidden sm:inline-block font-medium text-slate-900 text-[10px]">
-            Centralized Digital Healthcare System • Simulated OTP Verification
-          </span>
-        </div>
-      </div>
-
-      {/* Top Simulated SMS Alert (When OTP is dispatched) */}
-      {showSmsBanner && (
-        <div className="sticky top-[29px] z-40 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white px-4 py-2.5 shadow-xl border-b border-indigo-500/40 animate-in slide-in-from-top duration-200">
-          <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 flex-wrap">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-400 flex-shrink-0">
-                <Smartphone className="w-4 h-4 animate-bounce" />
-              </div>
-              <div>
-                <span className="text-[10px] font-bold text-indigo-300 uppercase tracking-wider flex items-center gap-1.5">
-                  Simulated SMS Gateway • Patient Mobile: {matchedPatient?.phone}
-                  <span className="px-1.5 py-0.2 rounded text-[9px] bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
-                    Delivered
-                  </span>
-                </span>
-                <p className="text-xs text-slate-200 font-mono mt-0.5">
-                  &ldquo;Prancura Care: <strong>{selectedPharmacy.name}</strong> has requested access to dispense your active prescriptions. Verification OTP is <strong className="text-amber-400 tracking-widest bg-amber-400/10 px-1.5 py-0.5 rounded text-sm">{simulatedOtp}</strong>. Valid for 10 mins.&rdquo;
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setEnteredOtp(simulatedOtp)}
-                className="px-3 py-1 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-bold hover:shadow-md transition-all cursor-pointer flex items-center gap-1"
-              >
-                <KeyRound className="w-3.5 h-3.5" />
-                <span>Auto-Fill OTP ({simulatedOtp})</span>
-              </button>
-              <button
-                onClick={() => setShowSmsBanner(false)}
-                className="p-1 text-slate-400 hover:text-white"
-              >
-                <XCircle className="w-4 h-4" />
-              </button>
-            </div>
+      {/* Persistent prototype disclaimer on unauthenticated login */}
+      {!isAuthenticated && (
+        <div className="bg-amber-500 text-slate-950 px-4 py-1.5 text-[11px] font-extrabold flex items-center justify-between shadow-xs select-none">
+          <div className="flex items-center gap-2 max-w-7xl mx-auto w-full justify-between">
+            <span className="flex items-center gap-1.5 uppercase tracking-wider">
+              <AlertTriangle className="w-3.5 h-3.5 text-slate-950" />
+              <span>DEMO ENVIRONMENT — FICTIONAL DATA ONLY — NOT FOR REAL MEDICAL USE</span>
+            </span>
+            <span className="hidden sm:inline-block font-medium text-slate-900 text-[10px]">
+              Centralized Digital Healthcare System • Simulated OTP Verification
+            </span>
           </div>
         </div>
       )}
@@ -734,13 +694,13 @@ export const PharmacyPortal: React.FC = () => {
       {/* 1. PHARMACY LOGIN SCREEN (IF LOGGED OUT) */}
       {/* ======================================================== */}
       {!isAuthenticated ? (
-        <div className="flex-1 flex items-center justify-center p-4 sm:p-8 bg-gradient-to-br from-slate-100 via-teal-50/40 to-indigo-50/40">
+        <div className="flex-1 flex items-center justify-center p-4 sm:p-8 bg-gradient-to-br from-slate-100 via-sky-50/40 to-indigo-50/40">
           <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 border border-slate-200 shadow-xl space-y-6 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-60 h-60 bg-teal-500/10 rounded-full blur-2xl pointer-events-none" />
+            <div className="absolute top-0 right-0 w-60 h-60 bg-sky-500/10 rounded-full blur-2xl pointer-events-none" />
 
             {/* Logo and Pharmacy Branding */}
             <div className="text-center space-y-2">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-teal-600 to-sky-600 text-white flex items-center justify-center mx-auto shadow-md shadow-teal-500/20">
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-sky-600 to-cyan-600 text-white flex items-center justify-center mx-auto shadow-md shadow-sky-500/20">
                 <Pill className="w-7 h-7 stroke-[2.2]" />
               </div>
               <h1 className="text-xl font-bold text-slate-900 tracking-tight">
@@ -763,7 +723,7 @@ export const PharmacyPortal: React.FC = () => {
                     const found = INITIAL_PHARMACY_PARTNERS.find(p => p.id === e.target.value);
                     if (found) setSelectedPharmacy(found);
                   }}
-                  className="w-full text-xs p-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 font-semibold text-slate-800"
+                  className="w-full text-xs p-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 font-semibold text-slate-800"
                 >
                   {INITIAL_PHARMACY_PARTNERS.map(ph => (
                     <option key={ph.id} value={ph.id}>{ph.name} ({ph.city})</option>
@@ -784,7 +744,7 @@ export const PharmacyPortal: React.FC = () => {
                     value={loginPharmacyId}
                     onChange={(e) => setLoginPharmacyId(e.target.value)}
                     placeholder="e.g. PHARM-APOLLO-01"
-                    className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 text-xs font-medium text-slate-800"
+                    className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 text-xs font-medium text-slate-800"
                     required
                   />
                 </div>
@@ -803,7 +763,7 @@ export const PharmacyPortal: React.FC = () => {
                     value={loginStaffId}
                     onChange={(e) => setLoginStaffId(e.target.value)}
                     placeholder="e.g. STF-PHARM-882"
-                    className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 text-xs font-medium text-slate-800"
+                    className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 text-xs font-medium text-slate-800"
                     required
                   />
                 </div>
@@ -817,7 +777,7 @@ export const PharmacyPortal: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setShowForgotPasswordModal(true)}
-                    className="text-[11px] font-semibold text-teal-700 hover:text-teal-900 underline cursor-pointer"
+                    className="text-[11px] font-semibold text-sky-700 hover:text-sky-900 underline cursor-pointer"
                   >
                     Forgot Password?
                   </button>
@@ -831,7 +791,7 @@ export const PharmacyPortal: React.FC = () => {
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 text-xs font-medium text-slate-800"
+                    className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 text-xs font-medium text-slate-800"
                     required
                   />
                 </div>
@@ -839,7 +799,7 @@ export const PharmacyPortal: React.FC = () => {
 
               <button
                 type="submit"
-                className="w-full py-3 rounded-2xl bg-gradient-to-r from-teal-600 to-sky-600 hover:from-teal-700 hover:to-sky-700 text-white font-bold text-xs shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 rounded-2xl bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-700 hover:to-cyan-700 text-white font-bold text-xs shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Authorize &amp; Open Pharmacy Terminal</span>
                 <ArrowRight className="w-4 h-4" />
@@ -855,14 +815,14 @@ export const PharmacyPortal: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleQuickDemoLogin(0)}
-                  className="p-2 rounded-xl bg-slate-50 border border-slate-200 hover:bg-teal-50 hover:border-teal-300 text-[11px] font-bold text-slate-700 text-center transition-all cursor-pointer"
+                  className="p-2 rounded-xl bg-slate-50 border border-slate-200 hover:bg-sky-50 hover:border-sky-300 text-[11px] font-bold text-slate-700 text-center transition-all cursor-pointer"
                 >
                   Apollo Pharmacy →
                 </button>
                 <button
                   type="button"
                   onClick={() => handleQuickDemoLogin(1)}
-                  className="p-2 rounded-xl bg-slate-50 border border-slate-200 hover:bg-teal-50 hover:border-teal-300 text-[11px] font-bold text-slate-700 text-center transition-all cursor-pointer"
+                  className="p-2 rounded-xl bg-slate-50 border border-slate-200 hover:bg-sky-50 hover:border-sky-300 text-[11px] font-bold text-slate-700 text-center transition-all cursor-pointer"
                 >
                   MedPlus Chemists →
                 </button>
@@ -879,19 +839,19 @@ export const PharmacyPortal: React.FC = () => {
         /* ======================================================== */
         /* AUTHENTICATED PHARMACY WORKSPACE */
         /* ======================================================== */
-        <div className="flex-1 flex flex-col md:flex-row">
+        <div className="flex-1 flex flex-col md:flex-row min-h-0">
 
           {/* ======================================================== */}
-          {/* 8. PHARMACY NAVIGATION SIDEBAR (Collapsible) */}
+          {/* 8. PHARMACY NAVIGATION SIDEBAR (Collapsible, Fixed In Place) */}
           {/* ======================================================== */}
-          <aside className={`w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200 flex flex-col justify-between flex-shrink-0 transition-all duration-200 ${isSidebarCollapsed ? 'md:w-16' : 'md:w-64'
+          <aside className={`w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200 flex flex-col justify-between flex-shrink-0 transition-all duration-200 md:sticky md:top-16 md:h-[calc(100vh-64px)] md:self-start md:overflow-y-auto no-scrollbar ${isSidebarCollapsed ? 'md:w-16' : 'md:w-64'
             }`}>
             <div className="p-3 sm:p-4 space-y-3 sm:space-y-4">
 
               {/* Pharmacy Identity in Sidebar */}
               <div className="flex items-center justify-between pb-2 sm:pb-3 border-b border-slate-100">
                 <div className="min-w-0">
-                  <span className="text-[9px] sm:text-[10px] font-extrabold text-teal-700 uppercase tracking-wider block">
+                  <span className="text-[9px] sm:text-[10px] font-extrabold text-sky-700 uppercase tracking-wider block">
                     Pharmacy Terminal
                   </span>
                   <h3 className="font-bold text-xs sm:text-sm text-slate-900 truncate">
@@ -938,7 +898,7 @@ export const PharmacyPortal: React.FC = () => {
                       key={item.id}
                       onClick={() => setActiveNav(item.id as any)}
                       className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${isActive
-                          ? 'bg-teal-600 text-white shadow-xs'
+                          ? 'bg-sky-600 text-white shadow-xs'
                           : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
                         }`}
                       title={item.label}
@@ -971,7 +931,7 @@ export const PharmacyPortal: React.FC = () => {
             <div className="hidden md:block p-4 border-t border-slate-100 space-y-3">
               {!isSidebarCollapsed && (
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-full bg-teal-100 text-teal-800 flex items-center justify-center font-bold text-xs flex-shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center font-bold text-xs flex-shrink-0">
                     RC
                   </div>
                   <div className="min-w-0">
@@ -993,14 +953,72 @@ export const PharmacyPortal: React.FC = () => {
           </aside>
 
           {/* ======================================================== */}
-          {/* MAIN PHARMACY CONTENT AREA */}
+          {/* MAIN PHARMACY CONTENT COLUMN */}
           {/* ======================================================== */}
-          <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 overflow-y-auto">
+          <div className="flex-1 flex flex-col min-w-0">
+
+            {/* Prototype Disclaimer Banner for Authenticated Pharmacy Portal */}
+            <div className="bg-amber-500 text-slate-950 px-4 py-1.5 text-[11px] font-extrabold flex items-center justify-between shadow-xs select-none">
+              <div className="flex items-center gap-2 max-w-7xl mx-auto w-full justify-between">
+                <span className="flex items-center gap-1.5 uppercase tracking-wider">
+                  <AlertTriangle className="w-3.5 h-3.5 text-slate-950" />
+                  <span>DEMO ENVIRONMENT — FICTIONAL DATA ONLY — NOT FOR REAL MEDICAL USE</span>
+                </span>
+                <span className="hidden sm:inline-block font-medium text-slate-900 text-[10px]">
+                  Centralized Digital Healthcare System • Simulated OTP Verification
+                </span>
+              </div>
+            </div>
+
+            {/* Top Simulated SMS Alert (When OTP is dispatched) */}
+            {showSmsBanner && (
+              <div className="sticky top-16 z-40 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white px-4 py-2.5 shadow-xl border-b border-indigo-500/40 animate-in slide-in-from-top duration-200">
+                <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 flex-wrap">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-400 flex-shrink-0">
+                      <Smartphone className="w-4 h-4 animate-bounce" />
+                    </div>
+                    <div>
+                      <span className="text-[10px] font-bold text-indigo-300 uppercase tracking-wider flex items-center gap-1.5">
+                        Simulated SMS Gateway • Patient Mobile: {matchedPatient?.phone}
+                        <span className="px-1.5 py-0.2 rounded text-[9px] bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
+                          Delivered
+                        </span>
+                      </span>
+                      <p className="text-xs text-slate-200 font-mono mt-0.5">
+                        &ldquo;Prancura Care: <strong>{selectedPharmacy.name}</strong> has requested access to dispense your active prescriptions. Verification OTP is <strong className="text-amber-400 tracking-widest bg-amber-400/10 px-1.5 py-0.5 rounded text-sm">{simulatedOtp}</strong>. Valid for 10 mins.&rdquo;
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => setEnteredOtp(simulatedOtp)}
+                      className="px-3 py-1 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-bold hover:shadow-md transition-all cursor-pointer flex items-center gap-1"
+                    >
+                      <KeyRound className="w-3.5 h-3.5" />
+                      <span>Auto-Fill OTP ({simulatedOtp})</span>
+                    </button>
+                    <button
+                      onClick={() => setShowSmsBanner(false)}
+                      className="p-1 text-slate-400 hover:text-white"
+                    >
+                      <XCircle className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* ======================================================== */}
+            {/* MAIN PHARMACY CONTENT AREA */}
+            {/* ======================================================== */}
+            <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6">
 
             {/* Top Operational Status Bar */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center border border-teal-200">
+                <div className="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center border border-sky-200">
                   <Store className="w-5 h-5 stroke-[2]" />
                 </div>
                 <div>
@@ -1033,7 +1051,7 @@ export const PharmacyPortal: React.FC = () => {
                   <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs space-y-1">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Rx Viewed</span>
                     <p className="text-2xl font-extrabold text-slate-900">1,248</p>
-                    <span className="text-[10px] text-teal-600 font-bold flex items-center gap-0.5">
+                    <span className="text-[10px] text-sky-600 font-bold flex items-center gap-0.5">
                       +14% this month
                     </span>
                   </div>
@@ -1064,18 +1082,16 @@ export const PharmacyPortal: React.FC = () => {
                 </div>
 
                 {/* Quick Patient Search Section on Dashboard */}
-                <div className="bg-gradient-to-br from-teal-700 via-teal-800 to-slate-900 text-white rounded-3xl p-6 shadow-xl relative overflow-hidden">
-                  <div className="absolute right-0 top-0 w-80 h-80 bg-white/5 rounded-full blur-2xl pointer-events-none" />
-
+                <div className="bg-white text-slate-900 rounded-3xl p-6 border border-slate-200/80 shadow-card relative overflow-hidden">
                   <div className="relative z-10 max-w-2xl space-y-4">
                     <div className="space-y-1">
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-teal-300">
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full inline-block">
                         Patient Medication Access
                       </span>
-                      <h2 className="text-xl font-bold tracking-tight text-white">
+                      <h2 className="text-xl font-bold tracking-tight text-slate-900">
                         Lookup Patient &amp; Verify Digital Prescription
                       </h2>
-                      <p className="text-xs text-teal-100 leading-relaxed">
+                      <p className="text-xs text-slate-500 leading-relaxed">
                         Enter Patient Health ID or ABHA Number. A secure 6-digit verification code will be sent to the patient&apos;s registered mobile number to authorize prescription viewing and medication dispensing.
                       </p>
                     </div>
@@ -1088,7 +1104,7 @@ export const PharmacyPortal: React.FC = () => {
                           value={patientIdInput}
                           onChange={(e) => setPatientIdInput(e.target.value)}
                           placeholder="e.g. 91-8849-2011-4029 or PAT-101 or +91 98765 43210"
-                          className="w-full pl-10 pr-4 py-3 rounded-2xl bg-white text-slate-800 placeholder-slate-400 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-teal-400 shadow-md"
+                          className="w-full pl-10 pr-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-slate-800 placeholder-slate-400 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-sky-400 focus:bg-white shadow-xs"
                         />
                       </div>
                       <button
@@ -1097,7 +1113,7 @@ export const PharmacyPortal: React.FC = () => {
                           handleFindPatient();
                           setActiveNav('find-patient');
                         }}
-                        className="px-6 py-3 rounded-2xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white text-xs font-bold shadow-md hover:shadow-lg transition-all flex items-center gap-1.5 cursor-pointer flex-shrink-0"
+                        className="px-6 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-md hover:shadow-lg transition-all flex items-center gap-1.5 cursor-pointer flex-shrink-0"
                       >
                         <Search className="w-4 h-4" />
                         <span>Find Patient</span>
@@ -1106,7 +1122,7 @@ export const PharmacyPortal: React.FC = () => {
 
                     {/* Quick Demo Patients Chips */}
                     <div className="flex items-center gap-2 pt-1 flex-wrap">
-                      <span className="text-[11px] text-teal-200 font-semibold">Quick Demo Patient:</span>
+                      <span className="text-[11px] text-slate-500 font-semibold">Quick Demo Patient:</span>
                       {INITIAL_PATIENT_USERS.slice(0, 3).map(pat => (
                         <button
                           key={pat.id}
@@ -1115,10 +1131,10 @@ export const PharmacyPortal: React.FC = () => {
                             handleSelectPatientChip(pat);
                             setActiveNav('find-patient');
                           }}
-                          className="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all cursor-pointer flex items-center gap-1.5"
+                          className="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 hover:bg-sky-50 text-slate-700 border border-slate-200 transition-all cursor-pointer flex items-center gap-1.5"
                         >
                           <span>{pat.name}</span>
-                          <span className="text-[9px] text-teal-200 font-mono">({pat.bloodGroup})</span>
+                          <span className="text-[9px] text-sky-700 font-mono">({pat.bloodGroup})</span>
                         </button>
                       ))}
                     </div>
@@ -1139,7 +1155,7 @@ export const PharmacyPortal: React.FC = () => {
                       </div>
                       <button
                         onClick={() => setActiveNav('referrals')}
-                        className="text-xs font-semibold text-teal-700 hover:text-teal-900"
+                        className="text-xs font-semibold text-sky-700 hover:text-sky-900"
                       >
                         View all ({doctorReferrals.length}) →
                       </button>
@@ -1164,7 +1180,7 @@ export const PharmacyPortal: React.FC = () => {
                           </div>
 
                           <div className="text-[11px] text-slate-600 bg-white p-2 rounded-xl border border-slate-200/60">
-                            <strong>Patient:</strong> {ref.patientName} • <strong>Linked Rx:</strong> <span className="font-mono text-teal-700">{ref.linkedRxId}</span>
+                            <strong>Patient:</strong> {ref.patientName} • <strong>Linked Rx:</strong> <span className="font-mono text-sky-700">{ref.linkedRxId}</span>
                           </div>
                         </div>
                       ))}
@@ -1175,14 +1191,14 @@ export const PharmacyPortal: React.FC = () => {
                   <div className="bg-white rounded-3xl p-5 border border-slate-200 shadow-card space-y-4">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <Package className="w-4 h-4 text-teal-600" />
+                        <Package className="w-4 h-4 text-sky-600" />
                         <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
                           Recent Dispensed Medications
                         </h3>
                       </div>
                       <button
                         onClick={() => setActiveNav('dispensing')}
-                        className="text-xs font-semibold text-teal-700 hover:text-teal-900"
+                        className="text-xs font-semibold text-sky-700 hover:text-sky-900"
                       >
                         View log ({dispensingLogs.length}) →
                       </button>
@@ -1223,7 +1239,7 @@ export const PharmacyPortal: React.FC = () => {
                   {/* Step Header */}
                   <div className="flex items-start justify-between border-b border-slate-100 pb-4">
                     <div className="space-y-1">
-                      <span className="text-[10px] font-extrabold text-teal-700 uppercase tracking-wider">
+                      <span className="text-[10px] font-extrabold text-sky-700 uppercase tracking-wider">
                         Step-by-Step Verification Gateway
                       </span>
                       <h2 className="text-lg font-bold text-slate-900">
@@ -1258,13 +1274,13 @@ export const PharmacyPortal: React.FC = () => {
                             setIsOtpVerified(false);
                           }}
                           placeholder="e.g. 91-8849-2011-4029 or PAT-101 or +91 98765 43210"
-                          className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 text-xs font-medium text-slate-800"
+                          className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 text-xs font-medium text-slate-800"
                         />
                       </div>
                       <button
                         type="button"
                         onClick={handleFindPatient}
-                        className="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer flex items-center gap-1.5"
+                        className="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer flex items-center gap-1.5"
                       >
                         <Search className="w-3.5 h-3.5" />
                         <span>Find Patient</span>
@@ -1280,7 +1296,7 @@ export const PharmacyPortal: React.FC = () => {
                           type="button"
                           onClick={() => handleSelectPatientChip(pat)}
                           className={`px-2.5 py-1 rounded-xl text-[11px] font-bold border transition-all cursor-pointer flex items-center gap-1.5 ${matchedPatient?.id === pat.id
-                              ? 'bg-teal-50 text-teal-800 border-teal-300 ring-1 ring-teal-400'
+                              ? 'bg-sky-50 text-sky-800 border-sky-300 ring-1 ring-sky-400'
                               : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
                             }`}
                         >
@@ -1296,7 +1312,7 @@ export const PharmacyPortal: React.FC = () => {
                     <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-4 animate-in fade-in">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                          <CheckCircle2 className="w-4 h-4 text-teal-600" />
+                          <CheckCircle2 className="w-4 h-4 text-sky-600" />
                           <span>Step 2: Patient Match Found (Masked for Privacy)</span>
                         </span>
                         <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">
@@ -1329,7 +1345,7 @@ export const PharmacyPortal: React.FC = () => {
                           <button
                             type="button"
                             onClick={handleSendOtp}
-                            className="w-full py-3 rounded-xl bg-gradient-to-r from-teal-600 to-sky-600 hover:from-teal-700 hover:to-sky-700 text-white font-bold text-xs shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+                            className="w-full py-3 rounded-xl bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-700 hover:to-cyan-700 text-white font-bold text-xs shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
                           >
                             <Send className="w-4 h-4" />
                             <span>Send Simulated OTP to {maskPhone(matchedPatient.phone)}</span>
@@ -1337,10 +1353,10 @@ export const PharmacyPortal: React.FC = () => {
                         </div>
                       ) : (
                         /* Step 5: Enter OTP Form */
-                        <form onSubmit={handleVerifyOtp} className="p-4 rounded-xl bg-teal-50 border border-teal-200 space-y-3.5">
+                        <form onSubmit={handleVerifyOtp} className="p-4 rounded-xl bg-sky-50 border border-sky-200 space-y-3.5">
                           <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold text-teal-950 flex items-center gap-1.5">
-                              <KeyRound className="w-4 h-4 text-teal-600" />
+                            <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                              <KeyRound className="w-4 h-4 text-sky-600" />
                               <span>Step 3: Enter 6-Digit OTP</span>
                             </span>
                             <span className="text-[11px] text-slate-500 flex items-center gap-1">
@@ -1359,7 +1375,7 @@ export const PharmacyPortal: React.FC = () => {
                                 setOtpError('');
                               }}
                               placeholder="• • • • • •"
-                              className="w-full text-center tracking-[0.6em] text-xl font-mono font-extrabold py-3 px-4 rounded-xl bg-white border border-teal-300 focus:outline-none focus:ring-2 focus:ring-teal-500 shadow-inner text-slate-900"
+                              className="w-full text-center tracking-[0.6em] text-xl font-mono font-extrabold py-3 px-4 rounded-xl bg-white border border-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500 shadow-inner text-slate-900"
                             />
                             {otpError && (
                               <p className="text-xs font-bold text-rose-600 mt-1 flex items-center gap-1">
@@ -1373,7 +1389,7 @@ export const PharmacyPortal: React.FC = () => {
                             <button
                               type="button"
                               onClick={handleSendOtp}
-                              className="text-xs font-bold text-teal-700 hover:text-teal-900 underline cursor-pointer"
+                              className="text-xs font-bold text-sky-700 hover:text-sky-900 underline cursor-pointer"
                             >
                               Resend OTP
                             </button>
@@ -1381,7 +1397,7 @@ export const PharmacyPortal: React.FC = () => {
                             <button
                               type="submit"
                               disabled={isVerifyingOtp || enteredOtp.length < 6}
-                              className="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                              className="px-6 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:opacity-50 text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
                             >
                               {isVerifyingOtp ? (
                                 <RefreshCw className="w-4 h-4 animate-spin" />
@@ -1448,7 +1464,7 @@ export const PharmacyPortal: React.FC = () => {
                 <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-card space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex items-start sm:items-center gap-3.5">
-                      <div className="w-14 h-14 rounded-2xl bg-teal-100 border-2 border-teal-300 overflow-hidden flex-shrink-0">
+                      <div className="w-14 h-14 rounded-2xl bg-sky-100 border-2 border-sky-300 overflow-hidden flex-shrink-0">
                         <img
                           src={matchedPatient ? matchedPatient.avatar : INITIAL_PATIENT_USERS[0].avatar}
                           alt="Patient"
@@ -1515,7 +1531,7 @@ export const PharmacyPortal: React.FC = () => {
 
                     <button
                       onClick={() => setActiveNav('referrals')}
-                      className="font-bold text-teal-700 hover:text-teal-900 flex items-center gap-1"
+                      className="font-bold text-sky-700 hover:text-sky-900 flex items-center gap-1"
                     >
                       <span>View Doctor Referral Details</span>
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -1530,7 +1546,7 @@ export const PharmacyPortal: React.FC = () => {
                       <h3 className="text-sm font-bold text-slate-900">Valid &amp; Active Prescriptions</h3>
                       <p className="text-xs text-slate-500">Authorized medical prescriptions available for fulfillment</p>
                     </div>
-                    <span className="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-xl border border-teal-200">
+                    <span className="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-xl border border-sky-200">
                       {currentPrescriptions.length} Prescriptions Found
                     </span>
                   </div>
@@ -1547,7 +1563,7 @@ export const PharmacyPortal: React.FC = () => {
                           key={rx.id}
                           className={`bg-white rounded-3xl p-5 border transition-all space-y-4 shadow-card ${rx.allergyWarning
                               ? 'border-amber-300 ring-1 ring-amber-300'
-                              : 'border-slate-200 hover:border-teal-300'
+                              : 'border-slate-200 hover:border-sky-300'
                             }`}
                         >
                           {/* Header of card */}
@@ -1555,7 +1571,7 @@ export const PharmacyPortal: React.FC = () => {
                             <div className="flex items-start gap-3">
                               <div className={`w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0 border ${rx.allergyWarning
                                   ? 'bg-amber-50 text-amber-700 border-amber-200'
-                                  : 'bg-teal-50 text-teal-700 border-teal-200'
+                                  : 'bg-sky-50 text-sky-700 border-sky-200'
                                 }`}>
                                 <Pill className="w-5 h-5 stroke-[2]" />
                               </div>
@@ -1601,7 +1617,7 @@ export const PharmacyPortal: React.FC = () => {
                             </div>
                             <div>
                               <span className="text-[10px] font-bold text-slate-400 uppercase">Frequency</span>
-                              <p className="font-bold text-teal-700 mt-0.5">{rx.frequency}</p>
+                              <p className="font-bold text-sky-700 mt-0.5">{rx.frequency}</p>
                             </div>
                             <div>
                               <span className="text-[10px] font-bold text-slate-400 uppercase">Route</span>
@@ -1647,7 +1663,7 @@ export const PharmacyPortal: React.FC = () => {
                                     ? 'bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200'
                                     : isCancelled || isExpired
                                       ? 'bg-rose-50 text-rose-400 cursor-not-allowed border border-rose-200'
-                                      : 'bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white shadow-sm hover:shadow-md cursor-pointer'
+                                      : 'bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-700 hover:to-cyan-700 text-white shadow-sm hover:shadow-md cursor-pointer'
                                   }`}
                               >
                                 <Package className="w-3.5 h-3.5" />
@@ -1691,7 +1707,7 @@ export const PharmacyPortal: React.FC = () => {
                       value={historySearchQuery}
                       onChange={(e) => setHistorySearchQuery(e.target.value)}
                       placeholder="Search previous medicine, generic, doctor, or pharmacy..."
-                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500"
+                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500"
                     />
                   </div>
 
@@ -1790,56 +1806,56 @@ export const PharmacyPortal: React.FC = () => {
                 </div>
 
                 {/* Visual Referral Connection Diagram Card */}
-                <div className="bg-gradient-to-r from-indigo-900 via-slate-900 to-teal-900 text-white rounded-3xl p-6 shadow-xl space-y-4">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-teal-300">
+                <div className="bg-white text-slate-900 rounded-3xl p-6 border border-slate-200/80 shadow-card space-y-4">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full inline-block">
                     Centralized Ecosystem Connection
                   </span>
 
                   <div className="flex flex-col md:flex-row items-center justify-between gap-4 py-2">
 
                     {/* Node 1: Doctor / Hospital */}
-                    <div className="flex items-center gap-3 bg-white/10 p-3.5 rounded-2xl border border-white/15 w-full md:w-auto">
-                      <div className="w-10 h-10 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center font-bold">
+                    <div className="flex items-center gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200 w-full md:w-auto">
+                      <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center font-bold">
                         <Stethoscope className="w-5 h-5" />
                       </div>
                       <div>
-                        <span className="text-[10px] text-teal-200 uppercase font-bold block">1. Prescribing Clinician</span>
-                        <h4 className="text-xs font-bold text-white">Dr. Priya Sharma (Cardiology)</h4>
-                        <p className="text-[11px] text-slate-300">Apollo Heart Institute</p>
+                        <span className="text-[10px] text-sky-700 uppercase font-bold block">1. Prescribing Clinician</span>
+                        <h4 className="text-xs font-bold text-slate-900">Dr. Priya Sharma (Cardiology)</h4>
+                        <p className="text-[11px] text-slate-500">Apollo Heart Institute</p>
                       </div>
                     </div>
 
-                    <div className="hidden md:flex flex-col items-center text-teal-400">
+                    <div className="hidden md:flex flex-col items-center text-sky-600">
                       <ArrowRight className="w-5 h-5" />
                       <span className="text-[9px] font-mono mt-0.5">EHR Linked</span>
                     </div>
 
                     {/* Node 2: Patient Prescription */}
-                    <div className="flex items-center gap-3 bg-white/10 p-3.5 rounded-2xl border border-white/15 w-full md:w-auto">
-                      <div className="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center font-bold">
+                    <div className="flex items-center gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200 w-full md:w-auto">
+                      <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center font-bold">
                         <Pill className="w-5 h-5" />
                       </div>
                       <div>
-                        <span className="text-[10px] text-sky-200 uppercase font-bold block">2. Patient Prescription</span>
-                        <h4 className="text-xs font-bold text-white">Arjun Sharma (PAT-101)</h4>
-                        <p className="text-[11px] text-slate-300">Rx-APOLLO-9921 (90-Day Regimen)</p>
+                        <span className="text-[10px] text-sky-700 uppercase font-bold block">2. Patient Prescription</span>
+                        <h4 className="text-xs font-bold text-slate-900">Arjun Sharma (PAT-101)</h4>
+                        <p className="text-[11px] text-slate-500">Rx-APOLLO-9921 (90-Day Regimen)</p>
                       </div>
                     </div>
 
-                    <div className="hidden md:flex flex-col items-center text-teal-400">
+                    <div className="hidden md:flex flex-col items-center text-sky-600">
                       <ArrowRight className="w-5 h-5" />
                       <span className="text-[9px] font-mono mt-0.5">Referral Match</span>
                     </div>
 
                     {/* Node 3: Referred Pharmacy */}
-                    <div className="flex items-center gap-3 bg-teal-500/20 p-3.5 rounded-2xl border border-teal-400/40 w-full md:w-auto ring-1 ring-teal-400">
-                      <div className="w-10 h-10 rounded-xl bg-teal-500 text-white flex items-center justify-center font-bold">
+                    <div className="flex items-center gap-3 bg-sky-50 p-3.5 rounded-2xl border border-sky-200 w-full md:w-auto ring-1 ring-sky-300">
+                      <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold">
                         <Store className="w-5 h-5" />
                       </div>
                       <div>
-                        <span className="text-[10px] text-teal-200 uppercase font-bold block">3. Designated Pharmacy</span>
-                        <h4 className="text-xs font-bold text-white">{selectedPharmacy.name}</h4>
-                        <p className="text-[11px] text-teal-200 font-semibold">Reg ID: DL-PHARM-2020-0491</p>
+                        <span className="text-[10px] text-sky-700 uppercase font-bold block">3. Designated Pharmacy</span>
+                        <h4 className="text-xs font-bold text-slate-900">{selectedPharmacy.name}</h4>
+                        <p className="text-[11px] text-sky-700 font-semibold">Reg ID: DL-PHARM-2020-0491</p>
                       </div>
                     </div>
 
@@ -1867,7 +1883,7 @@ export const PharmacyPortal: React.FC = () => {
                               </span>
 
                               {isForThisPharmacy ? (
-                                <span className="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-teal-600 text-white flex items-center gap-1 shadow-xs">
+                                <span className="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-gradient-to-r from-sky-600 to-cyan-600 text-white flex items-center gap-1 shadow-xs">
                                   <Sparkles className="w-3 h-3 text-amber-300" />
                                   Referred to This Pharmacy
                                 </span>
@@ -1912,7 +1928,7 @@ export const PharmacyPortal: React.FC = () => {
 
                           <div>
                             <span className="text-[10px] font-bold text-slate-400 uppercase block">Linked Prescription ID</span>
-                            <span className="font-extrabold text-teal-700 font-mono">{ref.linkedRxId}</span>
+                            <span className="font-extrabold text-sky-700 font-mono">{ref.linkedRxId}</span>
                           </div>
                         </div>
 
@@ -1937,7 +1953,7 @@ export const PharmacyPortal: React.FC = () => {
                     <h3 className="text-sm font-bold text-slate-900">Pharmacist Dispensing Log &amp; Audit Trail</h3>
                     <p className="text-xs text-slate-500">Official log of all fulfilled prescriptions and batch tracking</p>
                   </div>
-                  <span className="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-xl border border-teal-200">
+                  <span className="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-xl border border-sky-200">
                     {dispensingLogs.length} Transactions Recorded
                   </span>
                 </div>
@@ -1962,10 +1978,10 @@ export const PharmacyPortal: React.FC = () => {
                         {dispensingLogs.map((log) => (
                           <tr key={log.id} className="hover:bg-slate-50/70 transition-colors">
                             <td className="py-3 px-4 font-mono font-bold text-slate-700">{log.id}</td>
-                            <td className="py-3 px-4 font-mono text-teal-700 font-bold">{log.rxId}</td>
+                            <td className="py-3 px-4 font-mono text-sky-700 font-bold">{log.rxId}</td>
                             <td className="py-3 px-4 font-bold text-slate-900">{log.patientName}</td>
                             <td className="py-3 px-4 font-semibold text-slate-800">{log.medicineName}</td>
-                            <td className="py-3 px-4 font-extrabold text-teal-700">{log.quantityDispensed} units</td>
+                            <td className="py-3 px-4 font-extrabold text-sky-700">{log.quantityDispensed} units</td>
                             <td className="py-3 px-4 font-mono text-slate-600">{log.batchNumber}</td>
                             <td className="py-3 px-4 text-slate-600">{log.dispensingDate}</td>
                             <td className="py-3 px-4 text-slate-700">{log.pharmacistName}</td>
@@ -1990,7 +2006,7 @@ export const PharmacyPortal: React.FC = () => {
             {activeNav === 'profile' && (
               <div className="max-w-3xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-card space-y-6">
                 <div className="flex items-center gap-4 pb-4 border-b border-slate-100">
-                  <div className="w-16 h-16 rounded-2xl bg-teal-50 text-teal-700 border border-teal-200 flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-2xl bg-sky-50 text-sky-700 border border-sky-200 flex items-center justify-center">
                     <Store className="w-8 h-8 stroke-[2]" />
                   </div>
                   <div>
@@ -2038,7 +2054,7 @@ export const PharmacyPortal: React.FC = () => {
                 <h3 className="text-sm font-bold text-slate-900">Pharmacy Operational Notifications</h3>
                 <div className="space-y-2">
                   <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <div className="w-8 h-8 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center flex-shrink-0 mt-0.5">
                       <UserCheck className="w-4 h-4" />
                     </div>
                     <div>
@@ -2099,7 +2115,7 @@ export const PharmacyPortal: React.FC = () => {
                     <div key={idx} className="p-3 rounded-2xl bg-slate-50 border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between text-xs gap-2">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">
+                          <span className="font-mono text-[10px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">
                             {item.event}
                           </span>
                           <span className="font-bold text-slate-800">{item.target}</span>
@@ -2114,6 +2130,7 @@ export const PharmacyPortal: React.FC = () => {
             )}
 
           </main>
+          </div>
         </div>
       )}
 
@@ -2127,7 +2144,7 @@ export const PharmacyPortal: React.FC = () => {
             {/* Header / Hospital Letterhead */}
             <div className="flex items-start justify-between pb-4 border-b-2 border-slate-100 flex-shrink-0">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-teal-600 to-sky-600 text-white flex items-center justify-center shadow-md">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-600 to-cyan-600 text-white flex items-center justify-center shadow-md">
                   <Stethoscope className="w-6 h-6" />
                 </div>
                 <div>
@@ -2166,10 +2183,10 @@ export const PharmacyPortal: React.FC = () => {
               <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-3">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                   <div>
-                    <span className="text-base font-extrabold text-teal-800">Rx 1. {viewingRx.medicineName}</span>
+                    <span className="text-base font-extrabold text-sky-800">Rx 1. {viewingRx.medicineName}</span>
                     <span className="text-xs text-slate-500 block">Generic: {viewingRx.genericName}</span>
                   </div>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-teal-50 text-teal-700 border border-teal-200">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200">
                     {viewingRx.dosageForm}
                   </span>
                 </div>
@@ -2181,7 +2198,7 @@ export const PharmacyPortal: React.FC = () => {
                   </div>
                   <div>
                     <span className="text-[10px] text-slate-400 font-bold uppercase block">Frequency</span>
-                    <span className="font-bold text-teal-700">{viewingRx.frequency}</span>
+                    <span className="font-bold text-sky-700">{viewingRx.frequency}</span>
                   </div>
                   <div>
                     <span className="text-[10px] text-slate-400 font-bold uppercase block">Total Quantity</span>
@@ -2236,7 +2253,7 @@ export const PharmacyPortal: React.FC = () => {
                       setViewingRx(null);
                       handleOpenDispenseModal(target);
                     }}
-                    className="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-md cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-md cursor-pointer"
                   >
                     <Package className="w-4 h-4" />
                     <span>Proceed to Dispense</span>
@@ -2258,7 +2275,7 @@ export const PharmacyPortal: React.FC = () => {
 
             <div className="flex items-start justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center border border-teal-200">
+                <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center border border-sky-200">
                   <Package className="w-5 h-5" />
                 </div>
                 <div>
@@ -2277,7 +2294,7 @@ export const PharmacyPortal: React.FC = () => {
               <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
                 <div className="flex justify-between">
                   <span className="font-bold text-slate-900 text-sm">{dispensingModalRx.medicineName}</span>
-                  <span className="font-bold text-teal-700">{dispensingModalRx.strength}</span>
+                  <span className="font-bold text-sky-700">{dispensingModalRx.strength}</span>
                 </div>
                 <p className="text-slate-600">Generic: {dispensingModalRx.genericName}</p>
                 <p className="text-slate-500">
@@ -2303,7 +2320,7 @@ export const PharmacyPortal: React.FC = () => {
                     max={dispensingModalRx.quantityPrescribed - dispensingModalRx.quantityDispensed || dispensingModalRx.quantityPrescribed}
                     value={dispenseQty}
                     onChange={(e) => setDispenseQty(parseInt(e.target.value) || 0)}
-                    className="w-full p-2.5 rounded-xl bg-white border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 font-bold text-slate-900"
+                    className="w-full p-2.5 rounded-xl bg-white border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 font-bold text-slate-900"
                     required
                   />
                 </div>
@@ -2314,7 +2331,7 @@ export const PharmacyPortal: React.FC = () => {
                     type="text"
                     value={dispenseBatch}
                     onChange={(e) => setDispenseBatch(e.target.value)}
-                    className="w-full p-2.5 rounded-xl bg-white border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 font-mono text-slate-900 font-bold"
+                    className="w-full p-2.5 rounded-xl bg-white border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 font-mono text-slate-900 font-bold"
                     required
                   />
                 </div>
@@ -2325,7 +2342,7 @@ export const PharmacyPortal: React.FC = () => {
                 <select
                   value={dispenseStatus}
                   onChange={(e) => setDispenseStatus(e.target.value as any)}
-                  className="w-full p-2.5 rounded-xl bg-white border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 font-bold text-slate-900"
+                  className="w-full p-2.5 rounded-xl bg-white border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 font-bold text-slate-900"
                 >
                   <option value="Dispensed">Dispensed (Full Prescription Complete)</option>
                   <option value="Partially Dispensed">Partially Dispensed (Refill Balance Remaining)</option>
@@ -2339,7 +2356,7 @@ export const PharmacyPortal: React.FC = () => {
                   value={dispenseNote}
                   onChange={(e) => setDispenseNote(e.target.value)}
                   placeholder="e.g. Advised patient to take after meals. Cold-chain storage confirmed."
-                  className="w-full p-2.5 rounded-xl bg-white border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 text-slate-800"
+                  className="w-full p-2.5 rounded-xl bg-white border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 text-slate-800"
                 />
               </div>
 
@@ -2354,7 +2371,7 @@ export const PharmacyPortal: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-bold shadow-md hover:shadow-lg transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-700 hover:to-cyan-700 text-white font-bold shadow-md hover:shadow-lg transition-all flex items-center gap-1.5 cursor-pointer"
                 >
                   <Check className="w-4 h-4 stroke-[3]" />
                   <span>Confirm &amp; Record Dispensing</span>
@@ -2371,7 +2388,7 @@ export const PharmacyPortal: React.FC = () => {
       {showForgotPasswordModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in">
           <div className="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 text-center">
-            <div className="w-12 h-12 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center mx-auto">
               <KeyRound className="w-6 h-6" />
             </div>
             <h3 className="text-sm font-bold text-slate-900">Pharmacy Password Recovery</h3>
@@ -2380,7 +2397,7 @@ export const PharmacyPortal: React.FC = () => {
             </p>
             <button
               onClick={() => setShowForgotPasswordModal(false)}
-              className="w-full py-2.5 rounded-xl bg-teal-600 text-white font-bold text-xs"
+              className="w-full py-2.5 rounded-xl bg-sky-600 text-white font-bold text-xs"
             >
               Back to Login
             </button>

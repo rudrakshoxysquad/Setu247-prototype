@@ -220,7 +220,7 @@ export const ImagingScheduleCalendar: React.FC<ImagingScheduleCalendarProps> = (
       <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
-            <CalendarIcon className="w-6 h-6 text-indigo-600" />
+            <CalendarIcon className="w-6 h-6 text-sky-600" />
             <span>Imaging Schedule & Appointments</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
@@ -234,7 +234,7 @@ export const ImagingScheduleCalendar: React.FC<ImagingScheduleCalendarProps> = (
             <button
               onClick={() => setViewMode('day')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                viewMode === 'day' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                viewMode === 'day' ? 'bg-white text-sky-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Day View
@@ -242,7 +242,7 @@ export const ImagingScheduleCalendar: React.FC<ImagingScheduleCalendarProps> = (
             <button
               onClick={() => setViewMode('week')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                viewMode === 'week' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                viewMode === 'week' ? 'bg-white text-sky-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Week View
@@ -252,7 +252,7 @@ export const ImagingScheduleCalendar: React.FC<ImagingScheduleCalendarProps> = (
           {onNavigateTab && (
             <button
               onClick={() => onNavigateTab('create-order')}
-              className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer"
+              className="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer"
             >
               + New Appointment
             </button>
@@ -322,7 +322,7 @@ export const ImagingScheduleCalendar: React.FC<ImagingScheduleCalendarProps> = (
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="Search patient, ID, or procedure..."
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
           />
         </div>
 
@@ -373,7 +373,7 @@ export const ImagingScheduleCalendar: React.FC<ImagingScheduleCalendarProps> = (
             {onNavigateTab && (
               <button
                 onClick={() => onNavigateTab('create-order')}
-                className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
               >
                 Create Demonstration Order
               </button>
@@ -395,7 +395,7 @@ export const ImagingScheduleCalendar: React.FC<ImagingScheduleCalendarProps> = (
                   ? 'border-emerald-200 bg-slate-50/40'
                   : apt.status === 'cancelled'
                   ? 'border-slate-200 opacity-60 bg-slate-50/60'
-                  : 'border-slate-200 hover:border-indigo-300'
+                  : 'border-slate-200 hover:border-sky-300'
               }`}
             >
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -403,7 +403,7 @@ export const ImagingScheduleCalendar: React.FC<ImagingScheduleCalendarProps> = (
                 <div className="flex items-start gap-4">
                   {/* Time Badge */}
                   <div className="text-center w-24 shrink-0 bg-slate-50 border border-slate-200 p-2 rounded-xl">
-                    <span className="text-xs font-extrabold text-indigo-700 block">
+                    <span className="text-xs font-extrabold text-sky-700 block">
                       {apt.appointmentTime}
                     </span>
                     <span className="text-[10px] text-slate-500 font-medium">
@@ -426,7 +426,7 @@ export const ImagingScheduleCalendar: React.FC<ImagingScheduleCalendarProps> = (
                       <ImagingStatusBadge status={apt.status} />
                     </div>
 
-                    <h4 className="text-sm font-bold text-indigo-950">
+                    <h4 className="text-sm font-bold text-slate-900">
                       {apt.examinationName}
                     </h4>
 
@@ -479,7 +479,7 @@ export const ImagingScheduleCalendar: React.FC<ImagingScheduleCalendarProps> = (
                         setRescheduleDate(apt.appointmentDate);
                         setRescheduleTime(apt.appointmentTime);
                       }}
-                      className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-indigo-50 text-indigo-700 border border-slate-200 hover:border-indigo-300 transition-colors cursor-pointer"
+                      className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-sky-50 text-sky-700 border border-slate-200 hover:border-sky-300 transition-colors cursor-pointer"
                     >
                       <CalendarClock className="w-3.5 h-3.5" />
                       <span>Reschedule</span>
@@ -512,7 +512,7 @@ export const ImagingScheduleCalendar: React.FC<ImagingScheduleCalendarProps> = (
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-xl overflow-hidden p-6 space-y-4">
             <div className="flex items-start justify-between pb-3 border-b border-slate-100">
               <div>
-                <span className="font-mono text-xs text-indigo-600 font-bold">
+                <span className="font-mono text-xs text-sky-600 font-bold">
                   {selectedAptDetails.id} • Order #{selectedAptDetails.orderId}
                 </span>
                 <h3 className="text-lg font-bold text-slate-900">
@@ -599,7 +599,7 @@ export const ImagingScheduleCalendar: React.FC<ImagingScheduleCalendarProps> = (
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden p-6 space-y-4">
             <div className="flex items-start justify-between pb-3 border-b border-slate-100">
               <div>
-                <span className="text-xs font-bold text-indigo-600 uppercase">Reschedule Appointment</span>
+                <span className="text-xs font-bold text-sky-600 uppercase">Reschedule Appointment</span>
                 <h3 className="text-base font-bold text-slate-900">
                   {reschedulingApt.patientName}
                 </h3>
@@ -656,7 +656,7 @@ export const ImagingScheduleCalendar: React.FC<ImagingScheduleCalendarProps> = (
               </button>
               <button
                 onClick={handleConfirmReschedule}
-                className="px-4 py-2 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-xs transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white rounded-xl shadow-xs transition-colors cursor-pointer"
               >
                 Confirm Reschedule
               </button>

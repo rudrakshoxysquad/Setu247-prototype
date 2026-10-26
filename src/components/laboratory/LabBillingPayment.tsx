@@ -350,7 +350,7 @@ export const LabBillingPayment: React.FC = () => {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => window.print()}
-                  className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-purple-600 text-white font-bold text-xs hover:bg-purple-700 cursor-pointer shadow-xs"
+                  className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-xs hover:bg-sky-700 cursor-pointer shadow-xs"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Print Receipt</span>
@@ -386,7 +386,7 @@ export const LabBillingPayment: React.FC = () => {
                   <strong className="text-slate-900 block">{activeInvoice.patientName}</strong>
                   <span className="text-[11px] text-slate-600">{activeInvoice.patientPhone}</span>
                   {activeInvoice.patientAbhaId && (
-                    <span className="text-[10px] text-purple-700 block font-mono">ABHA: {activeInvoice.patientAbhaId}</span>
+                    <span className="text-[10px] text-sky-700 block font-mono">ABHA: {activeInvoice.patientAbhaId}</span>
                   )}
                 </div>
                 <div className="text-right">

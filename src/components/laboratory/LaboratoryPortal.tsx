@@ -106,23 +106,23 @@ export const LaboratoryPortal: React.FC = () => {
     <div className="min-h-[calc(100vh-64px)] bg-slate-100 flex flex-col md:flex-row">
 
       {/* Laboratory Sidebar Navigation - Responsive Horizontal Tabs on Mobile, Vertical Sidebar on Desktop */}
-      <aside className="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200/90 p-3 sm:p-5 flex flex-col justify-between flex-shrink-0">
+      <aside className="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200/90 p-3 sm:p-5 flex flex-col justify-between flex-shrink-0 md:sticky md:top-16 md:h-[calc(100vh-64px)] md:self-start md:overflow-y-auto no-scrollbar">
         <div className="space-y-3 sm:space-y-5">
 
           {/* Active Lab Staff Profile Pill */}
-          <div className="p-2.5 sm:p-3.5 rounded-2xl bg-gradient-to-br from-indigo-50 to-purple-50/70 border border-indigo-100 shadow-2xs">
+          <div className="p-2.5 sm:p-3.5 rounded-2xl bg-sky-50/70 border border-sky-100 shadow-2xs">
             <div className="flex items-center justify-between md:justify-start gap-2.5">
               <div className="flex items-center gap-2.5 min-w-0">
                 <img
                   src={currentUser?.avatar || "https://images.unsplash.com/photo-1594824813583-05452f4ce2fa?auto=format&fit=crop&q=80&w=200"}
                   alt={currentUser?.name || "Lab Staff"}
-                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl object-cover border border-purple-200 shadow-xs flex-shrink-0"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl object-cover border border-sky-200 shadow-xs flex-shrink-0"
                 />
                 <div className="min-w-0">
                   <h3 className="text-xs font-black text-slate-900 truncate">
                     {currentUser?.name || 'Dr. Meenakshi Iyer, MD'}
                   </h3>
-                  <p className="text-[11px] text-purple-700 font-bold truncate">
+                  <p className="text-[11px] text-sky-700 font-bold truncate">
                     {currentUser?.role || 'Chief Pathologist'}
                   </p>
                   <div className="flex items-center gap-1 text-[10px] text-emerald-600 font-bold mt-0.5">
@@ -156,7 +156,7 @@ export const LaboratoryPortal: React.FC = () => {
                   key={item.id}
                   onClick={() => setActiveTab(item.id)}
                   className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all text-left cursor-pointer whitespace-nowrap md:whitespace-normal ${isActive
-                      ? 'bg-purple-600 text-white shadow-xs font-bold'
+                      ? 'bg-sky-600 text-white shadow-xs font-bold'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
                     }`}
                 >
@@ -165,7 +165,7 @@ export const LaboratoryPortal: React.FC = () => {
                     <span>{item.name}</span>
                   </div>
                   {item.id === 'verification' && (
-                    <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ml-1.5 flex-shrink-0 ${isActive ? 'bg-white/20 text-white' : 'bg-purple-100 text-purple-800'
+                    <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ml-1.5 flex-shrink-0 ${isActive ? 'bg-white/20 text-white' : 'bg-sky-100 text-sky-800'
                       }`}>
                       {labService.getDashboardStats().awaitingVerification}
                     </span>

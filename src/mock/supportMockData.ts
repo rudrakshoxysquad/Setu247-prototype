@@ -820,50 +820,5 @@ export const INITIAL_SUPPORT_TICKETS: SupportTicket[] = [
         details: 'Submitted via Equipment Hub Portal'
       }
     ]
-  },
-  {
-    id: 'tick-314',
-    ticketNumber: 'PRAN-TK-8702',
-    userName: 'Super Admin Compliance & Governance',
-    userRole: 'admin',
-    userAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=120',
-    userEmail: 'governance@prancura.in',
-    userPhone: '+91 11 4000 1199',
-    category: 'Billing & Refund',
-    subject: 'Platform 15% commission automated split batch discrepancy',
-    priority: 'High',
-    status: 'In Progress',
-    assignedTo: 'Vikash Sen',
-    assignedAgent: DEMO_SUPPORT_AGENTS[0],
-    createdAt: '2026-10-26 08:00 AM',
-    updatedAt: '2026-10-26 09:30 AM',
-    slaRemainingMinutes: 150,
-    slaTargetMinutes: 240,
-    slaStatus: 'Within SLA',
-    description: 'Automated bank payout reconciliation identified ₹12,450 pending credit settlement from Oct 24 teleconsult batch.',
-    linkedRecord: {
-      type: 'Invoice',
-      id: 'FIN-AUD-2026-104',
-      summary: 'Platform Fee Split Ledger • 38 Consultations'
-    },
-    messages: [
-      {
-        id: 'msg-1401',
-        senderName: 'Vikram Malhotra (Super Admin)',
-        senderRole: 'admin',
-        senderAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=120',
-        message: 'FinOps webhook logged retry failure on batch settlement #104. Please verify Razorpay split transfer status.',
-        timestamp: '2026-10-26 08:00 AM'
-      }
-    ],
-    timeline: [
-      {
-        id: 'tl-1401',
-        action: 'Ticket Created',
-        actor: 'Vikram Malhotra',
-        timestamp: '2026-10-26 08:00 AM',
-        details: 'Submitted via Super Admin Portal'
-      }
-    ]
   }
 ];

@@ -123,7 +123,7 @@ export const EquipmentHubPortal: React.FC = () => {
     <div className="min-h-[calc(100vh-64px)] bg-slate-100 flex flex-col md:flex-row">
 
       {/* LEFT SIDEBAR NAVIGATION - Responsive Horizontal Tabs on Mobile, Vertical Sidebar on Desktop */}
-      <aside className="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200/90 p-3 sm:p-5 flex flex-col justify-between flex-shrink-0">
+      <aside className="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200/90 p-3 sm:p-5 flex flex-col justify-between flex-shrink-0 md:sticky md:top-16 md:h-[calc(100vh-64px)] md:self-start md:overflow-y-auto no-scrollbar">
         <div className="space-y-3 sm:space-y-5">
 
           {/* Active User Profile Pill */}

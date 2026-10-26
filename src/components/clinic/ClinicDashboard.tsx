@@ -102,40 +102,39 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
     <div className="space-y-6">
       
       {/* Top Banner with Active Branch context and Quick Sync Status */}
-      <div className="bg-gradient-to-r from-sky-700 via-sky-600 to-teal-600 rounded-3xl p-5 sm:p-6 text-white shadow-card relative overflow-hidden">
-        <div className="absolute right-0 top-0 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="bg-white rounded-3xl p-5 sm:p-6 text-slate-900 shadow-card border border-slate-200/80 relative overflow-hidden">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white border border-white/20 uppercase tracking-wider">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200 uppercase tracking-wider">
                 Clinic Operations
               </span>
-              <span className="text-xs text-sky-100 flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="text-xs text-slate-500 flex items-center gap-1">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 Live OPD Queue Active
               </span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-black tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900">
               CarePlus Clinic Operations Center
             </h1>
-            <p className="text-xs sm:text-sm text-sky-100 mt-1 max-w-xl">
-              Currently viewing: <strong className="text-white underline">{activeBranchName}</strong>. Real-time patient queues, multi-specialist doctor availability, and electronic clinical billing.
+            <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl">
+              Currently viewing: <strong className="text-slate-900 underline">{activeBranchName}</strong>. Real-time patient queues, multi-specialist doctor availability, and electronic clinical billing.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               onClick={onOpenBookAppointmentModal}
-              className="px-4 py-2.5 rounded-xl bg-white text-sky-700 hover:bg-sky-50 font-bold text-xs shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md shadow-sky-600/20 transition-all flex items-center gap-1.5 cursor-pointer"
             >
-              <PlusCircle className="w-4 h-4 text-sky-600" />
+              <PlusCircle className="w-4 h-4" />
               <span>Book Appointment</span>
             </button>
             <button
               onClick={onOpenRegisterPatientModal}
-              className="px-4 py-2.5 rounded-xl bg-teal-500/30 hover:bg-teal-500/40 text-white font-bold text-xs border border-white/20 transition-all flex items-center gap-1.5 cursor-pointer backdrop-blur-md"
+              className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs border border-slate-200 transition-all flex items-center gap-1.5 cursor-pointer"
             >
-              <Users className="w-4 h-4" />
+              <Users className="w-4 h-4 text-slate-500" />
               <span>Register Patient</span>
             </button>
           </div>
@@ -328,10 +327,10 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
             onClick={onOpenAddDoctorModal}
             className="p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 hover:border-sky-300 transition-all flex flex-col items-center text-center group cursor-pointer"
           >
-            <div className="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center mb-1.5 group-hover:scale-105 transition-transform">
+            <div className="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mb-1.5 group-hover:scale-105 transition-transform">
               <Stethoscope className="w-4 h-4" />
             </div>
-            <span className="text-xs font-bold text-slate-800 group-hover:text-teal-700">Add Doctor</span>
+            <span className="text-xs font-bold text-slate-800 group-hover:text-sky-700">Add Doctor</span>
           </button>
 
           <button
@@ -358,20 +357,20 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
             onClick={onOpenPharmacyReferralModal}
             className="p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 hover:border-sky-300 transition-all flex flex-col items-center text-center group cursor-pointer"
           >
-            <div className="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center mb-1.5 group-hover:scale-105 transition-transform">
+            <div className="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mb-1.5 group-hover:scale-105 transition-transform">
               <Store className="w-4 h-4" />
             </div>
-            <span className="text-xs font-bold text-slate-800 group-hover:text-teal-700">Pharmacy Order</span>
+            <span className="text-xs font-bold text-slate-800 group-hover:text-sky-700">Pharmacy Order</span>
           </button>
 
           <button
             onClick={onOpenLabReferralModal}
             className="p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 hover:border-sky-300 transition-all flex flex-col items-center text-center group cursor-pointer"
           >
-            <div className="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center mb-1.5 group-hover:scale-105 transition-transform">
+            <div className="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mb-1.5 group-hover:scale-105 transition-transform">
               <FlaskConical className="w-4 h-4" />
             </div>
-            <span className="text-xs font-bold text-slate-800 group-hover:text-purple-700">Order Lab Test</span>
+            <span className="text-xs font-bold text-slate-800 group-hover:text-sky-700">Order Lab Test</span>
           </button>
         </div>
       </div>

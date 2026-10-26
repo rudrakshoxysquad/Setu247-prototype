@@ -339,7 +339,7 @@ export const ClinicPortal: React.FC = () => {
     <div className="min-h-[calc(100vh-64px)] bg-slate-100 flex flex-col md:flex-row w-full font-sans">
 
       {/* Clinic Clean Light Hospital Palette Sidebar */}
-      <aside className="w-full md:w-72 md:min-w-[280px] md:max-w-[280px] bg-white text-slate-700 p-3 sm:p-5 flex flex-col justify-between flex-shrink-0 border-b md:border-b-0 md:border-r border-slate-200/90 shadow-sm md:sticky md:top-16 md:h-[calc(100vh-64px)] md:overflow-y-auto">
+      <aside className="w-full md:w-72 md:min-w-[280px] md:max-w-[280px] bg-white text-slate-700 p-3 sm:p-5 flex flex-col justify-between flex-shrink-0 border-b md:border-b-0 md:border-r border-slate-200/90 shadow-sm md:sticky md:top-16 md:h-[calc(100vh-64px)] md:self-start md:overflow-y-auto no-scrollbar">
         <div className="space-y-3 sm:space-y-5">
 
           {/* Clinic Brand & User Info Pill */}

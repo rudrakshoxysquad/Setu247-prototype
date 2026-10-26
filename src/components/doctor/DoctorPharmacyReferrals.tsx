@@ -105,44 +105,42 @@ export const DoctorPharmacyReferrals: React.FC = () => {
     <div className="space-y-6 pb-12">
       
       {/* Top Banner: Doctor Points Wallet & Overview */}
-      <div className="bg-gradient-to-r from-slate-900 via-sky-950 to-teal-950 text-white rounded-3xl p-6 shadow-xl border border-slate-800 relative overflow-hidden">
-        <div className="absolute -right-8 -bottom-8 w-48 h-48 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
-        
+      <div className="bg-white text-slate-900 rounded-3xl p-6 shadow-card border border-slate-200/80 relative overflow-hidden">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="p-1.5 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-400/30">
+              <span className="p-1.5 rounded-xl bg-sky-50 text-sky-700 border border-sky-200">
                 <Building2 className="w-4 h-4" />
               </span>
-              <span className="text-xs font-bold uppercase tracking-wider text-sky-300">
-                Doctor-Pharmacy Referral & Rewards Program
+              <span className="text-xs font-bold uppercase tracking-wider text-sky-700">
+                Doctor-Pharmacy Referral &amp; Rewards Program
               </span>
             </div>
-            <h1 className="text-2xl font-extrabold text-white tracking-tight">
-              Refer Partner Pharmacies & Earn Doctor Points
+            <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+              Refer Partner Pharmacies &amp; Earn Doctor Points
             </h1>
-            <p className="text-xs text-slate-300 max-w-xl leading-relaxed">
+            <p className="text-xs text-slate-500 max-w-xl leading-relaxed">
               Route digital prescriptions to accredited pharmacies for rapid patient delivery. Earn <strong>+150 to +200 Points</strong> per fulfilled prescription and <strong>+500 Points</strong> for onboarding new local chemists!
             </p>
           </div>
 
           {/* Points Wallet Card */}
-          <div className="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-2xl flex flex-col items-center md:items-end justify-center min-w-[200px]">
-            <span className="text-[11px] font-bold text-sky-200 uppercase tracking-wider">
+          <div className="bg-sky-50 border border-sky-100 p-4 rounded-2xl flex flex-col items-center md:items-end justify-center min-w-[200px]">
+            <span className="text-[11px] font-bold text-sky-800 uppercase tracking-wider">
               Doctor Reward Balance
             </span>
             <div className="flex items-baseline gap-1.5 mt-1">
-              <span className="text-3xl font-black text-white">{doctorRewardPoints.toLocaleString()}</span>
-              <span className="text-sm font-bold text-amber-400">pts</span>
+              <span className="text-3xl font-black text-slate-900">{doctorRewardPoints.toLocaleString()}</span>
+              <span className="text-sm font-bold text-amber-600">pts</span>
             </div>
-            <span className="text-[10px] text-emerald-300 font-semibold mt-0.5">
+            <span className="text-[10px] text-emerald-700 font-semibold mt-0.5">
               ≈ ₹{doctorRewardPoints.toLocaleString()} Payout Value / 48 CME Credits
             </span>
             
             <div className="flex items-center gap-2 mt-3 w-full">
               <button
                 onClick={() => setShowRedeemModal(true)}
-                className="flex-1 py-1.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1"
+                className="flex-1 py-1.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-xs transition-all cursor-pointer flex items-center justify-center gap-1"
               >
                 <Award className="w-3.5 h-3.5" />
                 <span>Redeem Points</span>
@@ -152,17 +150,17 @@ export const DoctorPharmacyReferrals: React.FC = () => {
         </div>
 
         {/* Doctor Referral Code & Invite Bar */}
-        <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+        <div className="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2">
-            <span className="text-slate-400">Your Pharmacy Partner Code:</span>
-            <div className="flex items-center gap-1.5 bg-black/40 px-3 py-1 rounded-xl border border-white/20 font-mono font-bold text-amber-300">
+            <span className="text-slate-500">Your Pharmacy Partner Code:</span>
+            <div className="flex items-center gap-1.5 bg-slate-100 px-3 py-1 rounded-xl border border-slate-200 font-mono font-bold text-sky-700">
               <span>{doctorReferralCode}</span>
               <button 
                 onClick={handleCopyCode} 
-                className="hover:text-white cursor-pointer ml-1 p-0.5" 
+                className="hover:text-sky-900 cursor-pointer ml-1 p-0.5 text-slate-500" 
                 title="Copy code"
               >
-                {copiedCode ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                {copiedCode ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
               </button>
             </div>
           </div>
@@ -170,14 +168,14 @@ export const DoctorPharmacyReferrals: React.FC = () => {
           <div className="flex items-center gap-2">
             <button
               onClick={handleShareWhatsApp}
-              className="py-1.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+              className="py-1.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
             >
               <Share2 className="w-3.5 h-3.5" />
               <span>Invite via WhatsApp</span>
             </button>
             <button
               onClick={() => setShowOnboardModal(true)}
-              className="py-1.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+              className="py-1.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Onboard New Chemist (+500 pts)</span>

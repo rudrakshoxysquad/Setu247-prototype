@@ -21,13 +21,12 @@ export type RequesterRole =
   | 'ambulance' 
   | 'paramedic' 
   | 'bloodbank' 
-  | 'equipment' 
-  | 'admin';
+  | 'equipment';
 
 export interface SupportMessage {
   id: string;
   senderName: string;
-  senderRole: RequesterRole | 'agent';
+  senderRole: RequesterRole | 'agent' | 'admin';
   senderAvatar?: string;
   message: string;
   timestamp: string;

@@ -114,7 +114,7 @@ export const LabPathologistVerification: React.FC<LabPathologistVerificationProp
       <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-purple-100 text-purple-800">
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-sky-100 text-sky-800">
               Post-Analytical Clinical Governance
             </span>
             <span className="text-xs text-slate-400 font-semibold">• Consultant Pathologist Digital Sign-Off</span>
@@ -129,7 +129,7 @@ export const LabPathologistVerification: React.FC<LabPathologistVerificationProp
 
         <div className="flex items-center gap-2">
           <span className="text-xs font-bold text-slate-500">Queue:</span>
-          <span className="px-2.5 py-1 rounded-full text-xs font-black bg-purple-50 text-purple-700 border border-purple-200">
+          <span className="px-2.5 py-1 rounded-full text-xs font-black bg-sky-50 text-sky-700 border border-sky-200">
             {queue.length} Pending Approval
           </span>
         </div>
@@ -172,7 +172,7 @@ export const LabPathologistVerification: React.FC<LabPathologistVerificationProp
                     onClick={() => setSelectedOrderId(order.id)}
                     className={`p-4 rounded-2xl border transition-all cursor-pointer ${
                       isSelected
-                        ? 'bg-purple-50/70 border-purple-500 shadow-sm ring-1 ring-purple-500'
+                        ? 'bg-sky-50/70 border-sky-500 shadow-sm ring-1 ring-sky-500'
                         : isStat
                         ? 'bg-rose-50/40 border-rose-200 hover:border-rose-300'
                         : 'bg-white border-slate-200 hover:border-slate-300 shadow-subtle'
@@ -214,7 +214,7 @@ export const LabPathologistVerification: React.FC<LabPathologistVerificationProp
               <div className="flex items-start justify-between pb-4 border-b border-slate-100 gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-black text-sm text-purple-900 bg-purple-50 px-2 py-0.5 rounded-lg border border-purple-200">
+                    <span className="font-mono font-black text-sm text-sky-900 bg-sky-50 px-2 py-0.5 rounded-lg border border-sky-200">
                       {activeOrder.barcode}
                     </span>
                     <PriorityTag priority={activeOrder.priority} size="sm" />
@@ -237,7 +237,7 @@ export const LabPathologistVerification: React.FC<LabPathologistVerificationProp
               {/* Clinical Indication Quote */}
               {activeOrder.clinicalNotes && (
                 <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-700 italic flex items-start gap-2">
-                  <Stethoscope className="w-4 h-4 text-purple-600 flex-shrink-0 mt-0.5" />
+                  <Stethoscope className="w-4 h-4 text-sky-600 flex-shrink-0 mt-0.5" />
                   <span>Treating Doctor Notes: &ldquo;{activeOrder.clinicalNotes}&rdquo;</span>
                 </div>
               )}
@@ -336,7 +336,7 @@ export const LabPathologistVerification: React.FC<LabPathologistVerificationProp
                   onChange={(e) => setRemarks(e.target.value)}
                   rows={2}
                   placeholder="Enter authorized diagnostic interpretation, clinical advice, or repeat recommendation..."
-                  className="w-full p-3 text-xs bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500"
+                  className="w-full p-3 text-xs bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
                 />
               </div>
 
@@ -354,7 +354,7 @@ export const LabPathologistVerification: React.FC<LabPathologistVerificationProp
                 <button
                   type="button"
                   onClick={() => setIsReleaseModalOpen(true)}
-                  className="px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-md shadow-purple-600/20 transition-all cursor-pointer flex items-center gap-2"
+                  className="px-6 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-md shadow-sky-600/20 transition-all cursor-pointer flex items-center gap-2"
                 >
                   <FileCheck2 className="w-4 h-4" />
                   <span>Authorize & Sign Final Release</span>
@@ -382,7 +382,7 @@ export const LabPathologistVerification: React.FC<LabPathologistVerificationProp
           confirmText="Affix Electronic Signature & Release"
           variant="primary"
         >
-          <div className="p-3 bg-purple-50 rounded-2xl border border-purple-200 text-xs space-y-1 text-purple-900">
+          <div className="p-3 bg-sky-50 rounded-2xl border border-sky-200 text-xs space-y-1 text-sky-900">
             <div>Sign-Off Authority: <strong>Dr. Meenakshi Iyer, MD (Pathology)</strong></div>
             <div>License: <span className="font-mono">MCI-PATH-2008-3921</span></div>
             <div>NABL Laboratory: <strong>Prancura Central NABL Diagnostic Facility</strong></div>

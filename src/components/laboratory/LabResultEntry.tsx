@@ -204,7 +204,7 @@ export const LabResultEntry: React.FC<LabResultEntryProps> = ({
             <strong className="text-sm font-black text-slate-900 block mt-0.5">{activeOrder.patientName}</strong>
             <span className="text-slate-600 block">{activeOrder.patientAge}y • {activeOrder.patientGender} • {activeOrder.patientPhone}</span>
             {activeOrder.patientAbhaId && (
-              <span className="text-[10px] text-purple-700 font-mono block mt-1">ABHA: {activeOrder.patientAbhaId}</span>
+              <span className="text-[10px] text-sky-700 font-mono block mt-1">ABHA: {activeOrder.patientAbhaId}</span>
             )}
           </div>
 
@@ -290,7 +290,7 @@ export const LabResultEntry: React.FC<LabResultEntryProps> = ({
                             ? 'border-amber-400 bg-amber-50 text-amber-900 focus:ring-amber-500/30'
                             : res.flag === 'LOW'
                             ? 'border-sky-400 bg-sky-50 text-sky-900 focus:ring-sky-500/30'
-                            : 'border-slate-300 bg-white focus:ring-purple-500/20 focus:border-purple-500'
+                            : 'border-slate-300 bg-white focus:ring-sky-500/20 focus:border-sky-500'
                         }`}
                       />
                     </div>
@@ -357,7 +357,7 @@ export const LabResultEntry: React.FC<LabResultEntryProps> = ({
           {/* File Attachment */}
           <div className="flex items-center gap-3">
             <label className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 text-xs font-bold transition-colors cursor-pointer shadow-2xs">
-              <Upload className="w-3.5 h-3.5 text-purple-600" />
+              <Upload className="w-3.5 h-3.5 text-sky-600" />
               <span>Attach Raw Analyzer File / Scanned PDF</span>
               <input type="file" onChange={handleFileUpload} className="hidden" />
             </label>
@@ -365,11 +365,11 @@ export const LabResultEntry: React.FC<LabResultEntryProps> = ({
             {uploadedFiles.map((file) => (
               <span
                 key={file.id}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-purple-50 text-purple-800 text-[11px] font-semibold border border-purple-200"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 text-[11px] font-semibold border border-sky-200"
               >
                 <Paperclip className="w-3 h-3" />
                 <span>{file.name}</span>
-                <span className="text-[10px] text-purple-600">({file.size})</span>
+                <span className="text-[10px] text-sky-600">({file.size})</span>
               </span>
             ))}
           </div>
@@ -388,7 +388,7 @@ export const LabResultEntry: React.FC<LabResultEntryProps> = ({
             <button
               type="button"
               onClick={handleSubmitForVerification}
-              className="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-md shadow-purple-600/20 transition-all cursor-pointer flex items-center gap-2"
+              className="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-md shadow-sky-600/20 transition-all cursor-pointer flex items-center gap-2"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Submit for Pathologist Approval</span>

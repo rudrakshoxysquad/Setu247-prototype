@@ -133,7 +133,7 @@ export const ImagingDoctorReferrals: React.FC<ImagingDoctorReferralsProps> = ({
       <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
-            <Stethoscope className="w-6 h-6 text-indigo-600" />
+            <Stethoscope className="w-6 h-6 text-sky-600" />
             <span>Doctor Referral & Physician Liaison Management</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
@@ -143,7 +143,7 @@ export const ImagingDoctorReferrals: React.FC<ImagingDoctorReferralsProps> = ({
 
         <button
           onClick={() => setIsNewReferralOpen(true)}
-          className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white text-xs sm:text-sm font-bold rounded-xl shadow-md shadow-indigo-600/20 transition-all cursor-pointer self-start sm:self-auto"
+          className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-indigo-500 hover:to-sky-500 text-white text-xs sm:text-sm font-bold rounded-xl shadow-md shadow-sky-600/20 transition-all cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>New Doctor Prescription Intake</span>
@@ -155,7 +155,7 @@ export const ImagingDoctorReferrals: React.FC<ImagingDoctorReferralsProps> = ({
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
           <span className="text-xs font-semibold text-slate-500 block mb-1">Active Referrals Intake</span>
           <div className="text-xl sm:text-2xl font-black text-slate-900">{referrals.length}</div>
-          <p className="text-[11px] text-indigo-600 font-bold mt-1">Hospital & Clinic Prescriptions</p>
+          <p className="text-[11px] text-sky-600 font-bold mt-1">Hospital & Clinic Prescriptions</p>
         </div>
 
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
@@ -166,7 +166,7 @@ export const ImagingDoctorReferrals: React.FC<ImagingDoctorReferralsProps> = ({
 
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
           <span className="text-xs font-semibold text-slate-500 block mb-1">Total Incentive Credits</span>
-          <div className="text-xl sm:text-2xl font-black text-indigo-700">
+          <div className="text-xl sm:text-2xl font-black text-sky-700">
             ₹{totalIncentive.toLocaleString('en-IN')}
           </div>
           <p className="text-[11px] text-slate-500 mt-1">({totalPoints} PRAN Reward Points)</p>
@@ -190,7 +190,7 @@ export const ImagingDoctorReferrals: React.FC<ImagingDoctorReferralsProps> = ({
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="Search doctor, hospital, patient, or referral code..."
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
           />
         </div>
 
@@ -256,7 +256,7 @@ export const ImagingDoctorReferrals: React.FC<ImagingDoctorReferralsProps> = ({
                     </td>
 
                     <td className="py-3 px-4">
-                      <div className="font-bold text-indigo-950">{ref.doctorName}</div>
+                      <div className="font-bold text-slate-900">{ref.doctorName}</div>
                       <div className="text-[11px] text-slate-500 font-medium">{ref.doctorSpecialty}</div>
                       <div className="text-[10px] text-slate-400 truncate max-w-xs">{ref.hospitalOrClinic}</div>
                     </td>
@@ -292,7 +292,7 @@ export const ImagingDoctorReferrals: React.FC<ImagingDoctorReferralsProps> = ({
 
                     <td className="py-3 px-4">
                       <div className="font-black text-slate-900 text-sm">₹{ref.commissionAmount}</div>
-                      <div className="text-[10px] text-indigo-600 font-semibold">{ref.rewardPoints} pts</div>
+                      <div className="text-[10px] text-sky-600 font-semibold">{ref.rewardPoints} pts</div>
                       {ref.payoutSettled ? (
                         <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">
                           Settled {ref.payoutDate}
@@ -317,7 +317,7 @@ export const ImagingDoctorReferrals: React.FC<ImagingDoctorReferralsProps> = ({
                         {onNavigateToOrder && (
                           <button
                             onClick={() => onNavigateToOrder(ref)}
-                            className="px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 rounded-lg transition-colors cursor-pointer flex items-center gap-0.5"
+                            className="px-2.5 py-1 text-xs font-semibold text-sky-700 hover:bg-sky-50 border border-slate-200 hover:border-sky-300 rounded-lg transition-colors cursor-pointer flex items-center gap-0.5"
                           >
                             <span>Book</span>
                             <ArrowRight className="w-3 h-3" />
@@ -339,7 +339,7 @@ export const ImagingDoctorReferrals: React.FC<ImagingDoctorReferralsProps> = ({
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden p-6 space-y-4">
             <div className="flex items-start justify-between pb-3 border-b border-slate-100">
               <div>
-                <span className="text-xs font-bold text-indigo-600 uppercase">Referral Prescription Intake</span>
+                <span className="text-xs font-bold text-sky-600 uppercase">Referral Prescription Intake</span>
                 <h3 className="text-base font-bold text-slate-900">
                   Register Physician Imaging Referral
                 </h3>
@@ -452,7 +452,7 @@ export const ImagingDoctorReferrals: React.FC<ImagingDoctorReferralsProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-xs transition-colors cursor-pointer"
+                  className="px-4 py-2 text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white rounded-xl shadow-xs transition-colors cursor-pointer"
                 >
                   Log Referral
                 </button>

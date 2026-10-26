@@ -74,7 +74,6 @@ type SupportSectionId =
   | 'paramedic'
   | 'bloodbank'
   | 'equipment'
-  | 'admin'
   | 'sla-policy'
   | 'knowledge-base';
 
@@ -207,16 +206,6 @@ const INTERFACE_SECTIONS: InterfaceSectionConfig[] = [
     scopeSummary: 'Hospital equipment uptime guarantees, preventative maintenance logs, lease tariff billing.',
     defaultRole: 'equipment',
     badgeCountRole: 'equipment'
-  },
-  {
-    id: 'admin',
-    name: 'Super Admin & Governance Operations',
-    shortLabel: 'Super Admin',
-    icon: ShieldAlert,
-    description: 'Payment gateway reconciliation, 15% platform commission audits, doctor licensing & system logs',
-    scopeSummary: 'Ecosystem governance disputes, automated payout webhooks, platform configuration audit trail.',
-    defaultRole: 'admin',
-    badgeCountRole: 'admin'
   },
   {
     id: 'sla-policy',
@@ -551,7 +540,7 @@ export const DedicatedSupportPortal: React.FC = () => {
       {/* ======================================================== */}
       {/* SIDEBAR NAVIGATION - MATCHING DOCTOR PORTAL PALETTE & UI */}
       {/* ======================================================== */}
-      <aside className="w-full md:w-72 md:min-w-[280px] md:max-w-[290px] bg-white border-b md:border-b-0 md:border-r border-slate-200/90 p-3 sm:p-5 flex flex-col justify-between flex-shrink-0 md:sticky md:top-16 md:h-[calc(100vh-64px)] md:overflow-y-auto">
+      <aside className="w-full md:w-72 md:min-w-[280px] md:max-w-[290px] bg-white border-b md:border-b-0 md:border-r border-slate-200/90 p-3 sm:p-5 flex flex-col justify-between flex-shrink-0 md:sticky md:top-16 md:h-[calc(100vh-64px)] md:self-start md:overflow-y-auto no-scrollbar">
         <div className="space-y-3 sm:space-y-5">
 
           {/* Dedicated Support Officer Card (Matches Doctor Info Card) */}
@@ -1411,7 +1400,6 @@ export const DedicatedSupportPortal: React.FC = () => {
                   <option value="paramedic">Paramedic Mobile ALS Unit</option>
                   <option value="bloodbank">Blood Bank Transfusion Center</option>
                   <option value="equipment">Biomedical Equipment Hub</option>
-                  <option value="admin">Super Admin &amp; Governance</option>
                 </select>
               </div>
 

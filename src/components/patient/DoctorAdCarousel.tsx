@@ -106,35 +106,31 @@ export const DoctorAdCarousel: React.FC = () => {
 
   return (
     <div 
-      className="relative rounded-3xl overflow-hidden shadow-lg border border-slate-700/40 select-none group"
+      className="relative rounded-3xl overflow-hidden shadow-card border border-slate-200/80 bg-white select-none group"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       id="doctor-ad-carousel"
     >
-      {/* Background with dynamic gradient */}
-      <div className={`bg-gradient-to-r ${gradientBg} p-3.5 sm:p-5 text-white transition-all duration-500 relative flex flex-col justify-between`}>
+      {/* Background white card */}
+      <div className="bg-white p-3.5 sm:p-5 text-slate-900 transition-all duration-500 relative flex flex-col justify-between">
         
-        {/* Glow ambient decoration */}
-        <div className="absolute -right-6 -bottom-6 w-36 h-36 bg-sky-500/15 rounded-full blur-2xl pointer-events-none" />
-        <div className="absolute top-0 right-1/4 w-28 h-28 bg-emerald-500/10 rounded-full blur-xl pointer-events-none" />
-
         {/* Top bar: Sponsored Ad Badge & Rating */}
         <div className="flex items-center justify-between gap-2 relative z-10 mb-2.5">
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider bg-white/10 text-white border border-white/20 flex items-center gap-1">
-              <Sparkles className="w-2.5 h-2.5 text-amber-300" />
+            <span className="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider bg-sky-50 text-sky-700 border border-sky-200 flex items-center gap-1">
+              <Sparkles className="w-2.5 h-2.5 text-sky-600" />
               Doctor Ad
             </span>
-            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${badgeColor} truncate max-w-[170px] sm:max-w-none`}>
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-50 text-slate-700 border border-slate-200 truncate max-w-[170px] sm:max-w-none">
               {promoTag}
             </span>
           </div>
 
           {/* Rating Pill */}
-          <div className="flex items-center gap-1 px-2 py-0.5 rounded-xl bg-black/40 backdrop-blur-md border border-white/10 flex-shrink-0">
-            <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-            <span className="text-xs font-black text-amber-300">{doctor.rating}</span>
-            <span className="text-[10px] text-slate-300 font-medium">({doctor.reviewCount})</span>
+          <div className="flex items-center gap-1 px-2 py-0.5 rounded-xl bg-amber-50 border border-amber-200 flex-shrink-0">
+            <Star className="w-3 h-3 fill-amber-500 text-amber-500" />
+            <span className="text-xs font-black text-amber-900">{doctor.rating}</span>
+            <span className="text-[10px] text-amber-700 font-medium">({doctor.reviewCount})</span>
           </div>
         </div>
 
@@ -150,9 +146,9 @@ export const DoctorAdCarousel: React.FC = () => {
                 // Fallback to high quality medical portrait if URL fails
                 (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=400';
               }}
-              className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border-2 border-white/80 shadow-md ring-2 ring-sky-400/40"
+              className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border-2 border-sky-100 shadow-sm ring-2 ring-sky-200/50"
             />
-            <span className="absolute -bottom-1 -right-1 w-4.5 h-4.5 rounded-full bg-emerald-500 border-2 border-slate-900 flex items-center justify-center text-white" title="NMC Verified Medical Practitioner">
+            <span className="absolute -bottom-1 -right-1 w-4.5 h-4.5 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-white" title="NMC Verified Medical Practitioner">
               <ShieldCheck className="w-2.5 h-2.5" />
             </span>
           </div>
@@ -160,24 +156,24 @@ export const DoctorAdCarousel: React.FC = () => {
           {/* Doctor Info & Ad Text */}
           <div className="flex-1 min-w-0 pr-1">
             <div className="flex items-center gap-1.5">
-              <h3 className="text-xs sm:text-sm font-black text-white truncate">
+              <h3 className="text-xs sm:text-sm font-black text-slate-900 truncate">
                 {doctor.name}
               </h3>
-              <span className={`text-[10px] font-bold ${accentColor} truncate hidden sm:inline`}>
+              <span className="text-[10px] font-bold text-sky-700 truncate hidden sm:inline">
                 • {doctor.specialty}
               </span>
             </div>
 
-            <p className="text-[11px] font-semibold text-slate-200 mt-0.5 line-clamp-1">
+            <p className="text-[11px] font-semibold text-slate-600 mt-0.5 line-clamp-1">
               {headline}
             </p>
 
-            <div className="flex items-center gap-2 text-[10px] text-slate-300 mt-0.5">
-              <span className="truncate max-w-[120px] sm:max-w-[180px] text-slate-300">
+            <div className="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
+              <span className="truncate max-w-[120px] sm:max-w-[180px] text-slate-500">
                 {doctor.hospitalAffiliation}
               </span>
-              <span className="text-slate-400">•</span>
-              <span className="font-semibold text-emerald-300">
+              <span className="text-slate-300">•</span>
+              <span className="font-semibold text-emerald-700">
                 ₹{doctor.consultationFee}
               </span>
             </div>
@@ -186,7 +182,7 @@ export const DoctorAdCarousel: React.FC = () => {
           {/* Action CTA Button */}
           <button
             onClick={() => handleSelectDoctor(doctor)}
-            className="flex-shrink-0 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-gradient-to-r from-sky-500 to-teal-500 hover:from-sky-400 hover:to-teal-400 text-white text-[11px] font-bold shadow-md hover:shadow-lg transition-all flex items-center gap-1 cursor-pointer transform hover:scale-105 active:scale-95"
+            className="flex-shrink-0 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold shadow-xs hover:shadow-sm transition-all flex items-center gap-1 cursor-pointer transform hover:scale-105 active:scale-95"
             title={`Book consult with ${doctor.name}`}
           >
             <span>Book</span>
@@ -195,7 +191,7 @@ export const DoctorAdCarousel: React.FC = () => {
         </div>
 
         {/* Bottom Pagination & Arrow Controls */}
-        <div className="flex items-center justify-between pt-2 mt-2 border-t border-white/10 relative z-10 text-[10px] text-slate-300">
+        <div className="flex items-center justify-between pt-2.5 mt-2.5 border-t border-slate-100 relative z-10 text-[10px] text-slate-500">
           
           {/* Slide Indicator Dots */}
           <div className="flex items-center gap-1.5">
@@ -205,8 +201,8 @@ export const DoctorAdCarousel: React.FC = () => {
                 onClick={() => setCurrentSlide(idx)}
                 className={`transition-all rounded-full cursor-pointer ${
                   currentSlide === idx
-                    ? 'w-5 h-1.5 bg-amber-400 shadow-xs'
-                    : 'w-1.5 h-1.5 bg-white/30 hover:bg-white/60'
+                    ? 'w-5 h-1.5 bg-sky-600 shadow-xs'
+                    : 'w-1.5 h-1.5 bg-slate-200 hover:bg-slate-300'
                 }`}
                 aria-label={`Go to slide ${idx + 1}`}
               />
@@ -221,7 +217,7 @@ export const DoctorAdCarousel: React.FC = () => {
             <button
               onClick={goToPrev}
               id="doctor-ad-prev-btn"
-              className="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+              className="p-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 transition-colors cursor-pointer"
               aria-label="Previous Doctor"
             >
               <ChevronLeft className="w-3 h-3" />
@@ -229,7 +225,7 @@ export const DoctorAdCarousel: React.FC = () => {
             <button
               onClick={goToNext}
               id="doctor-ad-next-btn"
-              className="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+              className="p-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 transition-colors cursor-pointer"
               aria-label="Next Doctor"
             >
               <ChevronRight className="w-3 h-3" />

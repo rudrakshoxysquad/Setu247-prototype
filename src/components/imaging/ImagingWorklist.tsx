@@ -100,7 +100,7 @@ export const ImagingWorklist: React.FC<ImagingWorklistProps> = ({
       <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
-            <FileText className="w-6 h-6 text-indigo-600" />
+            <FileText className="w-6 h-6 text-sky-600" />
             <span>Diagnostic Imaging Worklist & Reports</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
@@ -111,7 +111,7 @@ export const ImagingWorklist: React.FC<ImagingWorklistProps> = ({
         {onNavigateTab && (
           <button
             onClick={() => onNavigateTab('create-order')}
-            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl shadow-xs transition-colors cursor-pointer self-start sm:self-auto"
+            className="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold rounded-xl shadow-xs transition-colors cursor-pointer self-start sm:self-auto"
           >
             + Create Imaging Order
           </button>
@@ -127,7 +127,7 @@ export const ImagingWorklist: React.FC<ImagingWorklistProps> = ({
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="Search order ID, patient name, doctor, or exam..."
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
           />
         </div>
 
@@ -200,7 +200,7 @@ export const ImagingWorklist: React.FC<ImagingWorklistProps> = ({
                       <div className="text-[11px] text-slate-500">{order.patientAge}y, {order.patientGender}</div>
                     </td>
                     <td className="py-3 px-4">
-                      <div className="font-bold text-indigo-950">{order.examinationName}</div>
+                      <div className="font-bold text-slate-900">{order.examinationName}</div>
                       <div className="text-[11px] text-slate-500 truncate max-w-xs">{order.clinicalIndication}</div>
                     </td>
                     <td className="py-3 px-4">
@@ -243,7 +243,7 @@ export const ImagingWorklist: React.FC<ImagingWorklistProps> = ({
                         {/* View Report / Details */}
                         <button
                           onClick={() => setActiveReportOrder(order)}
-                          className="px-2.5 py-1 text-xs font-semibold text-slate-700 hover:text-indigo-600 bg-white border border-slate-200 hover:border-indigo-300 rounded-lg transition-colors cursor-pointer"
+                          className="px-2.5 py-1 text-xs font-semibold text-slate-700 hover:text-sky-600 bg-white border border-slate-200 hover:border-sky-300 rounded-lg transition-colors cursor-pointer"
                         >
                           {order.status === 'completed' ? 'View Report' : 'Order Details'}
                         </button>
@@ -262,26 +262,26 @@ export const ImagingWorklist: React.FC<ImagingWorklistProps> = ({
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200">
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl overflow-hidden max-h-[92vh] flex flex-col">
             {/* Header */}
-            <div className="p-5 bg-gradient-to-r from-slate-900 to-indigo-950 text-white flex items-start justify-between">
+            <div className="p-5 bg-white border-b border-slate-200 text-slate-900 flex items-start justify-between">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="font-mono text-xs font-bold bg-white/10 px-2 py-0.5 rounded text-white/90">
+                  <span className="font-mono text-xs font-bold bg-slate-100 border border-slate-200 px-2 py-0.5 rounded text-slate-700">
                     {activeReportOrder.id}
                   </span>
                   <ModalityBadge modality={activeReportOrder.modality} />
                   <ImagingStatusBadge status={activeReportOrder.status} />
                 </div>
-                <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+                <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
                   {activeReportOrder.examinationName}
                 </h2>
-                <p className="text-xs text-indigo-200">
+                <p className="text-xs text-slate-500">
                   Patient: {activeReportOrder.patientName} ({activeReportOrder.patientAge}y, {activeReportOrder.patientGender}) • Ref: {activeReportOrder.referringDoctorName}
                 </p>
               </div>
 
               <button
                 onClick={() => setActiveReportOrder(null)}
-                className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -340,7 +340,7 @@ export const ImagingWorklist: React.FC<ImagingWorklistProps> = ({
                       <ul className="space-y-1 bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
                         {activeReportOrder.keyFindings.map((kf, idx) => (
                           <li key={idx} className="flex items-start gap-2 text-slate-800">
-                            <span className="font-bold text-indigo-600">•</span>
+                            <span className="font-bold text-sky-600">•</span>
                             <span>{kf}</span>
                           </li>
                         ))}
@@ -370,7 +370,7 @@ export const ImagingWorklist: React.FC<ImagingWorklistProps> = ({
             {/* Footer */}
             <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
               <span className="text-[11px] text-slate-500 font-mono flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-indigo-600" />
+                <ShieldCheck className="w-3.5 h-3.5 text-sky-600" />
                 DICOM 3.0 / HL7 Compliant
               </span>
               <button

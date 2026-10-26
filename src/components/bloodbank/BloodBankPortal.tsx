@@ -1351,7 +1351,7 @@ export const BloodBankPortal: React.FC = () => {
           {/* ====================================================== */}
           {/* SIDEBAR NAVIGATION */}
           {/* ====================================================== */}
-          <aside className={`w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200 flex flex-col transition-all duration-300 ${sidebarCollapsed ? 'md:w-16' : 'md:w-64'
+          <aside className={`w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200 flex flex-col transition-all duration-300 md:sticky md:top-16 md:h-[calc(100vh-64px)] md:self-start md:overflow-y-auto no-scrollbar ${sidebarCollapsed ? 'md:w-16' : 'md:w-64'
             }`}>
             {/* Blood Bank Identity Header */}
             <div className="p-3 sm:p-4 border-b border-slate-200 flex items-center justify-between">

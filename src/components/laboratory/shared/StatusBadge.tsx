@@ -47,7 +47,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'md' })
     results_entered: {
       label: 'Awaiting Verification',
       icon: FileText,
-      style: 'bg-purple-50 text-purple-700 border-purple-300'
+      style: 'bg-sky-50 text-sky-700 border-sky-300'
     },
     verified: {
       label: 'Pathologist Verified',

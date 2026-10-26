@@ -151,7 +151,7 @@ export const LabPackagesPricing: React.FC = () => {
       <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-purple-100 text-purple-800">
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-sky-100 text-sky-800">
               Diagnostic Commercials
             </span>
             <span className="text-xs text-slate-400 font-semibold">• Transparent Healthcare Pricing</span>
@@ -170,7 +170,7 @@ export const LabPackagesPricing: React.FC = () => {
             <button
               onClick={() => setActiveView('packages')}
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                activeView === 'packages' ? 'bg-white text-purple-700 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                activeView === 'packages' ? 'bg-white text-sky-700 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Health Packages ({packages.length})
@@ -178,7 +178,7 @@ export const LabPackagesPricing: React.FC = () => {
             <button
               onClick={() => setActiveView('individual_tests')}
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                activeView === 'individual_tests' ? 'bg-white text-purple-700 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                activeView === 'individual_tests' ? 'bg-white text-sky-700 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Individual Tests ({catalog.length})
@@ -188,7 +188,7 @@ export const LabPackagesPricing: React.FC = () => {
           {activeView === 'packages' && (
             <button
               onClick={handleOpenAddPackage}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>New Package</span>
@@ -210,7 +210,7 @@ export const LabPackagesPricing: React.FC = () => {
                 ? 'Search packages by title, organ profile, or included tests...'
                 : 'Search individual parameters (e.g. Hb, Creatinine, Lipid, TSH)...'
             }
-            className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 font-medium"
+            className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 font-medium"
           />
         </div>
 
@@ -222,7 +222,7 @@ export const LabPackagesPricing: React.FC = () => {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3 py-1.5 rounded-xl font-bold whitespace-nowrap transition-colors cursor-pointer ${
                   selectedCategory.toLowerCase() === cat.toLowerCase()
-                    ? 'bg-purple-600 text-white'
+                    ? 'bg-sky-600 text-white'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
               >
@@ -244,7 +244,7 @@ export const LabPackagesPricing: React.FC = () => {
               <div>
                 {/* Header Badge */}
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-200">
+                  <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-200">
                     {pkg.category}
                   </span>
                   {pkg.popularBadge && (
@@ -254,7 +254,7 @@ export const LabPackagesPricing: React.FC = () => {
                   )}
                 </div>
 
-                <h3 className="text-base font-bold text-slate-900 group-hover:text-purple-700 transition-colors">
+                <h3 className="text-base font-bold text-slate-900 group-hover:text-sky-700 transition-colors">
                   {pkg.title}
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
@@ -265,7 +265,7 @@ export const LabPackagesPricing: React.FC = () => {
                 <div className="grid grid-cols-3 gap-2 my-4 p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-center">
                   <div>
                     <span className="text-[10px] font-bold text-slate-400 block uppercase">Includes</span>
-                    <span className="text-xs font-black text-purple-700">{pkg.testCount} Tests</span>
+                    <span className="text-xs font-black text-sky-700">{pkg.testCount} Tests</span>
                   </div>
                   <div className="border-x border-slate-200">
                     <span className="text-[10px] font-bold text-slate-400 block uppercase">Report in</span>
@@ -296,7 +296,7 @@ export const LabPackagesPricing: React.FC = () => {
                     {pkg.testsIncluded.length > 4 && (
                       <button
                         onClick={() => setInspectPackage(pkg)}
-                        className="px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 text-[11px] font-bold cursor-pointer hover:bg-purple-100"
+                        className="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 text-[11px] font-bold cursor-pointer hover:bg-sky-100"
                       >
                         +{pkg.testsIncluded.length - 4} more
                       </button>
@@ -337,7 +337,7 @@ export const LabPackagesPricing: React.FC = () => {
                   </button>
                   <button
                     onClick={() => setInspectPackage(pkg)}
-                    className="px-3 py-1.5 rounded-xl bg-purple-50 text-purple-700 hover:bg-purple-100 font-bold text-xs transition-colors cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-sky-50 text-sky-700 hover:bg-sky-100 font-bold text-xs transition-colors cursor-pointer"
                   >
                     Details
                   </button>
@@ -379,7 +379,7 @@ export const LabPackagesPricing: React.FC = () => {
 
                   return (
                     <tr key={param.id} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="py-3 px-4 font-mono font-bold text-purple-700">
+                      <td className="py-3 px-4 font-mono font-bold text-sky-700">
                         {param.code}
                       </td>
                       <td className="py-3 px-4">
@@ -412,7 +412,7 @@ export const LabPackagesPricing: React.FC = () => {
                               type="number"
                               value={editPriceVal}
                               onChange={(e) => setEditPriceVal(Number(e.target.value))}
-                              className="w-20 px-2 py-1 text-xs border border-purple-400 rounded-lg text-right font-bold focus:outline-hidden"
+                              className="w-20 px-2 py-1 text-xs border border-sky-400 rounded-lg text-right font-bold focus:outline-hidden"
                               autoFocus
                             />
                           </div>
@@ -444,7 +444,7 @@ export const LabPackagesPricing: React.FC = () => {
                               setEditingTestId(param.id);
                               setEditPriceVal(param.price);
                             }}
-                            className="px-2.5 py-1 text-xs font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 rounded-lg transition-colors cursor-pointer"
+                            className="px-2.5 py-1 text-xs font-bold text-sky-700 bg-sky-50 hover:bg-sky-100 rounded-lg transition-colors cursor-pointer"
                           >
                             Edit Rate
                           </button>
@@ -465,7 +465,7 @@ export const LabPackagesPricing: React.FC = () => {
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-purple-100 text-purple-800">
+                <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-sky-100 text-sky-800">
                   {inspectPackage.category}
                 </span>
                 <h3 className="text-lg font-bold text-slate-900 mt-1">{inspectPackage.title}</h3>
@@ -513,7 +513,7 @@ export const LabPackagesPricing: React.FC = () => {
               </span>
               <button
                 onClick={() => setInspectPackage(null)}
-                className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold cursor-pointer"
+                className="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold cursor-pointer"
               >
                 Close Details
               </button>
@@ -546,7 +546,7 @@ export const LabPackagesPricing: React.FC = () => {
                   value={editingPkg.title || ''}
                   onChange={(e) => setEditingPkg({ ...editingPkg, title: e.target.value })}
                   placeholder="e.g. Executive Full Body Health Checkup"
-                  className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500"
+                  className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
                   required
                 />
               </div>
@@ -596,7 +596,7 @@ export const LabPackagesPricing: React.FC = () => {
                     type="number"
                     value={editingPkg.price || 999}
                     onChange={(e) => setEditingPkg({ ...editingPkg, price: Number(e.target.value) })}
-                    className="w-full px-2.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl font-black text-purple-700"
+                    className="w-full px-2.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl font-black text-sky-700"
                     required
                   />
                 </div>
@@ -648,7 +648,7 @@ export const LabPackagesPricing: React.FC = () => {
                     type="checkbox"
                     checked={editingPkg.fastingRequired ?? true}
                     onChange={(e) => setEditingPkg({ ...editingPkg, fastingRequired: e.target.checked })}
-                    className="rounded text-purple-600 focus:ring-purple-500"
+                    className="rounded text-sky-600 focus:ring-sky-500"
                   />
                   <span>Fasting Required (10h)</span>
                 </label>
@@ -658,7 +658,7 @@ export const LabPackagesPricing: React.FC = () => {
                     type="checkbox"
                     checked={editingPkg.homeCollectionEligible ?? true}
                     onChange={(e) => setEditingPkg({ ...editingPkg, homeCollectionEligible: e.target.checked })}
-                    className="rounded text-purple-600 focus:ring-purple-500"
+                    className="rounded text-sky-600 focus:ring-sky-500"
                   />
                   <span>Home Collection Eligible</span>
                 </label>
@@ -674,7 +674,7 @@ export const LabPackagesPricing: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-700 text-white shadow-xs cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-xs cursor-pointer"
                 >
                   Save Package Configuration
                 </button>

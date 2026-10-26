@@ -56,7 +56,7 @@ export const LabReportPreview: React.FC<LabReportPreviewProps> = ({ order, onClo
 
           <button
             onClick={() => window.print()}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 text-white hover:bg-purple-700 text-xs font-bold transition-colors cursor-pointer shadow-xs"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-600 text-white hover:bg-sky-700 text-xs font-bold transition-colors cursor-pointer shadow-xs"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Print Clinical Report</span>
@@ -93,14 +93,14 @@ export const LabReportPreview: React.FC<LabReportPreviewProps> = ({ order, onClo
         <div className="flex flex-col sm:flex-row sm:items-start justify-between pb-6 border-b-2 border-slate-900 gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-purple-600 text-white flex items-center justify-center font-bold">
+              <div className="w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
                 <h1 className="text-xl font-black text-slate-900 tracking-tight">
                   {order.labFacilityName}
                 </h1>
-                <p className="text-xs font-semibold text-purple-700">
+                <p className="text-xs font-semibold text-sky-700">
                   National Accreditation Board for Testing and Calibration Laboratories (NABL)
                 </p>
               </div>
@@ -131,7 +131,7 @@ export const LabReportPreview: React.FC<LabReportPreviewProps> = ({ order, onClo
             <strong className="text-sm font-black text-slate-900 block">{order.patientName}</strong>
             <span className="text-slate-600">{order.patientAge} Yrs / {order.patientGender}</span>
             {order.patientAbhaId && (
-              <span className="text-[10px] text-purple-700 font-mono block mt-0.5">ABHA: {order.patientAbhaId}</span>
+              <span className="text-[10px] text-sky-700 font-mono block mt-0.5">ABHA: {order.patientAbhaId}</span>
             )}
           </div>
 
@@ -153,7 +153,7 @@ export const LabReportPreview: React.FC<LabReportPreviewProps> = ({ order, onClo
             <div className="space-y-0.5 text-[11px] text-slate-600">
               <div>Collected: <span className="font-medium text-slate-800">{order.collectionTime}</span></div>
               <div>Received: <span className="font-medium text-slate-800">{order.receivedTime || '—'}</span></div>
-              <div>Reported: <span className="font-bold text-purple-700">{order.verifiedTime || order.collectionTime}</span></div>
+              <div>Reported: <span className="font-bold text-sky-700">{order.verifiedTime || order.collectionTime}</span></div>
             </div>
           </div>
         </div>
@@ -162,7 +162,7 @@ export const LabReportPreview: React.FC<LabReportPreviewProps> = ({ order, onClo
         <div className="mb-4 flex items-center justify-between text-xs pb-2 border-b border-slate-200">
           <div className="flex items-center gap-2">
             <span className="text-xs font-black uppercase text-slate-900">Department Investigation:</span>
-            <span className="font-bold text-purple-700">{order.testPanelNames.join(', ')}</span>
+            <span className="font-bold text-sky-700">{order.testPanelNames.join(', ')}</span>
           </div>
           <span className="text-[11px] font-semibold text-slate-500">Methodology: Automated Photometry / Chemiluminescence / Flow Cytometry</span>
         </div>
@@ -251,7 +251,7 @@ export const LabReportPreview: React.FC<LabReportPreviewProps> = ({ order, onClo
         {/* Pathologist Remarks */}
         <div className="mt-6 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1.5">
           <div className="flex items-center gap-2 text-slate-900 font-bold">
-            <FileCheck className="w-4 h-4 text-purple-700" />
+            <FileCheck className="w-4 h-4 text-sky-700" />
             <span>Pathologist Interpretation & Clinical Correlation Remarks:</span>
           </div>
           <p className="text-slate-700 text-xs leading-relaxed italic pl-6">
@@ -268,12 +268,12 @@ export const LabReportPreview: React.FC<LabReportPreviewProps> = ({ order, onClo
           </div>
 
           <div className="text-right">
-            <div className="inline-block p-2 rounded-xl bg-purple-50 border border-purple-200 text-left mb-1">
-              <div className="flex items-center gap-1.5 text-purple-900 font-bold">
-                <CheckCircle2 className="w-3.5 h-3.5 text-purple-700" />
+            <div className="inline-block p-2 rounded-xl bg-sky-50 border border-sky-200 text-left mb-1">
+              <div className="flex items-center gap-1.5 text-sky-900 font-bold">
+                <CheckCircle2 className="w-3.5 h-3.5 text-sky-700" />
                 <span>Digitally Verified & Electronically Signed</span>
               </div>
-              <span className="text-[10px] text-purple-700 block font-mono">
+              <span className="text-[10px] text-sky-700 block font-mono">
                 {order.verifiedTime || '2026-10-21 11:30 AM'} • Server Signature Token #PRAN-NABL-0914
               </span>
             </div>

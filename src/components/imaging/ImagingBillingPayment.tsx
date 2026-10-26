@@ -157,7 +157,7 @@ export const ImagingBillingPayment: React.FC = () => {
       <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
-            <Receipt className="w-6 h-6 text-indigo-600" />
+            <Receipt className="w-6 h-6 text-sky-600" />
             <span>Diagnostic Imaging Payment & Billing Records</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
@@ -167,7 +167,7 @@ export const ImagingBillingPayment: React.FC = () => {
 
         <button
           onClick={() => setIsNewInvoiceOpen(true)}
-          className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white text-xs sm:text-sm font-bold rounded-xl shadow-md shadow-indigo-600/20 transition-all cursor-pointer self-start sm:self-auto"
+          className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-indigo-500 hover:to-sky-500 text-white text-xs sm:text-sm font-bold rounded-xl shadow-md shadow-sky-600/20 transition-all cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Generate New Invoice</span>
@@ -197,10 +197,10 @@ export const ImagingBillingPayment: React.FC = () => {
 
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
           <span className="text-xs font-semibold text-slate-500 block mb-1">TPA Cashless Claims</span>
-          <div className="text-xl sm:text-2xl font-black text-indigo-600">
+          <div className="text-xl sm:text-2xl font-black text-sky-600">
             {insuranceCount} Claims
           </div>
-          <p className="text-[11px] text-indigo-600 font-medium mt-1">Star Health, MediAssist & TPAs</p>
+          <p className="text-[11px] text-sky-600 font-medium mt-1">Star Health, MediAssist & TPAs</p>
         </div>
 
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
@@ -221,7 +221,7 @@ export const ImagingBillingPayment: React.FC = () => {
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="Search invoice number, patient name, order ID, or transaction..."
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
           />
         </div>
 
@@ -283,7 +283,7 @@ export const ImagingBillingPayment: React.FC = () => {
                       <div className="font-mono font-bold text-slate-900">{inv.invoiceNo}</div>
                       <div className="text-[11px] text-slate-400">{inv.date} at {inv.time}</div>
                       {inv.orderId && (
-                        <div className="text-[10px] text-indigo-600 font-mono">Ref: {inv.orderId}</div>
+                        <div className="text-[10px] text-sky-600 font-mono">Ref: {inv.orderId}</div>
                       )}
                     </td>
 
@@ -316,7 +316,7 @@ export const ImagingBillingPayment: React.FC = () => {
                           : inv.paymentStatus === 'Pending'
                           ? 'bg-amber-50 text-amber-800 border-amber-300'
                           : inv.paymentStatus === 'Insurance Pre-Auth Approved'
-                          ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+                          ? 'bg-sky-50 text-sky-700 border-sky-200'
                           : 'bg-slate-100 text-slate-600 border-slate-200'
                       }`}>
                         {inv.paymentStatus === 'Paid' && <CheckCircle2 className="w-3 h-3 text-emerald-600" />}
@@ -346,7 +346,7 @@ export const ImagingBillingPayment: React.FC = () => {
                         )}
                         <button
                           onClick={() => setActiveInvoice(inv)}
-                          className="px-2.5 py-1 text-xs font-semibold text-slate-700 hover:text-indigo-600 bg-white border border-slate-200 hover:border-indigo-300 rounded-lg transition-colors cursor-pointer flex items-center gap-1"
+                          className="px-2.5 py-1 text-xs font-semibold text-slate-700 hover:text-sky-600 bg-white border border-slate-200 hover:border-sky-300 rounded-lg transition-colors cursor-pointer flex items-center gap-1"
                         >
                           <Printer className="w-3.5 h-3.5" />
                           <span>Receipt</span>
@@ -367,7 +367,7 @@ export const ImagingBillingPayment: React.FC = () => {
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden p-6 space-y-4">
             <div className="flex items-start justify-between pb-3 border-b border-slate-100">
               <div>
-                <span className="text-xs font-bold text-indigo-600 uppercase">Billing Counter Entry</span>
+                <span className="text-xs font-bold text-sky-600 uppercase">Billing Counter Entry</span>
                 <h3 className="text-base font-bold text-slate-900">
                   Generate Diagnostic Imaging Bill
                 </h3>
@@ -460,9 +460,9 @@ export const ImagingBillingPayment: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-3 bg-indigo-50 rounded-xl border border-indigo-200 flex justify-between items-center text-xs">
-                <span className="font-bold text-indigo-900">Calculated Total with 5% GST:</span>
-                <span className="text-base font-black text-indigo-950">
+              <div className="p-3 bg-sky-50 rounded-xl border border-sky-200 flex justify-between items-center text-xs">
+                <span className="font-bold text-sky-900">Calculated Total with 5% GST:</span>
+                <span className="text-base font-black text-slate-900">
                   ₹{Math.max(0, itemPrice - discountVal + Math.round((itemPrice - discountVal) * 0.05)).toLocaleString('en-IN')}
                 </span>
               </div>
@@ -477,7 +477,7 @@ export const ImagingBillingPayment: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-xs transition-colors cursor-pointer"
+                  className="px-4 py-2 text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white rounded-xl shadow-xs transition-colors cursor-pointer"
                 >
                   Create & Print Invoice
                 </button>
@@ -495,7 +495,7 @@ export const ImagingBillingPayment: React.FC = () => {
             <div className="p-6 bg-slate-900 text-white flex items-start justify-between">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="font-mono text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 px-2 py-0.5 rounded">
+                  <span className="font-mono text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30 px-2 py-0.5 rounded">
                     TAX INVOICE / RECEIPT
                   </span>
                   <span className="text-xs text-slate-400">GSTIN: 07AAAAP1234F1Z8</span>
@@ -584,9 +584,9 @@ export const ImagingBillingPayment: React.FC = () => {
               </div>
 
               {/* Payment & Insurance info */}
-              <div className="p-3 bg-indigo-50/70 border border-indigo-200 rounded-xl text-indigo-950 flex items-center justify-between">
+              <div className="p-3 bg-sky-50/70 border border-sky-200 rounded-xl text-slate-900 flex items-center justify-between">
                 <div>
-                  <span className="font-bold text-[11px] text-indigo-700 uppercase block">Payment Verification</span>
+                  <span className="font-bold text-[11px] text-sky-700 uppercase block">Payment Verification</span>
                   <span>Mode: <strong>{activeInvoice.paymentMethod}</strong> • Ref: <span className="font-mono">{activeInvoice.transactionRef}</span></span>
                 </div>
                 <span className="text-xs font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">
@@ -606,7 +606,7 @@ export const ImagingBillingPayment: React.FC = () => {
                     showNotice(`Receipt sent to printer and patient SMS.`);
                     setActiveInvoice(null);
                   }}
-                  className="flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition-colors cursor-pointer text-xs"
+                  className="flex items-center gap-1.5 px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl transition-colors cursor-pointer text-xs"
                 >
                   <Printer className="w-4 h-4" />
                   <span>Print Receipt</span>

@@ -64,7 +64,7 @@ export const PatientHamburgerDrawer: React.FC<PatientHamburgerDrawerProps> = ({ 
       <div className="relative w-[82%] max-w-[310px] bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-left duration-200">
 
         {/* Drawer Header / Patient Profile Info */}
-        <div className={`p-4 bg-gradient-to-br from-slate-900 via-sky-950 to-teal-950 text-white relative overflow-hidden ${patientViewMode === 'mobile-frame' ? 'pt-7' : 'pt-5'
+        <div className={`p-4 bg-white border-b border-slate-200 text-slate-900 relative ${patientViewMode === 'mobile-frame' ? 'pt-7' : 'pt-5'
           }`}>
           <div className="flex items-start justify-between relative z-10">
             <div className="flex items-center gap-3">
@@ -72,7 +72,7 @@ export const PatientHamburgerDrawer: React.FC<PatientHamburgerDrawerProps> = ({ 
                 <img
                   src={patientAuth.user?.avatar || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=200"}
                   alt={patientAuth.user?.name || "Patient Profile"}
-                  className="w-12 h-12 rounded-2xl object-cover border-2 border-sky-400/60 shadow-md"
+                  className="w-12 h-12 rounded-2xl object-cover border-2 border-sky-200 shadow-sm"
                 />
                 <div className="absolute -bottom-1 -right-1 p-0.5 bg-emerald-500 rounded-full">
                   <ShieldCheck className="w-3.5 h-3.5 text-white" />
@@ -80,14 +80,14 @@ export const PatientHamburgerDrawer: React.FC<PatientHamburgerDrawerProps> = ({ 
               </div>
 
               <div>
-                <h3 className="font-extrabold text-sm text-white leading-tight">
+                <h3 className="font-extrabold text-sm text-slate-900 leading-tight">
                   {patientAuth.user?.name || 'Arjun Sharma'}
                 </h3>
-                <p className="text-[11px] text-sky-200 mt-0.5">
+                <p className="text-[11px] text-slate-500 mt-0.5">
                   {patientAuth.user?.email || 'arjun.sharma@prancura.in'}
                 </p>
-                <div className="flex items-center gap-1.5 mt-1 text-[10px] text-slate-300">
-                  <span className="font-bold text-red-300 bg-red-950/60 px-1.5 py-0.2 rounded border border-red-500/30">
+                <div className="flex items-center gap-1.5 mt-1 text-[10px] text-slate-600">
+                  <span className="font-bold text-rose-700 bg-rose-50 px-1.5 py-0.2 rounded border border-rose-200">
                     {patientAuth.user?.bloodGroup || 'O+'} Positive
                   </span>
                   <span>•</span>
@@ -98,7 +98,7 @@ export const PatientHamburgerDrawer: React.FC<PatientHamburgerDrawerProps> = ({ 
 
             <button
               onClick={onClose}
-              className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+              className="p-1.5 rounded-xl text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -106,10 +106,10 @@ export const PatientHamburgerDrawer: React.FC<PatientHamburgerDrawerProps> = ({ 
 
           <button
             onClick={() => handleNav('profile')}
-            className="mt-3.5 w-full py-1.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-[11px] font-bold flex items-center justify-between transition-colors"
+            className="mt-3.5 w-full py-1.5 px-3 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 text-slate-700 hover:text-sky-700 text-[11px] font-bold flex items-center justify-between transition-colors cursor-pointer"
           >
             <span>View Full Patient Profile</span>
-            <ChevronRight className="w-3.5 h-3.5" />
+            <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
           </button>
         </div>
 
