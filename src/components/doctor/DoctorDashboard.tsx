@@ -148,16 +148,29 @@ export const DoctorDashboard: React.FC = () => {
               {/* Action */}
               <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
                 {apt.status === 'confirmed' ? (
-                  <button
-                    onClick={() => {
-                      setSelectedAppointmentId(apt.id);
-                      setDoctorScreen('consultation');
-                    }}
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md shadow-sky-600/20 transition-all"
-                  >
-                    <Play className="w-3.5 h-3.5 fill-white" />
-                    <span>Start Consultation</span>
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => {
+                        setSelectedAppointmentId(apt.id);
+                        setDoctorScreen('consultation');
+                      }}
+                      className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold text-xs transition-all cursor-pointer"
+                      title="View Basic Medical Info & Request Consent"
+                    >
+                      <ShieldCheck className="w-3.5 h-3.5 text-sky-600" />
+                      <span>Medical Info</span>
+                    </button>
+                    <button
+                      onClick={() => {
+                        setSelectedAppointmentId(apt.id);
+                        setDoctorScreen('consultation');
+                      }}
+                      className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md shadow-sky-600/20 transition-all cursor-pointer"
+                    >
+                      <Play className="w-3.5 h-3.5 fill-white" />
+                      <span>Start Consultation</span>
+                    </button>
+                  </div>
                 ) : (
                   <div className="flex items-center gap-2">
                     <span className="px-3 py-1 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
