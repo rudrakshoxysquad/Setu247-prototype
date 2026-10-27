@@ -525,8 +525,8 @@ export const ParamedicPortal: React.FC = () => {
   // ==========================================
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-slate-100 text-slate-800 flex flex-col items-center justify-center p-4">
-        <div className="w-full max-w-md bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-card space-y-6">
+      <div className="min-h-[calc(100vh-64px)] bg-slate-100 text-slate-800 flex flex-col items-center justify-center p-3 sm:p-4">
+        <div className="w-full max-w-md bg-white border border-slate-200 rounded-3xl p-5 sm:p-8 shadow-card space-y-5 sm:space-y-6">
           
           <div className="text-center space-y-2">
             <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-sky-50 text-sky-600 border border-sky-100 mb-1">
@@ -682,13 +682,13 @@ export const ParamedicPortal: React.FC = () => {
   // MAIN PARAMEDICAL TERMINAL LAYOUT
   // ==========================================
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-800 flex flex-col items-center">
+    <div className="flex-1 min-h-[calc(100vh-64px)] w-full bg-slate-100 text-slate-800 flex flex-col items-center">
       
       {/* Top Prototype Controls Bar (Mode switch & persistent demo banner) */}
-      <div className="w-full bg-white border-b border-slate-200 px-4 py-2 flex items-center justify-between flex-wrap gap-2 text-xs text-slate-700 shadow-xs">
+      <div className="w-full bg-white border-b border-slate-200 px-3 sm:px-4 py-2 flex items-center justify-between flex-wrap gap-2 text-xs text-slate-700 shadow-xs">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-sky-600 animate-ping" />
-          <span className="font-bold text-sky-700 uppercase tracking-wider text-[11px]">
+          <span className="w-2 h-2 rounded-full bg-sky-600 animate-ping flex-shrink-0" />
+          <span className="font-bold text-sky-700 uppercase tracking-wider text-[10px] sm:text-[11px]">
             Paramedic Field Terminal
           </span>
           <span className="hidden sm:inline text-slate-300">•</span>
@@ -697,15 +697,15 @@ export const ParamedicPortal: React.FC = () => {
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
-          <div className="bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-0.5 rounded-full text-[10px] font-bold">
-            DEMO MODE — NOT FOR REAL MEDICAL USE
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="bg-amber-50 text-amber-800 border border-amber-200 px-2 sm:px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold hidden xs:inline-block">
+            DEMO MODE — NOT FOR REAL USE
           </div>
 
-          <div className="flex items-center bg-slate-100 rounded-xl p-0.5 border border-slate-200">
+          <div className="flex items-center bg-slate-100 rounded-xl p-0.5 border border-slate-200 text-[10px] sm:text-[11px]">
             <button
               onClick={() => setViewMode('mobile-frame')}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium cursor-pointer transition-colors ${
+              className={`flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg font-medium cursor-pointer transition-colors ${
                 viewMode === 'mobile-frame' ? 'bg-sky-600 text-white font-bold shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
               title="View in Realistic Smartphone Frame"
@@ -715,7 +715,7 @@ export const ParamedicPortal: React.FC = () => {
             </button>
             <button
               onClick={() => setViewMode('responsive')}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium cursor-pointer transition-colors ${
+              className={`flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg font-medium cursor-pointer transition-colors ${
                 viewMode === 'responsive' ? 'bg-sky-600 text-white font-bold shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
               title="View in Responsive Edge-to-Edge Layout"
@@ -728,33 +728,37 @@ export const ParamedicPortal: React.FC = () => {
       </div>
 
       {/* Container Wrapping the Phone Shell or Full Layout */}
-      <div className={`w-full ${viewMode === 'mobile-frame' ? 'py-4 sm:py-6 flex justify-center' : 'max-w-2xl px-2 sm:px-4 py-4'}`}>
+      <div className={`w-full flex-1 flex flex-col items-center justify-start ${
+        viewMode === 'mobile-frame' ? 'p-0 sm:py-4 sm:px-2' : 'max-w-3xl px-0 sm:px-4 py-0 sm:py-4'
+      }`}>
         
         {/* Smartphone Shell Frame */}
         <div 
-          className={`bg-white border border-slate-200 text-slate-800 flex flex-col overflow-hidden transition-all duration-300 ${
+          className={`bg-white text-slate-800 flex flex-col overflow-hidden transition-all duration-300 ${
             viewMode === 'mobile-frame' 
-              ? 'w-full max-w-[420px] rounded-[42px] shadow-2xl border-4 border-slate-300 min-h-[820px] max-h-[92vh]' 
-              : 'w-full rounded-3xl shadow-xl min-h-[85vh]'
+              ? 'w-full h-[calc(100vh-105px)] sm:h-[780px] sm:max-h-[88vh] sm:max-w-[420px] rounded-none sm:rounded-[42px] border-0 sm:border-4 sm:border-slate-300 shadow-none sm:shadow-2xl' 
+              : 'w-full flex-1 min-h-[calc(100vh-105px)] sm:min-h-[82vh] rounded-none sm:rounded-3xl border-0 sm:border sm:border-slate-200 shadow-none sm:shadow-xl'
           }`}
         >
           
-          {/* Simulated Smartphone Status Bar (In mobile-frame mode) */}
-          <div className="bg-white text-slate-600 px-6 pt-3 pb-1 flex items-center justify-between text-[11px] font-mono flex-shrink-0 select-none border-b border-slate-100">
-            <span>12:48</span>
-            <div className="w-20 h-4 bg-slate-200 rounded-full mx-auto hidden sm:block" />
-            <div className="flex items-center gap-1.5 text-slate-500">
-              <span className="text-[10px] font-bold text-sky-600">5G</span>
-              <Wifi className="w-3 h-3" />
-              <Battery className="w-3.5 h-3.5" />
+          {/* Simulated Smartphone Status Bar (Only in desktop mobile-frame mode) */}
+          {viewMode === 'mobile-frame' && (
+            <div className="hidden sm:flex bg-white text-slate-600 px-6 pt-3 pb-1 items-center justify-between text-[11px] font-mono flex-shrink-0 select-none border-b border-slate-100">
+              <span>12:48</span>
+              <div className="w-20 h-4 bg-slate-200 rounded-full mx-auto" />
+              <div className="flex items-center gap-1.5 text-slate-500">
+                <span className="text-[10px] font-bold text-sky-600">5G</span>
+                <Wifi className="w-3 h-3" />
+                <Battery className="w-3.5 h-3.5" />
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Paramedic Mobile Top App Header */}
-          <header className="bg-white text-slate-900 px-4 py-3 border-b border-slate-200 flex items-center justify-between flex-shrink-0">
-            <div className="flex items-center gap-2.5">
-              <div className="relative">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-600 to-teal-600 text-white font-black flex items-center justify-center text-xs border-2 border-sky-400 shadow-xs overflow-hidden">
+          <header className="bg-white text-slate-900 px-3 sm:px-4 py-2.5 sm:py-3 border-b border-slate-200 flex items-center justify-between flex-shrink-0">
+            <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+              <div className="relative flex-shrink-0">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-tr from-sky-600 to-teal-600 text-white font-black flex items-center justify-center text-xs border-2 border-sky-400 shadow-xs overflow-hidden">
                   <img
                     src={profile.avatar}
                     alt={profile.name}
@@ -769,26 +773,26 @@ export const ParamedicPortal: React.FC = () => {
                   }`} 
                 />
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <h2 className="font-extrabold text-sm text-slate-900 tracking-tight">
+                  <h2 className="font-extrabold text-xs sm:text-sm text-slate-900 tracking-tight truncate">
                     {profile.name}
                   </h2>
-                  <span className="text-[10px] font-mono bg-sky-50 text-sky-700 px-1.5 py-0.2 rounded border border-sky-200 font-bold">
+                  <span className="text-[9px] sm:text-[10px] font-mono bg-sky-50 text-sky-700 px-1.5 py-0.2 rounded border border-sky-200 font-bold flex-shrink-0">
                     CCP-C
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500 truncate max-w-[200px]">
+                <p className="text-[10px] sm:text-[11px] text-slate-500 truncate max-w-[130px] sm:max-w-[200px]">
                   {profile.organization}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 flex-shrink-0">
               {/* Duty Toggle Pill */}
               <button
                 onClick={handleToggleDutyStatus}
-                className={`px-2.5 py-1 rounded-xl text-[11px] font-bold cursor-pointer transition-all flex items-center gap-1 border ${
+                className={`px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-bold cursor-pointer transition-all flex items-center gap-1 border ${
                   profile.dutyStatus === 'On Duty'
                     ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
                     : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'
@@ -801,7 +805,7 @@ export const ParamedicPortal: React.FC = () => {
               {/* Radio Quick Modal Trigger */}
               <button
                 onClick={() => setIsRadioModalOpen(true)}
-                className="p-2 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200 cursor-pointer border border-slate-200 relative"
+                className="p-1.5 sm:p-2 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200 cursor-pointer border border-slate-200 relative"
                 title="Two-Way Dispatcher Comms"
               >
                 <Radio className="w-4 h-4 text-sky-600" />
@@ -1745,68 +1749,68 @@ export const ParamedicPortal: React.FC = () => {
           </main>
 
           {/* FIXED BOTTOM NAVIGATION BAR (5 TABS) */}
-          <nav className="bg-white border-t border-slate-200 px-3 py-2 flex items-center justify-around flex-shrink-0 shadow-lg">
+          <nav className="bg-white border-t border-slate-200 px-1 sm:px-3 py-1.5 sm:py-2 flex items-center justify-around flex-shrink-0 shadow-lg z-20">
             
             <button
               id="paramedic-nav-home"
               onClick={() => setActiveTab('home')}
-              className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl cursor-pointer transition-all ${
+              className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 py-1 rounded-xl cursor-pointer transition-all ${
                 activeTab === 'home' ? 'text-sky-600 font-bold scale-105' : 'text-slate-400 hover:text-slate-600'
               }`}
             >
-              <HeartPulse className="w-5 h-5" />
-              <span className="text-[10px]">Home</span>
+              <HeartPulse className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
+              <span className="text-[9px] sm:text-[10px] truncate">Home</span>
             </button>
 
             <button
               id="paramedic-nav-assignments"
               onClick={() => setActiveTab('assignments')}
-              className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl cursor-pointer transition-all ${
+              className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 py-1 rounded-xl cursor-pointer transition-all ${
                 activeTab === 'assignments' ? 'text-sky-600 font-bold scale-105' : 'text-slate-400 hover:text-slate-600'
               }`}
             >
-              <Activity className="w-5 h-5" />
-              <span className="text-[10px]">Assignments</span>
+              <Activity className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
+              <span className="text-[9px] sm:text-[10px] truncate">Tasks</span>
             </button>
 
             <button
               id="paramedic-nav-patients"
               onClick={() => setActiveTab('patients')}
-              className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl cursor-pointer transition-all ${
+              className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 py-1 rounded-xl cursor-pointer transition-all ${
                 activeTab === 'patients' ? 'text-sky-600 font-bold scale-105' : 'text-slate-400 hover:text-slate-600'
               }`}
             >
-              <FileText className="w-5 h-5" />
-              <span className="text-[10px]">Patients</span>
+              <FileText className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
+              <span className="text-[9px] sm:text-[10px] truncate">Patients</span>
             </button>
 
             <button
               id="paramedic-nav-notifications"
               onClick={() => setActiveTab('notifications')}
-              className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl cursor-pointer transition-all relative ${
+              className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 py-1 rounded-xl cursor-pointer transition-all relative ${
                 activeTab === 'notifications' ? 'text-sky-600 font-bold scale-105' : 'text-slate-400 hover:text-slate-600'
               }`}
             >
               <div className="relative">
-                <Siren className="w-5 h-5" />
+                <Siren className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
                 {unreadNotifCount > 0 && (
-                  <span className="absolute -top-1 -right-2 px-1 py-0.2 rounded-full bg-rose-600 text-white font-bold text-[9px] min-w-[14px] text-center">
+                  <span className="absolute -top-1 -right-2 px-1 py-0.2 rounded-full bg-rose-600 text-white font-bold text-[8px] sm:text-[9px] min-w-[13px] text-center">
                     {unreadNotifCount}
                   </span>
                 )}
               </div>
-              <span className="text-[10px]">Alerts</span>
+              <span className="text-[9px] sm:text-[10px] truncate">Alerts</span>
             </button>
 
             <button
               id="paramedic-nav-profile"
               onClick={() => setActiveTab('profile')}
-              className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl cursor-pointer transition-all ${
+              className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 py-1 rounded-xl cursor-pointer transition-all ${
                 activeTab === 'profile' ? 'text-sky-600 font-bold scale-105' : 'text-slate-400 hover:text-slate-600'
               }`}
             >
-              <User className="w-5 h-5" />
-              <span className="text-[10px]">Profile</span>
+              <User className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
+              <span className="text-[9px] sm:text-[10px] truncate">Profile</span>
             </button>
 
           </nav>

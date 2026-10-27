@@ -166,7 +166,7 @@ export const PatientApp: React.FC = () => {
           </main>
 
           {/* Floating AI Assistant Trigger Button (Bottom right inside mobile screen or viewport) */}
-          {patientScreen !== 'telehealth' && (
+          {patientScreen !== 'telehealth' && patientScreen !== 'share-settings' && (
             <button
               onClick={() => setIsAiDrawerOpen(true)}
               className={`${patientViewMode === 'mobile-frame'

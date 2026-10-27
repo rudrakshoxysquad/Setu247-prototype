@@ -546,16 +546,16 @@ export const AmbulancePortal: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-800 flex flex-col font-sans select-none">
+    <div className="flex-1 min-h-[calc(100vh-64px)] bg-slate-100 text-slate-800 flex flex-col font-sans select-none">
       
       {/* ======================================================== */}
       {/* 1. PERSISTENT PROTOTYPE DISCLAIMER BANNER (STICKY) */}
       {/* ======================================================== */}
-      <div className="sticky top-0 z-50 bg-amber-500 text-slate-950 px-4 py-1.5 text-[11px] font-extrabold flex items-center justify-between shadow-xs select-none">
+      <div className="sticky top-0 z-50 bg-amber-500 text-slate-950 px-3 sm:px-4 py-1 sm:py-1.5 text-[10px] sm:text-[11px] font-extrabold flex items-center justify-between shadow-xs select-none">
         <div className="flex items-center gap-2 max-w-7xl mx-auto w-full justify-between">
           <span className="flex items-center gap-1.5 uppercase tracking-wider">
-            <AlertTriangle className="w-3.5 h-3.5 text-slate-950" />
-            <span>DEMO MODE — NOT CONNECTED TO REAL EMERGENCY SERVICES</span>
+            <AlertTriangle className="w-3.5 h-3.5 text-slate-950 flex-shrink-0" />
+            <span className="truncate">DEMO MODE — NOT CONNECTED TO REAL EMERGENCY SERVICES</span>
           </span>
           <span className="hidden sm:inline-block font-medium text-slate-900 text-[10px]">
             Simulated GPS & Vehicle Telematics • Educational Healthcare Prototype
@@ -566,18 +566,18 @@ export const AmbulancePortal: React.FC = () => {
       {/* ======================================================== */}
       {/* 2. SUB-HEADER: VIEW MODE TOGGLE & VEHICLE TELEMETRY BAR */}
       {/* ======================================================== */}
-      <div className="bg-white border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-3 text-xs shadow-xs text-slate-800">
-        <div className="flex items-center gap-3">
+      <div className="bg-white border-b border-slate-200 px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3 text-xs shadow-xs text-slate-800 flex-wrap">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-sky-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-sky-500/20">
-              <Siren className="w-4 h-4 animate-pulse" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-tr from-sky-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-sky-500/20 flex-shrink-0">
+              <Siren className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-pulse" />
             </div>
-            <div>
-              <span className="font-extrabold text-sm text-slate-900 tracking-tight flex items-center gap-1.5">
+            <div className="min-w-0">
+              <span className="font-extrabold text-xs sm:text-sm text-slate-900 tracking-tight flex items-center gap-1.5">
                 Unit {vehicleProfile.id}
                 <span className={`w-2 h-2 rounded-full ${vehicleProfile.dutyStatus === 'On Duty (Online)' ? 'bg-emerald-500 animate-ping' : 'bg-slate-400'}`} />
               </span>
-              <p className="text-[10px] text-slate-500 font-mono truncate">
+              <p className="text-[9px] sm:text-[10px] text-slate-500 font-mono truncate max-w-[120px] sm:max-w-none">
                 {vehicleProfile.registrationNumber} • {vehicleProfile.category}
               </p>
             </div>
@@ -585,26 +585,26 @@ export const AmbulancePortal: React.FC = () => {
         </div>
 
         {/* View Mode & Persona Switcher */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           {/* Dispatcher Console vs Crew Phone Toggle */}
-          <div className="bg-slate-100 p-0.5 rounded-lg border border-slate-200 flex items-center text-[11px] font-bold">
+          <div className="bg-slate-100 p-0.5 rounded-lg border border-slate-200 flex items-center text-[10px] sm:text-[11px] font-bold">
             <button
               onClick={() => setPortalMode('crew')}
-              className={`px-2.5 py-1 rounded-md transition-all cursor-pointer flex items-center gap-1 ${
+              className={`px-2 sm:px-2.5 py-1 rounded-md transition-all cursor-pointer flex items-center gap-1 ${
                 portalMode === 'crew' ? 'bg-sky-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <Smartphone className="w-3 h-3" />
-              <span className="hidden sm:inline">Crew Phone</span>
+              <span>Crew</span>
             </button>
             <button
               onClick={() => setPortalMode('dispatcher')}
-              className={`px-2.5 py-1 rounded-md transition-all cursor-pointer flex items-center gap-1 ${
+              className={`px-2 sm:px-2.5 py-1 rounded-md transition-all cursor-pointer flex items-center gap-1 ${
                 portalMode === 'dispatcher' ? 'bg-sky-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <Monitor className="w-3 h-3" />
-              <span className="hidden sm:inline">Dispatch HQ</span>
+              <span>Dispatch</span>
             </button>
           </div>
 
@@ -623,7 +623,7 @@ export const AmbulancePortal: React.FC = () => {
           {/* Quick Duty Toggle */}
           <button
             onClick={handleToggleOnlineStatus}
-            className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-xs ${
+            className={`px-2 sm:px-3 py-1 rounded-lg text-[10px] sm:text-xs font-bold transition-all cursor-pointer flex items-center gap-1 sm:gap-1.5 shadow-xs ${
               vehicleProfile.dutyStatus === 'On Duty (Online)'
                 ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
                 : 'bg-slate-200 hover:bg-slate-300 text-slate-700'
@@ -831,22 +831,30 @@ export const AmbulancePortal: React.FC = () => {
         /* 5. MOBILE-FIRST AMBULANCE RESPONDER WORKSPACE */
         /* ======================================================== */
         <div className={`flex-1 flex flex-col mx-auto w-full transition-all duration-300 ${
-          isMobileFrameView ? 'max-w-md my-2 px-2' : 'max-w-4xl px-4 py-4'
+          isMobileFrameView 
+            ? 'w-full sm:max-w-md p-0 sm:px-2 sm:my-2 justify-center items-center' 
+            : 'max-w-4xl px-3 sm:px-4 py-3 sm:py-4'
         }`}>
           
-          {/* Smartphone Container Shell - Clean Hospital Design */}
-          <div className="flex-1 bg-white rounded-[36px] border-4 border-slate-200 shadow-2xl flex flex-col overflow-hidden relative min-h-[720px] text-slate-800">
+          {/* Smartphone Container Shell - Seamless edge-to-edge on mobile, framed on desktop */}
+          <div className={`bg-white text-slate-800 flex flex-col overflow-hidden relative transition-all duration-300 ${
+            isMobileFrameView
+              ? 'w-full h-[calc(100dvh-142px)] sm:h-[760px] sm:max-h-[86vh] sm:rounded-[38px] sm:border-4 sm:border-slate-300 sm:shadow-2xl rounded-none border-0 shadow-none'
+              : 'w-full flex-1 rounded-3xl border border-slate-200 shadow-xl min-h-[750px]'
+          }`}>
             
-            {/* Handheld Notch / Dynamic Island */}
-            <div className="pt-2 pb-1 flex justify-center bg-white border-b border-slate-100">
-              <div className="w-24 h-4 bg-slate-100 rounded-full flex items-center justify-center gap-1.5 border border-slate-200">
-                <div className="w-1.5 h-1.5 rounded-full bg-slate-400" />
-                <div className="w-2.5 h-2.5 rounded-full bg-slate-300" />
+            {/* Handheld Notch / Dynamic Island (Only visible in desktop simulator mode) */}
+            {isMobileFrameView && (
+              <div className="hidden sm:flex pt-2 pb-1 justify-center bg-white border-b border-slate-100 flex-shrink-0">
+                <div className="w-24 h-4 bg-slate-100 rounded-full flex items-center justify-center gap-1.5 border border-slate-200">
+                  <div className="w-1.5 h-1.5 rounded-full bg-slate-400" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-slate-300" />
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Scrollable Mobile Body */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4 pb-20 bg-slate-50/70">
+            <div className="flex-1 overflow-y-auto p-3.5 sm:p-4 space-y-4 pb-20 bg-slate-50/70 overscroll-contain">
 
               {/* ---------------------------------------------------- */}
               {/* TAB 1: HOME DASHBOARD */}
@@ -1319,58 +1327,60 @@ export const AmbulancePortal: React.FC = () => {
             {/* ---------------------------------------------------- */}
             {/* 6. MOBILE BOTTOM NAVIGATION BAR (STICKY) */}
             {/* ---------------------------------------------------- */}
-            <div className="absolute bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2 flex items-center justify-around z-30 text-slate-500">
+            <div className="absolute bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 px-1 sm:px-3 py-1.5 sm:py-2 flex items-center justify-around z-30 text-slate-500">
               <button
                 onClick={() => setActiveTab('home')}
-                className={`flex flex-col items-center gap-1 transition-all cursor-pointer ${
-                  activeTab === 'home' ? 'text-sky-600 font-bold' : 'text-slate-500 hover:text-slate-800'
+                className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 transition-all cursor-pointer ${
+                  activeTab === 'home' ? 'text-sky-600 font-bold scale-105' : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
-                <Activity className="w-5 h-5" />
-                <span className="text-[10px]">Home</span>
+                <Activity className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
+                <span className="text-[9px] sm:text-[10px] truncate">Home</span>
               </button>
 
               <button
                 onClick={() => setActiveTab('requests')}
-                className={`flex flex-col items-center gap-1 relative transition-all cursor-pointer ${
-                  activeTab === 'requests' ? 'text-sky-600 font-bold' : 'text-slate-500 hover:text-slate-800'
+                className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 relative transition-all cursor-pointer ${
+                  activeTab === 'requests' ? 'text-sky-600 font-bold scale-105' : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
-                <FileText className="w-5 h-5" />
-                {pendingRequests.length > 0 && (
-                  <span className="absolute -top-1 right-2 w-2 h-2 rounded-full bg-rose-500 animate-ping" />
-                )}
-                <span className="text-[10px]">Requests</span>
+                <div className="relative">
+                  <FileText className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
+                  {pendingRequests.length > 0 && (
+                    <span className="absolute -top-1 -right-1.5 w-2 h-2 rounded-full bg-rose-500 animate-ping" />
+                  )}
+                </div>
+                <span className="text-[9px] sm:text-[10px] truncate">Requests</span>
               </button>
 
               <button
                 onClick={() => setActiveTab('map')}
-                className={`flex flex-col items-center gap-1 transition-all cursor-pointer ${
-                  activeTab === 'map' ? 'text-sky-600 font-bold' : 'text-slate-500 hover:text-slate-800'
+                className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 transition-all cursor-pointer ${
+                  activeTab === 'map' ? 'text-sky-600 font-bold scale-105' : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
-                <Compass className="w-5 h-5" />
-                <span className="text-[10px]">Live Map</span>
+                <Compass className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
+                <span className="text-[9px] sm:text-[10px] truncate">Live Map</span>
               </button>
 
               <button
                 onClick={() => setActiveTab('notifications')}
-                className={`flex flex-col items-center gap-1 transition-all cursor-pointer ${
-                  activeTab === 'notifications' ? 'text-sky-600 font-bold' : 'text-slate-500 hover:text-slate-800'
+                className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 transition-all cursor-pointer ${
+                  activeTab === 'notifications' ? 'text-sky-600 font-bold scale-105' : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
-                <MessageSquare className="w-5 h-5" />
-                <span className="text-[10px]">Alerts</span>
+                <MessageSquare className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
+                <span className="text-[9px] sm:text-[10px] truncate">Alerts</span>
               </button>
 
               <button
                 onClick={() => setActiveTab('profile')}
-                className={`flex flex-col items-center gap-1 transition-all cursor-pointer ${
-                  activeTab === 'profile' ? 'text-sky-600 font-bold' : 'text-slate-500 hover:text-slate-800'
+                className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 transition-all cursor-pointer ${
+                  activeTab === 'profile' ? 'text-sky-600 font-bold scale-105' : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
-                <Gauge className="w-5 h-5" />
-                <span className="text-[10px]">Unit ALS</span>
+                <Gauge className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
+                <span className="text-[9px] sm:text-[10px] truncate">Unit ALS</span>
               </button>
             </div>
 
