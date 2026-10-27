@@ -34,6 +34,7 @@ interface ClinicPharmacyReferralsProps {
   doctors: ClinicDoctor[];
   branches: ClinicBranch[];
   activeBranchFilter: string;
+  autoOpenCreateModal?: boolean;
   onAddReferral: (referral: ClinicPharmacyReferral) => void;
   onUpdateStatus: (referralId: string, status: PharmacyReferralStatus) => void;
 }
@@ -63,13 +64,20 @@ export const ClinicPharmacyReferrals: React.FC<ClinicPharmacyReferralsProps> = (
   doctors,
   branches,
   activeBranchFilter,
+  autoOpenCreateModal = false,
   onAddReferral,
   onUpdateStatus
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | PharmacyReferralStatus>('all');
   const [selectedReferral, setSelectedReferral] = useState<ClinicPharmacyReferral | null>(null);
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(autoOpenCreateModal);
+
+  React.useEffect(() => {
+    if (autoOpenCreateModal) {
+      setIsCreateModalOpen(true);
+    }
+  }, [autoOpenCreateModal]);
 
   // Form states
   const [formPatientId, setFormPatientId] = useState('');

@@ -29,6 +29,7 @@ interface ClinicDoctorManagerProps {
   appointments?: ClinicAppointment[];
   selectedBranchId?: string;
   activeBranchFilter?: string;
+  autoOpenAddModal?: boolean;
   onAddDoctor: (newDoctor: ClinicDoctor) => void;
   onUpdateDoctor?: (updatedDoctor: ClinicDoctor) => void;
   onEditDoctor?: (updatedDoctor: ClinicDoctor) => void;
@@ -42,6 +43,7 @@ export const ClinicDoctorManager: React.FC<ClinicDoctorManagerProps> = ({
   appointments = [],
   selectedBranchId,
   activeBranchFilter,
+  autoOpenAddModal = false,
   onAddDoctor,
   onUpdateDoctor,
   onEditDoctor,
@@ -55,7 +57,13 @@ export const ClinicDoctorManager: React.FC<ClinicDoctorManagerProps> = ({
   const [statusFilter, setStatusFilter] = useState('All');
 
   // Modals state
-  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [isAddModalOpen, setIsAddModalOpen] = useState(autoOpenAddModal);
+
+  React.useEffect(() => {
+    if (autoOpenAddModal) {
+      setIsAddModalOpen(true);
+    }
+  }, [autoOpenAddModal]);
   const [selectedDoctorProfile, setSelectedDoctorProfile] = useState<ClinicDoctor | null>(null);
   const [editingDoctor, setEditingDoctor] = useState<ClinicDoctor | null>(null);
 

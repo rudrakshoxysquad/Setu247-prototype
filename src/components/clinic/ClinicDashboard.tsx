@@ -311,7 +311,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
         </h3>
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
           <button
-            onClick={onOpenRegisterPatientModal}
+            onClick={() => onOpenRegisterPatientModal ? onOpenRegisterPatientModal() : onNavigate('patients')}
             className="p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 hover:border-sky-300 transition-all flex flex-col items-center text-center group cursor-pointer"
           >
             <div className="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mb-1.5 group-hover:scale-105 transition-transform">
@@ -321,7 +321,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
           </button>
 
           <button
-            onClick={onOpenBookAppointmentModal}
+            onClick={() => onOpenBookAppointmentModal ? onOpenBookAppointmentModal() : onNavigate('appointments')}
             className="p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 hover:border-sky-300 transition-all flex flex-col items-center text-center group cursor-pointer"
           >
             <div className="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mb-1.5 group-hover:scale-105 transition-transform">
@@ -331,7 +331,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
           </button>
 
           <button
-            onClick={onOpenAddDoctorModal}
+            onClick={() => onOpenAddDoctorModal ? onOpenAddDoctorModal() : onNavigate('doctors')}
             className="p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 hover:border-sky-300 transition-all flex flex-col items-center text-center group cursor-pointer"
           >
             <div className="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mb-1.5 group-hover:scale-105 transition-transform">
@@ -341,7 +341,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
           </button>
 
           <button
-            onClick={onOpenCreatePrescriptionModal}
+            onClick={() => onOpenCreatePrescriptionModal ? onOpenCreatePrescriptionModal() : onNavigate('prescriptions')}
             className="p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 hover:border-sky-300 transition-all flex flex-col items-center text-center group cursor-pointer"
           >
             <div className="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mb-1.5 group-hover:scale-105 transition-transform">
@@ -351,7 +351,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
           </button>
 
           <button
-            onClick={onOpenCreateInvoiceModal}
+            onClick={() => onOpenCreateInvoiceModal ? onOpenCreateInvoiceModal() : onNavigate('billing')}
             className="p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 hover:border-sky-300 transition-all flex flex-col items-center text-center group cursor-pointer"
           >
             <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-1.5 group-hover:scale-105 transition-transform">
@@ -361,7 +361,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
           </button>
 
           <button
-            onClick={onOpenPharmacyReferralModal}
+            onClick={() => onOpenPharmacyReferralModal ? onOpenPharmacyReferralModal() : onNavigate('pharmacy-referrals')}
             className="p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 hover:border-sky-300 transition-all flex flex-col items-center text-center group cursor-pointer"
           >
             <div className="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mb-1.5 group-hover:scale-105 transition-transform">
@@ -371,7 +371,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
           </button>
 
           <button
-            onClick={onOpenLabReferralModal}
+            onClick={() => onOpenLabReferralModal ? onOpenLabReferralModal() : onNavigate('lab-referrals')}
             className="p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 hover:border-sky-300 transition-all flex flex-col items-center text-center group cursor-pointer"
           >
             <div className="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mb-1.5 group-hover:scale-105 transition-transform">

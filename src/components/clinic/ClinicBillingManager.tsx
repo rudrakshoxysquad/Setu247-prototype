@@ -35,6 +35,7 @@ interface ClinicBillingManagerProps {
   patients: ClinicPatient[];
   doctors: ClinicDoctor[];
   activeBranchFilter: string;
+  autoOpenCreateModal?: boolean;
   onAddInvoice: (invoice: ClinicInvoice) => void;
   onUpdateInvoiceStatus: (invoiceId: string, status: 'Paid' | 'Unpaid' | 'Partially Paid' | 'Overdue', amountPaid?: number) => void;
 }
@@ -45,13 +46,20 @@ export const ClinicBillingManager: React.FC<ClinicBillingManagerProps> = ({
   patients,
   doctors,
   activeBranchFilter,
+  autoOpenCreateModal = false,
   onAddInvoice,
   onUpdateInvoiceStatus
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'Paid' | 'Unpaid' | 'Partially Paid' | 'Overdue'>('all');
   const [selectedInvoice, setSelectedInvoice] = useState<ClinicInvoice | null>(null);
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(autoOpenCreateModal);
+
+  React.useEffect(() => {
+    if (autoOpenCreateModal) {
+      setIsCreateModalOpen(true);
+    }
+  }, [autoOpenCreateModal]);
   const [isPrintModalOpen, setIsPrintModalOpen] = useState(false);
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
   const [partialPaymentAmount, setPartialPaymentAmount] = useState<number>(0);

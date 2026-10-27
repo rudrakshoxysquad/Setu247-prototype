@@ -36,6 +36,7 @@ interface ClinicPatientManagerProps {
   appointments?: ClinicAppointment[];
   prescriptions?: ClinicPrescription[];
   invoices?: ClinicInvoice[];
+  autoOpenRegisterModal?: boolean;
   onRegisterPatient: (newPatient: ClinicPatient) => void;
   onUpdatePatient: (updatedPatient: ClinicPatient) => void;
   onBookAppointmentForPatient?: (patient: ClinicPatient) => void;
@@ -48,6 +49,7 @@ export const ClinicPatientManager: React.FC<ClinicPatientManagerProps> = ({
   appointments = [],
   prescriptions = [],
   invoices = [],
+  autoOpenRegisterModal = false,
   onRegisterPatient,
   onUpdatePatient,
   onBookAppointmentForPatient
@@ -57,7 +59,13 @@ export const ClinicPatientManager: React.FC<ClinicPatientManagerProps> = ({
   const [selectedBranchFilter, setSelectedBranchFilter] = useState('all');
 
   // Modals
-  const [isRegisterModalOpen, setIsRegisterModalOpen] = useState(false);
+  const [isRegisterModalOpen, setIsRegisterModalOpen] = useState(autoOpenRegisterModal);
+
+  React.useEffect(() => {
+    if (autoOpenRegisterModal) {
+      setIsRegisterModalOpen(true);
+    }
+  }, [autoOpenRegisterModal]);
   const [activePatientProfile, setActivePatientProfile] = useState<ClinicPatient | null>(null);
   const [activeProfileTab, setActiveProfileTab] = useState<'info' | 'appointments' | 'prescriptions' | 'billing'>('info');
   const [editingPatient, setEditingPatient] = useState<ClinicPatient | null>(null);

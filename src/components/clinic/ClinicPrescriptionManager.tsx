@@ -33,6 +33,7 @@ interface ClinicPrescriptionManagerProps {
   appointments?: ClinicAppointment[];
   branches?: ClinicBranch[];
   activeBranchFilter?: string;
+  autoOpenCreateModal?: boolean;
   onCreatePrescription?: (newRx: ClinicPrescription) => void;
   onAddPrescription?: (newRx: ClinicPrescription) => void;
   onReferToPharmacy?: (rx: ClinicPrescription) => void;
@@ -45,6 +46,7 @@ export const ClinicPrescriptionManager: React.FC<ClinicPrescriptionManagerProps>
   appointments = [],
   branches = [],
   activeBranchFilter = 'all',
+  autoOpenCreateModal = false,
   onCreatePrescription,
   onAddPrescription,
   onReferToPharmacy
@@ -52,7 +54,13 @@ export const ClinicPrescriptionManager: React.FC<ClinicPrescriptionManagerProps>
   const handleAddPrescription = onAddPrescription || onCreatePrescription;
   const { showToast } = usePlatform();
   const [searchQuery, setSearchQuery] = useState('');
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(autoOpenCreateModal);
+
+  React.useEffect(() => {
+    if (autoOpenCreateModal) {
+      setIsCreateModalOpen(true);
+    }
+  }, [autoOpenCreateModal]);
   const [previewPrescription, setPreviewPrescription] = useState<ClinicPrescription | null>(null);
 
   // Form states

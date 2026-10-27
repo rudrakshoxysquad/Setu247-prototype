@@ -76,6 +76,12 @@ export const ClinicPortal: React.FC = () => {
 
   // Navigation Screen State
   const [activeScreen, setActiveScreen] = useState<ClinicScreen>('dashboard');
+  const [pendingQuickAction, setPendingQuickAction] = useState<string | null>(null);
+
+  const navigateToScreen = (screen: ClinicScreen, quickAction?: string) => {
+    setPendingQuickAction(quickAction || null);
+    setActiveScreen(screen);
+  };
 
   // Global Active Branch Filter ('all' or branch id like 'b1', 'b2', 'b3')
   const [activeBranchFilter, setActiveBranchFilter] = useState<string>('all');
@@ -385,7 +391,7 @@ export const ClinicPortal: React.FC = () => {
                 <button
                   key={item.id}
                   id={`clinic-nav-${item.id}`}
-                  onClick={() => setActiveScreen(item.id)}
+                  onClick={() => navigateToScreen(item.id)}
                   className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${isActive
                       ? 'bg-sky-600 text-white shadow-xs font-bold'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
@@ -464,7 +470,7 @@ export const ClinicPortal: React.FC = () => {
             </select>
 
             <button
-              onClick={() => setActiveScreen('notifications')}
+              onClick={() => navigateToScreen('notifications')}
               className="relative p-2 text-slate-500 hover:text-sky-600 hover:bg-sky-50 rounded-xl border border-slate-200 transition-colors"
               title="Notifications"
             >
@@ -489,7 +495,14 @@ export const ClinicPortal: React.FC = () => {
             invoices={invoices}
             notifications={notifications}
             activeBranchFilter={activeBranchFilter}
-            onNavigate={(screen) => setActiveScreen(screen)}
+            onNavigate={(screen) => navigateToScreen(screen)}
+            onOpenRegisterPatientModal={() => navigateToScreen('patients', 'register-patient')}
+            onOpenBookAppointmentModal={() => navigateToScreen('appointments', 'book-appointment')}
+            onOpenAddDoctorModal={() => navigateToScreen('doctors', 'add-doctor')}
+            onOpenCreatePrescriptionModal={() => navigateToScreen('prescriptions', 'create-prescription')}
+            onOpenCreateInvoiceModal={() => navigateToScreen('billing', 'create-invoice')}
+            onOpenPharmacyReferralModal={() => navigateToScreen('pharmacy-referrals', 'pharmacy-referral')}
+            onOpenLabReferralModal={() => navigateToScreen('lab-referrals', 'lab-referral')}
           />
         )}
 
@@ -520,6 +533,7 @@ export const ClinicPortal: React.FC = () => {
             branches={branches}
             appointments={appointments}
             activeBranchFilter={activeBranchFilter}
+            autoOpenAddModal={pendingQuickAction === 'add-doctor'}
             onAddDoctor={handleAddDoctor}
             onEditDoctor={handleEditDoctor}
             onToggleStatus={handleToggleDoctorStatus}
@@ -534,9 +548,10 @@ export const ClinicPortal: React.FC = () => {
             appointments={appointments}
             prescriptions={prescriptions}
             invoices={invoices}
+            autoOpenRegisterModal={pendingQuickAction === 'register-patient'}
             onRegisterPatient={handleRegisterPatient}
             onUpdatePatient={handleUpdatePatient}
-            onBookAppointmentForPatient={() => setActiveScreen('appointments')}
+            onBookAppointmentForPatient={() => navigateToScreen('appointments')}
           />
         )}
 
@@ -547,6 +562,7 @@ export const ClinicPortal: React.FC = () => {
             doctors={doctors}
             branches={branches}
             activeBranchFilter={activeBranchFilter}
+            autoOpenBookModal={pendingQuickAction === 'book-appointment'}
             onBookAppointment={handleBookAppointment}
             onUpdateStatus={handleUpdateAppointmentStatus}
             onReschedule={handleRescheduleAppointment}
@@ -561,7 +577,7 @@ export const ClinicPortal: React.FC = () => {
             branches={branches}
             activeBranchFilter={activeBranchFilter}
             onBookFromSlot={(date: string, time: string, doctorId?: string, branchId?: string) => {
-              setActiveScreen('appointments');
+              navigateToScreen('appointments', 'book-appointment');
             }}
           />
         )}
@@ -573,6 +589,7 @@ export const ClinicPortal: React.FC = () => {
             doctors={doctors}
             branches={branches}
             activeBranchFilter={activeBranchFilter}
+            autoOpenCreateModal={pendingQuickAction === 'create-prescription'}
             onAddPrescription={handleAddPrescription}
           />
         )}
@@ -584,6 +601,7 @@ export const ClinicPortal: React.FC = () => {
             patients={patients}
             doctors={doctors}
             activeBranchFilter={activeBranchFilter}
+            autoOpenCreateModal={pendingQuickAction === 'create-invoice'}
             onAddInvoice={handleAddInvoice}
             onUpdateInvoiceStatus={handleUpdateInvoiceStatus}
           />
@@ -597,6 +615,7 @@ export const ClinicPortal: React.FC = () => {
             doctors={doctors}
             branches={branches}
             activeBranchFilter={activeBranchFilter}
+            autoOpenCreateModal={pendingQuickAction === 'pharmacy-referral'}
             onAddReferral={handleAddPharmacyReferral}
             onUpdateStatus={handleUpdatePharmacyStatus}
           />
@@ -609,6 +628,7 @@ export const ClinicPortal: React.FC = () => {
             doctors={doctors}
             branches={branches}
             activeBranchFilter={activeBranchFilter}
+            autoOpenCreateModal={pendingQuickAction === 'lab-referral'}
             onAddReferral={handleAddLabReferral}
             onUpdateStatus={handleUpdateLabStatus}
           />
@@ -619,7 +639,7 @@ export const ClinicPortal: React.FC = () => {
             notifications={notifications}
             onMarkAsRead={handleMarkNotificationRead}
             onMarkAllAsRead={handleMarkAllNotificationsRead}
-            onNavigateToScreen={(scr) => setActiveScreen(scr)}
+            onNavigateToScreen={(scr) => navigateToScreen(scr)}
           />
         )}
 

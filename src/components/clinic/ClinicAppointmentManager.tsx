@@ -40,6 +40,7 @@ interface ClinicAppointmentManagerProps {
   onReschedule?: (aptId: string, date: string, timeSlot: string, branchId?: string) => void;
   onRescheduleAppointment?: (aptId: string, date: string, timeSlot: string, branchId: string) => void;
   onReassignDoctor?: (aptId: string, doctorId: string, doctorName: string, specialty?: string) => void;
+  autoOpenBookModal?: boolean;
   onOpenPatientDossier?: (patient: ClinicPatient) => void;
   onOpenCreatePrescriptionForAppointment?: (apt: ClinicAppointment) => void;
   onOpenCreateInvoiceForAppointment?: (apt: ClinicAppointment) => void;
@@ -52,6 +53,7 @@ export const ClinicAppointmentManager: React.FC<ClinicAppointmentManagerProps> =
   branches,
   selectedBranchId,
   activeBranchFilter,
+  autoOpenBookModal = false,
   onBookAppointment,
   onUpdateStatus,
   onUpdateAppointmentStatus,
@@ -80,7 +82,13 @@ export const ClinicAppointmentManager: React.FC<ClinicAppointmentManagerProps> =
   }, [activeBranchFilter]);
 
   // Modals
-  const [isBookModalOpen, setIsBookModalOpen] = useState(false);
+  const [isBookModalOpen, setIsBookModalOpen] = useState(autoOpenBookModal);
+
+  React.useEffect(() => {
+    if (autoOpenBookModal) {
+      setIsBookModalOpen(true);
+    }
+  }, [autoOpenBookModal]);
   const [viewingAppointment, setViewingAppointment] = useState<ClinicAppointment | null>(null);
   const [reschedulingAppointment, setReschedulingAppointment] = useState<ClinicAppointment | null>(null);
   const [reassigningAppointment, setReassigningAppointment] = useState<ClinicAppointment | null>(null);
