@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { usePlatform } from '../../context/PlatformContext';
 import { labService } from '../../services/labService';
 import { LabUser } from '../../types/laboratory';
+import { PreLoginHelpSupport } from '../common/PreLoginHelpSupport';
 import {
   FlaskConical,
   ShieldCheck,
@@ -415,6 +416,10 @@ export const LabAuth: React.FC<LabAuthProps> = ({ onSuccess }) => {
           </form>
         )}
 
+        <PreLoginHelpSupport
+          portalRole="laboratory"
+          portalName="Diagnostic Laboratory & Pathology"
+        />
       </div>
 
       {/* Accreditation Footer */}

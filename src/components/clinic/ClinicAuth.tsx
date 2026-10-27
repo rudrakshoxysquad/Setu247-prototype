@@ -19,6 +19,7 @@ import {
   Stethoscope,
   Layers
 } from 'lucide-react';
+import { PreLoginHelpSupport } from '../common/PreLoginHelpSupport';
 
 export const ClinicAuth: React.FC = () => {
   const { loginClinic, showToast } = usePlatform();
@@ -497,6 +498,12 @@ export const ClinicAuth: React.FC = () => {
               </button>
             </div>
           )}
+
+          {/* Pre-Login Need Help & Support Section */}
+          <PreLoginHelpSupport
+            portalRole="clinic"
+            portalName="Clinic & Polyclinic Network"
+          />
 
         </div>
       </div>

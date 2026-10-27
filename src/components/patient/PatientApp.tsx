@@ -11,13 +11,13 @@ import {
   Stethoscope,
   Pill,
   FlaskConical,
-  Siren,
-  CreditCard
+  Siren
 } from 'lucide-react';
 import { PatientHome } from './PatientHome';
 import { DoctorSearch } from './DoctorSearch';
 import { DoctorDetail } from './DoctorDetail';
 import { AppointmentList } from './AppointmentList';
+import { ServicesProvided } from './ServicesProvided';
 import { TelehealthRoom } from './TelehealthRoom';
 import { LabRadiologyDiscovery } from './LabRadiologyDiscovery';
 import { PharmacyDiscovery } from './PharmacyDiscovery';
@@ -43,15 +43,20 @@ export const PatientApp: React.FC = () => {
     patientViewMode,
     setIsAiDrawerOpen,
     appointments,
+    serviceBookings,
     patientAuth
   } = usePlatform();
 
   const confirmedCount = appointments.filter(a => a.status === 'confirmed').length;
+  const activeServiceCount = serviceBookings.filter(b => b.status === 'confirmed' || b.status === 'in-progress').length;
+  const totalActiveBookingsCount = confirmedCount + activeServiceCount;
 
   const renderScreen = () => {
     switch (patientScreen) {
       case 'home':
         return <PatientHome />;
+      case 'services':
+        return <ServicesProvided />;
       case 'doctors':
         return <DoctorSearch />;
       case 'doctor-detail':
@@ -203,6 +208,7 @@ export const PatientApp: React.FC = () => {
             </button>
 
             <button
+              id="nav-patient-bookings"
               onClick={() => setPatientScreen('appointments')}
               className={`flex-1 min-w-0 relative flex flex-col items-center gap-0.5 p-1 rounded-xl transition-colors ${patientScreen === 'appointments' || patientScreen === 'telehealth'
                 ? 'text-sky-600 font-bold'
@@ -210,9 +216,11 @@ export const PatientApp: React.FC = () => {
                 }`}
             >
               <Calendar className="w-4 sm:w-5 h-4 sm:h-5 flex-shrink-0" />
-              <span className="text-[9px] sm:text-[10px] truncate">Visits</span>
-              {confirmedCount > 0 && (
-                <span className="absolute top-0 right-2 w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="text-[9px] sm:text-[10px] truncate">Bookings</span>
+              {totalActiveBookingsCount > 0 && (
+                <span className="absolute top-0 right-2 px-1 min-w-[15px] h-3.5 rounded-full bg-emerald-500 text-[9px] font-extrabold text-white flex items-center justify-center animate-pulse">
+                  {totalActiveBookingsCount}
+                </span>
               )}
             </button>
 

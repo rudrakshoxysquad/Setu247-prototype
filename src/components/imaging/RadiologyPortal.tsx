@@ -27,8 +27,10 @@ import {
   LogOut,
   Lock,
   ChevronRight,
-  Activity
+  Activity,
+  LifeBuoy
 } from 'lucide-react';
+import { UserSupportCenter } from '../support/UserSupportCenter';
 
 export type RadiologyTab =
   | 'dashboard'
@@ -38,7 +40,8 @@ export type RadiologyTab =
   | 'worklist'
   | 'billing'
   | 'referrals'
-  | 'auth';
+  | 'auth'
+  | 'support';
 
 export const RadiologyPortal: React.FC = () => {
   const { setRole, showToast } = usePlatform();
@@ -77,7 +80,8 @@ export const RadiologyPortal: React.FC = () => {
     { id: 'worklist' as const, name: 'Worklist & Reports', icon: FileText, count: stats.reportsPending, countLabel: 'Pending' },
     { id: 'billing' as const, name: 'Payment & Billing', icon: Receipt, count: stats.pendingInvoicesCount, countLabel: 'Due' },
     { id: 'referrals' as const, name: 'Doctor Referrals', icon: Stethoscope, count: stats.activeDoctorReferralsCount },
-    { id: 'auth' as const, name: 'Login & Registration', icon: UserCheck }
+    { id: 'auth' as const, name: 'Login & Registration', icon: UserCheck },
+    { id: 'support' as const, name: 'Support & Helpdesk', icon: LifeBuoy }
   ];
 
   return (
@@ -275,6 +279,13 @@ export const RadiologyPortal: React.FC = () => {
           <RadiologyAuth
             onSuccess={() => setActiveTab('dashboard')}
           />
+        )}
+
+        {/* 9. Support & Helpdesk */}
+        {activeTab === 'support' && (
+          <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs">
+            <UserSupportCenter userRole="radiology" />
+          </div>
         )}
       </main>
     </div>

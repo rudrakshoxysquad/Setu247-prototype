@@ -27,7 +27,8 @@ import {
   ChevronRight,
   Sparkles,
   Info,
-  Ban
+  Ban,
+  LifeBuoy
 } from 'lucide-react';
 import { MOCK_BLOOD_BANKS, MOCK_BLOOD_DONORS, MOCK_EQUIPMENTS } from '../../mock/mockData';
 import { MedicalEquipment } from '../../types';
@@ -47,6 +48,7 @@ export const EmergencyHub: React.FC<EmergencyHubProps> = ({ initialTab = 'ambula
     clearBloodRequest,
     addPaymentRecord,
     patientAuth,
+    bookService,
     showToast 
   } = usePlatform();
 
@@ -156,6 +158,23 @@ export const EmergencyHub: React.FC<EmergencyHubProps> = ({ initialTab = 'ambula
       }
     });
 
+    bookService({
+      category: 'equipment',
+      categoryTitle: 'Medical Equipment',
+      title: `${selectedEquipment.name} (${modeText})`,
+      providerName: 'Prancura MedEquip Express Hub',
+      date: new Date().toISOString().split('T')[0],
+      timeSlot: '24x7 Active Unit',
+      status: 'in-progress',
+      fee: total,
+      paymentStatus: 'paid',
+      paymentMethod: 'UPI / Online Health Card',
+      mode: 'Rental Dispatch',
+      patientName: patientAuth.user?.name || 'Arjun Sharma',
+      patientRelation: 'Self',
+      notes: `Order Ref #${orderId}. Emergency doorstep setup with trained technician.`
+    });
+
     setEquipmentOrderPlaced({
       equipment: selectedEquipment,
       orderId,
@@ -191,8 +210,16 @@ export const EmergencyHub: React.FC<EmergencyHubProps> = ({ initialTab = 'ambula
           </div>
         </div>
 
-        {/* Speed Dial 112 / 108 */}
+        {/* Emergency Speed Dial & Support Desk */}
         <div className="flex items-center gap-1.5">
+          <button
+            onClick={() => setPatientScreen('support')}
+            className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white border border-rose-200 text-rose-700 text-xs font-bold shadow-2xs hover:bg-rose-50 transition-colors cursor-pointer"
+            title="Open Emergency Support Desk"
+          >
+            <LifeBuoy className="w-3.5 h-3.5 text-rose-600" />
+            <span>Help Desk</span>
+          </button>
           <a
             href="tel:108"
             className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-rose-600 text-white text-xs font-bold shadow-xs hover:bg-rose-700 transition-colors"

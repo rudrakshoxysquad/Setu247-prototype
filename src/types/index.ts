@@ -76,7 +76,30 @@ export type PatientScreen =
   | 'payments'
   | 'referrals'
   | 'share-settings'
-  | 'support';
+  | 'support'
+  | 'services';
+
+export interface PatientServiceBooking {
+  id: string;
+  bookingRef: string;
+  category: 'doctor' | 'laboratory' | 'paramedical' | 'equipment' | 'ambulance';
+  categoryTitle: string;
+  title: string;
+  providerName: string;
+  providerAvatar?: string;
+  date: string;
+  timeSlot: string;
+  status: 'confirmed' | 'in-progress' | 'completed' | 'cancelled';
+  fee: number;
+  paymentStatus: 'paid' | 'pending' | 'refunded';
+  paymentMethod: string;
+  mode: string;
+  patientName: string;
+  patientRelation?: string;
+  notes?: string;
+  prescription?: Prescription;
+  appointmentId?: string;
+}
 
 export interface PaymentRecord {
   id: string;
@@ -659,7 +682,7 @@ export interface AmbulanceVehicleProfile {
 
 export type ParamedicDutyStatus = 'On Duty' | 'Off Duty' | 'On Break';
 
-export type ParamedicTab = 'home' | 'assignments' | 'patients' | 'notifications' | 'profile';
+export type ParamedicTab = 'home' | 'assignments' | 'patients' | 'notifications' | 'profile' | 'support';
 
 export type EmergencyPriority = 'Critical' | 'Urgent' | 'Routine';
 

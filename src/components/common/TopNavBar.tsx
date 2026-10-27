@@ -29,6 +29,7 @@ import {
   Headphones
 } from 'lucide-react';
 import { MobileNavigationDrawer } from './MobileNavigationDrawer';
+import { GlobalSupportModal } from './GlobalSupportModal';
 
 interface TopNavBarProps {
   onOpenGuide: () => void;
@@ -62,6 +63,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
 
   const [showNotifications, setShowNotifications] = useState(false);
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
+  const [isSupportModalOpen, setIsSupportModalOpen] = useState(false);
 
   const unreadCount = notifications.filter(n => n.unread).length;
   const pendingDocsCount = doctors.filter(d => d.verificationStatus === 'pending').length;
@@ -499,6 +501,22 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
               )}
             </div>
 
+            {/* Universal Support & Help Desk Button */}
+            <button
+              id="global-top-support-btn"
+              onClick={() => setIsSupportModalOpen(true)}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 transition-colors flex-shrink-0 cursor-pointer shadow-2xs"
+              title="Open 24/7 Support & Help Desk (All Interfaces)"
+            >
+              <Headphones className="w-3.5 h-3.5 text-sky-600 flex-shrink-0" />
+              <span className="hidden sm:inline">Help Desk</span>
+              {openTicketsCount > 0 && (
+                <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-sky-600 text-white flex-shrink-0">
+                  {openTicketsCount}
+                </span>
+              )}
+            </button>
+
             {/* Ecosystem Guide Modal Button */}
             <button
               onClick={onOpenGuide}
@@ -572,6 +590,12 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
         isOpen={isMobileDrawerOpen}
         onClose={() => setIsMobileDrawerOpen(false)}
         onOpenGuide={onOpenGuide}
+      />
+
+      {/* Universal Support & Help Desk Modal */}
+      <GlobalSupportModal
+        isOpen={isSupportModalOpen}
+        onClose={() => setIsSupportModalOpen(false)}
       />
     </header>
   );

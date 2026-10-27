@@ -19,8 +19,10 @@ import {
   Building2,
   Activity,
   Bell,
-  Lock
+  Lock,
+  LifeBuoy
 } from 'lucide-react';
+import { UserSupportCenter } from '../support/UserSupportCenter';
 import { LabDashboard } from './LabDashboard';
 import { LabAuth } from './LabAuth';
 import { LabPackagesPricing } from './LabPackagesPricing';
@@ -46,7 +48,8 @@ export type LaboratoryTab =
   | 'reports'
   | 'billing-payments'
   | 'admin-catalog'
-  | 'report-preview';
+  | 'report-preview'
+  | 'support';
 
 export const LaboratoryPortal: React.FC = () => {
   const { setRole, showToast } = usePlatform();
@@ -84,6 +87,7 @@ export const LaboratoryPortal: React.FC = () => {
     { id: 'result-entry' as const, name: 'Result Entry & Flagging', icon: FlaskConical },
     { id: 'verification' as const, name: 'Pathologist Verification', icon: FileCheck2 },
     { id: 'admin-catalog' as const, name: 'Test Catalog & Ranges', icon: Settings },
+    { id: 'support' as const, name: 'Support & Helpdesk', icon: LifeBuoy },
   ];
 
   const handleSelectOrder = (
@@ -275,6 +279,13 @@ export const LaboratoryPortal: React.FC = () => {
 
         {/* 11. Test Catalog & Reference Ranges Admin */}
         {activeTab === 'admin-catalog' && <LabTestCatalogAdmin />}
+
+        {/* 12. Support & Helpdesk */}
+        {activeTab === 'support' && (
+          <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs">
+            <UserSupportCenter userRole="laboratory" />
+          </div>
+        )}
       </main>
 
     </div>

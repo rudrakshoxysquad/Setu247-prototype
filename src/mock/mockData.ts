@@ -1,4 +1,4 @@
-import { Doctor, Appointment, LabTest, Medicine, BloodDonor, BloodBank, Ambulance, SupportTicket, InsurancePolicy, NotificationItem, PaymentRecord, MedicalEquipment, InsuranceClaim, HospitalFacility, ReviewItem, PatientUser, DoctorUser, AdminUser, StaffMember, PharmacyPartner, PharmacyReferralRecord, UserReferralRecord } from '../types';
+import { Doctor, Appointment, PatientServiceBooking, LabTest, Medicine, BloodDonor, BloodBank, Ambulance, SupportTicket, InsurancePolicy, NotificationItem, PaymentRecord, MedicalEquipment, InsuranceClaim, HospitalFacility, ReviewItem, PatientUser, DoctorUser, AdminUser, StaffMember, PharmacyPartner, PharmacyReferralRecord, UserReferralRecord } from '../types';
 
 export const INITIAL_DOCTORS: Doctor[] = [
   {
@@ -264,6 +264,85 @@ export const INITIAL_APPOINTMENTS: Appointment[] = [
       ],
       advice: 'Steam inhalation twice daily. Adequate hydration (min 2.5L water/day). Avoid cold drinks. Review if fever exceeds 101°F.'
     }
+  }
+];
+
+export const INITIAL_SERVICE_BOOKINGS: PatientServiceBooking[] = [
+  {
+    id: 's-book-1',
+    bookingRef: 'PRAN-LAB-301',
+    category: 'laboratory',
+    categoryTitle: 'Diagnostic Lab',
+    title: 'Full Body Wellness Screening (78 Tests)',
+    providerName: 'Metropolis Certified Diagnostics Hub',
+    providerAvatar: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=200',
+    date: '2026-10-17',
+    timeSlot: '07:30 AM - 08:30 AM',
+    status: 'confirmed',
+    fee: 1499,
+    paymentStatus: 'paid',
+    paymentMethod: 'UPI (arjun@okhdfc)',
+    mode: 'Home Sample Collection',
+    patientName: 'Arjun Sharma',
+    patientRelation: 'Self',
+    notes: '12 hours fasting required. Certified phlebotomist will arrive with barcoded vacutainer tubes.'
+  },
+  {
+    id: 's-book-2',
+    bookingRef: 'PRAN-CARE-108',
+    category: 'paramedical',
+    categoryTitle: 'Home Care / Paramedic',
+    title: 'Post-Surgical Nursing & Physiotherapy Session',
+    providerName: 'CarePlus Home Paramedics Network',
+    providerAvatar: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&q=80&w=200',
+    date: '2026-10-18',
+    timeSlot: '09:00 AM - 01:00 PM',
+    status: 'confirmed',
+    fee: 1200,
+    paymentStatus: 'paid',
+    paymentMethod: 'UPI',
+    mode: 'Home Care Shift',
+    patientName: 'Arjun Sharma',
+    patientRelation: 'Self',
+    notes: 'Assigned Staff: Anita Roy (Senior Critical Care Nurse). Physical mobility evaluation and wound care.'
+  },
+  {
+    id: 's-book-3',
+    bookingRef: 'PRAN-EQ-442',
+    category: 'equipment',
+    categoryTitle: 'Emergency Equipment',
+    title: 'Portable 5L Medical Oxygen Concentrator (Rental)',
+    providerName: 'MedEquip Express Healthcare Hub',
+    providerAvatar: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=200',
+    date: '2026-10-14',
+    timeSlot: '24x7 Active Unit',
+    status: 'in-progress',
+    fee: 2500,
+    paymentStatus: 'paid',
+    paymentMethod: 'HDFC Credit Card (ending 4819)',
+    mode: 'Rental Dispatch',
+    patientName: 'Arjun Sharma',
+    patientRelation: 'Self',
+    notes: 'Unit #EQ-442 verified and sterilized. 24x7 emergency backup cylinder dispatched with technician.'
+  },
+  {
+    id: 's-book-4',
+    bookingRef: 'PRAN-LAB-208',
+    category: 'laboratory',
+    categoryTitle: 'Diagnostic Lab',
+    title: 'Lipid Profile & HbA1c Diabetes Monitoring',
+    providerName: 'Thyrocare Central Diagnostics',
+    providerAvatar: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=200',
+    date: '2026-09-28',
+    timeSlot: '08:00 AM - 09:00 AM',
+    status: 'completed',
+    fee: 699,
+    paymentStatus: 'paid',
+    paymentMethod: 'UPI',
+    mode: 'Home Sample Collection',
+    patientName: 'Arjun Sharma',
+    patientRelation: 'Self',
+    notes: 'Digital Lab report verified by Pathologist Dr. N. Varma. Report available in ABHA Locker.'
   }
 ];
 

@@ -16,6 +16,7 @@ import {
   Cpu,
   AlertTriangle
 } from 'lucide-react';
+import { PreLoginHelpSupport } from '../common/PreLoginHelpSupport';
 
 export const AdminAuth: React.FC = () => {
   const { loginAdmin, showToast } = usePlatform();
@@ -232,6 +233,12 @@ export const AdminAuth: React.FC = () => {
             <ArrowRight className="w-4 h-4 text-sky-600 group-hover:translate-x-1 transition-transform" />
           </button>
         </div>
+
+        {/* Pre-Login Need Help & Support Section */}
+        <PreLoginHelpSupport
+          portalRole="admin"
+          portalName="Super Admin & Compliance"
+        />
 
       </div>
 

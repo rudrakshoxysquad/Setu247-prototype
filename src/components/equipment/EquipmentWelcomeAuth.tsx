@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useEquipmentHub } from '../../hooks/useEquipmentHub';
 import { EquipmentUserRole } from '../../types/equipment';
+import { PreLoginHelpSupport } from '../common/PreLoginHelpSupport';
 import {
   HeartHandshake,
   ShieldCheck,
@@ -591,6 +592,14 @@ export const EquipmentWelcomeAuth: React.FC<EquipmentWelcomeAuthProps> = ({ onAu
             </div>
           </form>
         )}
+
+        {/* Pre-Login Need Help & Support Section */}
+        <div className="px-6 pb-6">
+          <PreLoginHelpSupport
+            portalRole="equipment"
+            portalName="Medical Equipment Resource Hub"
+          />
+        </div>
       </div>
 
       {/* Forgot Password Simulated Modal */}

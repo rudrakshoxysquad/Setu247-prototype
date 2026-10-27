@@ -53,8 +53,11 @@ import {
   Send,
   Timer,
   Plus,
-  Ban
+  Ban,
+  LifeBuoy
 } from 'lucide-react';
+import { UserSupportCenter } from '../support/UserSupportCenter';
+import { PreLoginHelpSupport } from '../common/PreLoginHelpSupport';
 import {
   BloodGroup,
   BloodComponent,
@@ -543,7 +546,8 @@ export const BloodBankPortal: React.FC = () => {
     | 'notifications'
     | 'analytics'
     | 'audit-logs'
-    | 'profile';
+    | 'profile'
+    | 'support';
 
   const [activeTab, setActiveTab] = useState<BloodBankTab>('dashboard');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -1340,6 +1344,12 @@ export const BloodBankPortal: React.FC = () => {
                 <span>1-Click Demo Login as Dr. Devendra Roy (Director)</span>
               </button>
             </div>
+
+            {/* Pre-Login Need Help & Support Section */}
+            <PreLoginHelpSupport
+              portalRole="bloodbank"
+              portalName="Blood Transfusion & Depot Grid"
+            />
           </div>
         </div>
       ) : (
@@ -1536,6 +1546,17 @@ export const BloodBankPortal: React.FC = () => {
               >
                 <Award className="w-4 h-4 flex-shrink-0" />
                 <span>Depot Profile</span>
+              </button>
+
+              <button
+                onClick={() => setActiveTab('support')}
+                className={`flex-shrink-0 md:w-full flex items-center gap-2 sm:gap-3 px-3 py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${activeTab === 'support'
+                    ? 'bg-rose-600 text-white shadow-sm'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 bg-slate-50 md:bg-transparent'
+                  }`}
+              >
+                <LifeBuoy className="w-4 h-4 flex-shrink-0" />
+                <span>Support & Helpdesk</span>
               </button>
             </nav>
 
@@ -3014,6 +3035,13 @@ export const BloodBankPortal: React.FC = () => {
                     </p>
                   </div>
                 </div>
+              </div>
+            )}
+
+            {/* Support & Helpdesk Screen */}
+            {activeTab === 'support' && (
+              <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs animate-in fade-in duration-200">
+                <UserSupportCenter userRole="bloodbank" />
               </div>
             )}
 

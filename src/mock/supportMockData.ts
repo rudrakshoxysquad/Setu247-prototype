@@ -118,6 +118,26 @@ export const INITIAL_HELP_ARTICLES: HelpArticle[] = [
     content: 'If your automated laboratory LIS or imaging PACS connector encounters temporary network latency, the Prancura integration broker triggers exponential backoff retries at 1, 5, and 15 minutes. Ensure port 443 allows egress to api.prancura.health and that HMAC payload signatures match your secret key.',
     readTime: '5 min read',
     helpfulCount: 64
+  },
+  {
+    id: 'faq-7',
+    title: 'Emergency CAD GPS Transponder & Green Corridor Pre-emption Protocol',
+    category: 'Technical',
+    targetRoles: ['ambulance', 'paramedic', 'patient'],
+    summary: 'Troubleshooting vehicle telemetry packet loss, traffic signal prioritization, and hospital triage sync.',
+    content: 'When an Advanced Life Support (ALS) or Basic Life Support (BLS) unit initiates code-red transit, onboard GPS telemetry packets stream at 5-second intervals via encrypted cellular broker. In case of junction packet drops, the local terminal falls back to dead-reckoning INS navigation and triggers local acoustic siren alerts while transmitting the final ETA directly to the designated trauma receiving team.',
+    readTime: '3 min read',
+    helpfulCount: 88
+  },
+  {
+    id: 'faq-8',
+    title: 'Central Blood Depot e-RaktKosh Sync & Cold-Chain IoT Thresholds',
+    category: 'Clinic Operations',
+    targetRoles: ['bloodbank', 'hospital', 'doctor', 'patient'],
+    summary: 'Automated serological test verification, CDSCO Form 28C compliance, and cryogenic alert routing.',
+    content: 'All blood components (PRBC, Platelets, FFP, and Cryoprecipitate) maintain real-time inventory synchronization with the National Blood Grid (e-RaktKosh). Wireless IoT temperature probes trigger multi-channel escalation (SMS + Automated IVR call) if flatbed platelet agitators deviate beyond 20°C-24°C or deep cryo-freezers exceed -18°C for more than 4 minutes.',
+    readTime: '4 min read',
+    helpfulCount: 112
   }
 ];
 

@@ -48,8 +48,11 @@ import {
   ShieldCheck,
   AlertCircle,
   HelpCircle,
-  Printer
+  Printer,
+  LifeBuoy
 } from 'lucide-react';
+import { UserSupportCenter } from '../support/UserSupportCenter';
+import { PreLoginHelpSupport } from '../common/PreLoginHelpSupport';
 import { 
   ParamedicProfile, 
   ParamedicAssignment, 
@@ -633,6 +636,12 @@ export const ParamedicPortal: React.FC = () => {
             <p>Paramedic ID: <code className="text-sky-700 font-mono font-bold">PRM-DEL-809</code> | Staff ID: <code className="text-sky-700 font-mono font-bold">STF-EMS-4402</code></p>
             <p>Password: <code className="text-sky-700 font-mono font-bold">demo123</code></p>
           </div>
+
+          {/* Pre-Login Need Help & Support Section */}
+          <PreLoginHelpSupport
+            portalRole="paramedic"
+            portalName="Paramedical & Emergency Field Triage"
+          />
         </div>
 
         {/* Forgot Password Modal */}
@@ -1746,6 +1755,12 @@ export const ParamedicPortal: React.FC = () => {
               </div>
             )}
 
+            {activeTab === 'support' && (
+              <div className="bg-white rounded-3xl p-4 border border-slate-200 shadow-xs animate-in fade-in duration-200">
+                <UserSupportCenter userRole="paramedic" />
+              </div>
+            )}
+
           </main>
 
           {/* FIXED BOTTOM NAVIGATION BAR (5 TABS) */}
@@ -1811,6 +1826,17 @@ export const ParamedicPortal: React.FC = () => {
             >
               <User className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
               <span className="text-[9px] sm:text-[10px] truncate">Profile</span>
+            </button>
+
+            <button
+              id="paramedic-nav-support"
+              onClick={() => setActiveTab('support')}
+              className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 py-1 rounded-xl cursor-pointer transition-all ${
+                activeTab === 'support' ? 'text-sky-600 font-bold scale-105' : 'text-slate-400 hover:text-slate-600'
+              }`}
+            >
+              <LifeBuoy className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
+              <span className="text-[9px] sm:text-[10px] truncate">Support</span>
             </button>
 
           </nav>

@@ -41,7 +41,7 @@ interface ParamedicalServiceItem {
 }
 
 export const ParamedicalServices: React.FC = () => {
-  const { setPatientScreen, addPaymentRecord, showToast } = usePlatform();
+  const { setPatientScreen, addPaymentRecord, showToast, bookService, patientAuth } = usePlatform();
 
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -273,6 +273,23 @@ export const ParamedicalServices: React.FC = () => {
     ];
     const assignedStaff = staffNames[Math.floor(Math.random() * staffNames.length)];
 
+    bookService({
+      category: 'paramedical',
+      categoryTitle: 'Home Care / Paramedic',
+      title: `${selectedService.name} (${label})`,
+      providerName: assignedStaff,
+      date: startDate,
+      timeSlot: '08:30 AM Shift',
+      status: 'confirmed',
+      fee: total,
+      paymentStatus: 'paid',
+      paymentMethod: 'UPI / Online Health Card',
+      mode: 'Home Visit',
+      patientName: patientAuth.user?.name || patientName || 'Arjun Sharma',
+      patientRelation: 'Self',
+      notes: clinicalNotes || 'Routine clinical bedside observation and vitals charting.'
+    });
+
     setBookingConfirmed({
       service: selectedService,
       assignedStaff,
@@ -376,6 +393,14 @@ export const ParamedicalServices: React.FC = () => {
           <div className="flex items-center justify-between text-[11px] text-slate-600 pt-1 border-t border-emerald-200/60">
             <span>Staff Assigned: <strong>{bookingConfirmed.assignedStaff}</strong></span>
             <span className="font-bold text-emerald-700">₹{bookingConfirmed.total.toLocaleString()} Paid</span>
+          </div>
+          <div className="pt-2 flex justify-end">
+            <button
+              onClick={() => setPatientScreen('appointments')}
+              className="text-xs font-bold text-emerald-800 bg-emerald-100 hover:bg-emerald-200 px-3 py-1 rounded-xl transition-colors cursor-pointer"
+            >
+              View in My Bookings →
+            </button>
           </div>
         </div>
       )}

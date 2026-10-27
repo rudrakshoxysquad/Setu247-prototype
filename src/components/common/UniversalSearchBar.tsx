@@ -218,15 +218,27 @@ export const ECOSYSTEM_SECTIONS: SectionItemDef[] = [
     screen: 'paramedical'
   },
   {
+    id: 'sec-services-provided',
+    title: 'Healthcare Services Provided by Us',
+    subtitle: 'Explore all 12 verified healthcare ecosystem services provided by Prancura',
+    categoryLabel: 'Our Services',
+    categoryBadgeColor: 'bg-sky-50 text-sky-700 border-sky-200',
+    icon: Sparkles,
+    badge: 'Official Services',
+    searchTokens: ['services', 'our services', 'services provided', 'services provided by us', 'explore more', 'explore services', 'healthcare services', 'all services'],
+    actionLabel: 'Explore Services',
+    screen: 'services'
+  },
+  {
     id: 'sec-appointments',
-    title: 'My Appointments & Consultations',
-    subtitle: 'Track scheduled visits, upcoming consultations & past doctor history',
-    categoryLabel: 'Visits',
+    title: 'My Bookings & Consultations',
+    subtitle: 'Track scheduled visits, upcoming consultations, lab tests & care shifts',
+    categoryLabel: 'Bookings',
     categoryBadgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     icon: Calendar,
-    badge: 'Appointments',
-    searchTokens: ['appointments', 'visits', 'booking', 'schedule', 'doctor visit', 'my visits', 'upcoming consultation', 'consultation history'],
-    actionLabel: 'View Visits',
+    badge: 'My Bookings',
+    searchTokens: ['bookings', 'my bookings', 'appointments', 'visits', 'booking', 'schedule', 'doctor visit', 'my visits', 'upcoming consultation', 'consultation history', 'lab booking'],
+    actionLabel: 'View Bookings',
     screen: 'appointments'
   },
   {

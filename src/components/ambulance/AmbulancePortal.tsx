@@ -42,8 +42,11 @@ import {
   PhoneCall, 
   Gauge, 
   Lock,
-  Boxes
+  Boxes,
+  LifeBuoy
 } from 'lucide-react';
+import { UserSupportCenter } from '../support/UserSupportCenter';
+import { PreLoginHelpSupport } from '../common/PreLoginHelpSupport';
 import { 
   AmbulanceEmergencyRequest, 
   AmbulanceVehicleProfile, 
@@ -293,7 +296,7 @@ export const AmbulancePortal: React.FC = () => {
   const [portalMode, setPortalMode] = useState<'crew' | 'dispatcher'>('crew');
 
   // Mobile Bottom Navigation Tabs
-  type MobileTab = 'home' | 'requests' | 'map' | 'notifications' | 'profile';
+  type MobileTab = 'home' | 'requests' | 'map' | 'notifications' | 'profile' | 'support';
   const [activeTab, setActiveTab] = useState<MobileTab>('home');
 
   // Data States
@@ -608,6 +611,20 @@ export const AmbulancePortal: React.FC = () => {
             </button>
           </div>
 
+          {/* Support Helpdesk Button */}
+          <button
+            onClick={() => setActiveTab('support')}
+            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer flex items-center gap-1.5 ${
+              activeTab === 'support'
+                ? 'bg-sky-600 text-white border-sky-600 shadow-xs'
+                : 'bg-sky-50 hover:bg-sky-100 text-sky-700 border-sky-200'
+            }`}
+            title="Emergency Support & Helpdesk"
+          >
+            <LifeBuoy className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Help Desk</span>
+          </button>
+
           {/* Handheld Device Frame Toggle */}
           {portalMode === 'crew' && (
             <button
@@ -726,9 +743,22 @@ export const AmbulancePortal: React.FC = () => {
               <Sparkles className="w-3.5 h-3.5 text-sky-600" />
               <span>1-Click Demo Login (Unit AMB-ALS-9912)</span>
             </button>
+
+            {/* Pre-Login Need Help & Support Section */}
+            <PreLoginHelpSupport
+              portalRole="ambulance"
+              portalName="108 Emergency Ambulance Network"
+            />
           </div>
         </div>
       ) : portalMode === 'dispatcher' ? (
+        activeTab === 'support' ? (
+          <div className="flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto w-full">
+            <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-card">
+              <UserSupportCenter userRole="ambulance" />
+            </div>
+          </div>
+        ) : (
         /* ======================================================== */
         /* 4. DISPATCHER CONSOLE VIEW (HQ DESK) */
         /* ======================================================== */
@@ -826,19 +856,20 @@ export const AmbulancePortal: React.FC = () => {
             </div>
           </div>
         </div>
+        )
       ) : (
         /* ======================================================== */
         /* 5. MOBILE-FIRST AMBULANCE RESPONDER WORKSPACE */
         /* ======================================================== */
         <div className={`flex-1 flex flex-col mx-auto w-full transition-all duration-300 ${
-          isMobileFrameView 
+          isMobileFrameView && activeTab !== 'support'
             ? 'w-full sm:max-w-md p-0 sm:px-2 sm:my-2 justify-center items-center' 
             : 'max-w-4xl px-3 sm:px-4 py-3 sm:py-4'
         }`}>
           
           {/* Smartphone Container Shell - Seamless edge-to-edge on mobile, framed on desktop */}
           <div className={`bg-white text-slate-800 flex flex-col overflow-hidden relative transition-all duration-300 ${
-            isMobileFrameView
+            isMobileFrameView && activeTab !== 'support'
               ? 'w-full h-[calc(100dvh-142px)] sm:h-[760px] sm:max-h-[86vh] sm:rounded-[38px] sm:border-4 sm:border-slate-300 sm:shadow-2xl rounded-none border-0 shadow-none'
               : 'w-full flex-1 rounded-3xl border border-slate-200 shadow-xl min-h-[750px]'
           }`}>
@@ -1322,6 +1353,13 @@ export const AmbulancePortal: React.FC = () => {
                 </div>
               )}
 
+              {/* Support & Helpdesk Screen */}
+              {activeTab === 'support' && (
+                <div className="bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 shadow-xs animate-in fade-in duration-200">
+                  <UserSupportCenter userRole="ambulance" />
+                </div>
+              )}
+
             </div>
 
             {/* ---------------------------------------------------- */}
@@ -1381,6 +1419,16 @@ export const AmbulancePortal: React.FC = () => {
               >
                 <Gauge className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
                 <span className="text-[9px] sm:text-[10px] truncate">Unit ALS</span>
+              </button>
+
+              <button
+                onClick={() => setActiveTab('support')}
+                className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 transition-all cursor-pointer ${
+                  activeTab === 'support' ? 'text-sky-600 font-bold scale-105' : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                <LifeBuoy className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
+                <span className="text-[9px] sm:text-[10px] truncate">Support</span>
               </button>
             </div>
 

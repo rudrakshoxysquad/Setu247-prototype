@@ -23,11 +23,11 @@ import {
   Building2,
   Stethoscope
 } from 'lucide-react';
-import { SupportTicket, TicketCategory, TicketPriority } from '../../types/support';
+import { SupportTicket, TicketCategory, TicketPriority, RequesterRole } from '../../types/support';
 import { INITIAL_HELP_ARTICLES } from '../../mock/supportMockData';
 
 interface UserSupportCenterProps {
-  userRole: 'patient' | 'doctor' | 'clinic';
+  userRole: RequesterRole;
   onBack?: () => void;
   clinicBranchName?: string;
 }
@@ -85,11 +85,83 @@ export const UserSupportCenter: React.FC<UserSupportCenterProps> = ({
         avatar: doctorAuth.user?.avatar || 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=120'
       };
     }
+    if (userRole === 'clinic') {
+      return {
+        name: clinicAuth.user?.name || 'Apollo Medical Center Hub',
+        email: clinicAuth.user?.email || 'contact@apolloclinic.com',
+        phone: '+91 80 2520 8800',
+        avatar: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=120'
+      };
+    }
+    if (userRole === 'hospital') {
+      return {
+        name: 'Apollo Multispecialty EHR Desk',
+        email: 'hospital-support@apollohospitals.demo',
+        phone: '+91 80 2630 9000',
+        avatar: 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&q=80&w=120'
+      };
+    }
+    if (userRole === 'laboratory') {
+      return {
+        name: 'Metropolis Lab Operations Desk',
+        email: 'lab-ops@metropolis.demo',
+        phone: '+91 22 6119 5000',
+        avatar: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=120'
+      };
+    }
+    if (userRole === 'radiology') {
+      return {
+        name: 'Star Imaging & Modality Hub',
+        email: 'pacs-ops@starimaging.demo',
+        phone: '+91 11 4920 1100',
+        avatar: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=120'
+      };
+    }
+    if (userRole === 'pharmacy') {
+      return {
+        name: 'Apollo Galleria Pharmacy Terminal',
+        email: 'pharma-care@apollo.demo',
+        phone: '+91 80 4120 7700',
+        avatar: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&q=80&w=120'
+      };
+    }
+    if (userRole === 'bloodbank') {
+      return {
+        name: 'Rotary Blood Bank & Component Depot',
+        email: 'bloodbank-ops@rotary.demo',
+        phone: '+91 11 2341 5500',
+        avatar: 'https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&q=80&w=120'
+      };
+    }
+    if (userRole === 'ambulance') {
+      return {
+        name: '108 Fleet EMS Dispatch Desk',
+        email: 'ems-dispatch@108fleet.demo',
+        phone: '108',
+        avatar: 'https://images.unsplash.com/photo-1587745416684-47953f16f02f?auto=format&fit=crop&q=80&w=120'
+      };
+    }
+    if (userRole === 'paramedic') {
+      return {
+        name: 'CarePlus Paramedical Field Unit',
+        email: 'paramedic-care@careplus.demo',
+        phone: '+91 98450 12345',
+        avatar: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&q=80&w=120'
+      };
+    }
+    if (userRole === 'equipment') {
+      return {
+        name: 'MedEquip Logistics & Inventory Hub',
+        email: 'equipment-hub@prancura.demo',
+        phone: '+91 80 6700 8899',
+        avatar: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=120'
+      };
+    }
     return {
-      name: clinicAuth.user?.name || 'Apollo Medical Center Hub',
-      email: clinicAuth.user?.email || 'contact@apolloclinic.com',
-      phone: '+91 80 2520 8800',
-      avatar: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=120'
+      name: 'Prancura Guest / User',
+      email: 'guest@prancura.health',
+      phone: '+91 90000 00000',
+      avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=120'
     };
   })();
 
@@ -105,10 +177,13 @@ export const UserSupportCenter: React.FC<UserSupportCenterProps> = ({
 
   const openTicketsCount = roleTickets.filter(t => t.status !== 'Resolved' && t.status !== 'Closed').length;
 
-  // Filter FAQs relevant to this role
-  const filteredFaqs = INITIAL_HELP_ARTICLES.filter(article => {
-    const roleMatch = article.targetRoles.includes(userRole);
-    if (!roleMatch) return false;
+  // Filter FAQs relevant to this role (or fallback to all if none specific)
+  const roleSpecificFaqs = INITIAL_HELP_ARTICLES.filter(article =>
+    article.targetRoles.includes(userRole) || (article.targetRoles as string[]).includes('all')
+  );
+  const baseFaqs = roleSpecificFaqs.length > 0 ? roleSpecificFaqs : INITIAL_HELP_ARTICLES;
+
+  const filteredFaqs = baseFaqs.filter(article => {
     const catMatch = selectedFaqCategory === 'All' || article.category === selectedFaqCategory;
     const searchMatch = !faqSearchQuery ||
       article.title.toLowerCase().includes(faqSearchQuery.toLowerCase()) ||
@@ -647,6 +722,22 @@ export const UserSupportCenter: React.FC<UserSupportCenterProps> = ({
                 </div>
               );
             })}
+
+            {filteredFaqs.length === 0 && (
+              <div className="p-8 text-center bg-white rounded-3xl border border-slate-200 shadow-card space-y-3">
+                <HelpCircle className="w-10 h-10 text-slate-300 mx-auto" />
+                <h4 className="font-bold text-slate-800 text-sm">No specialized FAQ articles found for this filter</h4>
+                <p className="text-xs text-slate-500 max-w-sm mx-auto">
+                  Submit a live ticket directly to our 24/7 technical help desk or reset your category search.
+                </p>
+                <button
+                  onClick={() => { setSelectedFaqCategory('All'); setFaqSearchQuery(''); }}
+                  className="px-4 py-2 rounded-xl bg-sky-50 text-sky-700 text-xs font-bold hover:bg-sky-100 transition-colors cursor-pointer"
+                >
+                  View All Knowledge Articles
+                </button>
+              </div>
+            )}
           </div>
 
         </div>

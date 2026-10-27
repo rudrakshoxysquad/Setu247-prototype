@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useImaging } from '../../hooks/useImaging';
 import { RadiologyUser } from '../../types/imaging';
+import { PreLoginHelpSupport } from '../common/PreLoginHelpSupport';
 import {
   Scan,
   ShieldCheck,
@@ -441,6 +442,12 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
               </button>
             </form>
           )}
+
+          {/* Pre-Login Need Help & Support Section */}
+          <PreLoginHelpSupport
+            portalRole="radiology"
+            portalName="Radiology & Advanced Imaging Center"
+          />
         </div>
       </div>
     </div>

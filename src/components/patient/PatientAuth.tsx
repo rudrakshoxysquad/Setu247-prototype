@@ -18,6 +18,7 @@ import {
   IdCard,
   QrCode
 } from 'lucide-react';
+import { PreLoginHelpSupport } from '../common/PreLoginHelpSupport';
 
 export const PatientAuth: React.FC = () => {
   const { loginPatient, registerPatient, showToast } = usePlatform();
@@ -543,6 +544,12 @@ export const PatientAuth: React.FC = () => {
             </button>
           </form>
         )}
+
+        {/* Pre-Login Need Help & Support Section */}
+        <PreLoginHelpSupport
+          portalRole="patient"
+          portalName="Citizen & Patient"
+        />
 
       </div>
 

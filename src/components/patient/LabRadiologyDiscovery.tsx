@@ -22,7 +22,7 @@ import { MOCK_LAB_TESTS } from '../../mock/mockData';
 import { LabTest } from '../../types';
 
 export const LabRadiologyDiscovery: React.FC = () => {
-  const { setPatientScreen, showToast } = usePlatform();
+  const { setPatientScreen, showToast, bookService, patientAuth } = usePlatform();
 
   const [activeTab, setActiveTab] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -106,8 +106,25 @@ export const LabRadiologyDiscovery: React.FC = () => {
   });
 
   const handleBookTest = () => {
+    if (selectedTest) {
+      bookService({
+        category: 'laboratory',
+        categoryTitle: 'Diagnostic Lab',
+        title: selectedTest.title,
+        providerName: selectedTest.labName,
+        date: '2026-10-18',
+        timeSlot: '07:30 AM - 08:30 AM',
+        status: 'confirmed',
+        fee: selectedTest.price,
+        paymentStatus: 'paid',
+        paymentMethod: 'UPI',
+        mode: collectionMode === 'home' ? 'Home Sample Collection' : 'Center Visit',
+        patientName: patientAuth.user?.name || 'Arjun Sharma',
+        patientRelation: 'Self',
+        notes: `Sample Type: ${selectedTest.sampleType}. Report in ${selectedTest.tatHours} hrs.`
+      });
+    }
     setBookingSuccess(true);
-    showToast('success', 'Diagnostic Slot Scheduled!', `Booked ${selectedTest?.title} with ${selectedTest?.labName}.`);
   };
 
   const getCategoryBadgeClass = (category: string) => {
@@ -457,12 +474,23 @@ export const LabRadiologyDiscovery: React.FC = () => {
                 <p className="text-xs text-slate-500">
                   A certified phlebotomist from {selectedTest.labName} has been assigned for tomorrow morning. Digital reports will be delivered in {selectedTest.tatHours} hours to your Prancura health locker.
                 </p>
-                <button
-                  onClick={() => setSelectedTest(null)}
-                  className="mt-2 w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-xs cursor-pointer transition-colors"
-                >
-                  Done
-                </button>
+                <div className="flex gap-2 mt-2">
+                  <button
+                    onClick={() => {
+                      setSelectedTest(null);
+                      setPatientScreen('appointments');
+                    }}
+                    className="flex-1 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-xs cursor-pointer transition-colors"
+                  >
+                    View in My Bookings
+                  </button>
+                  <button
+                    onClick={() => setSelectedTest(null)}
+                    className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer transition-colors"
+                  >
+                    Done
+                  </button>
+                </div>
               </div>
             )}
           </div>

@@ -45,8 +45,11 @@ import {
   Info,
   CalendarDays,
   ExternalLink,
-  ChevronDown
+  ChevronDown,
+  LifeBuoy
 } from 'lucide-react';
+import { UserSupportCenter } from '../support/UserSupportCenter';
+import { PreLoginHelpSupport } from '../common/PreLoginHelpSupport';
 import { INITIAL_PATIENT_USERS } from '../../mock/mockData';
 import {
   HospitalProfile,
@@ -75,7 +78,8 @@ type HospitalSidebarTab =
   | 'timeline'
   | 'add-record'
   | 'audit-log'
-  | 'profile-certs';
+  | 'profile-certs'
+  | 'support';
 
 type EhrDossierSubTab = 
   | 'profile'
@@ -708,6 +712,12 @@ export const HospitalPortal: React.FC = () => {
             <p>Hospital ID: <code className="text-slate-900 font-mono font-semibold">HOSP-DEL-101</code> &bull; Staff ID: <code className="text-slate-900 font-mono font-semibold">DOC-RAMAN-402</code></p>
             <p>Password: <code className="text-slate-900 font-mono font-semibold">demo123</code></p>
           </div>
+
+          {/* Pre-Login Need Help & Support Section */}
+          <PreLoginHelpSupport
+            portalRole="hospital"
+            portalName="Hospital EHR Network"
+          />
         </div>
 
         {/* Forgot Password Modal */}
@@ -1065,6 +1075,20 @@ export const HospitalPortal: React.FC = () => {
               <div className="flex items-center gap-2 sm:gap-2.5">
                 <Hospital className="w-4 h-4 flex-shrink-0" />
                 <span>Hospital Profile</span>
+              </div>
+            </button>
+
+            <button
+              onClick={() => setActiveNavTab('support')}
+              className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
+                activeNavTab === 'support'
+                  ? 'bg-sky-600 text-white font-bold shadow-xs'
+                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+              }`}
+            >
+              <div className="flex items-center gap-2 sm:gap-2.5">
+                <LifeBuoy className="w-4 h-4 flex-shrink-0 text-sky-500" />
+                <span>Support & Helpdesk</span>
               </div>
             </button>
 
@@ -2957,6 +2981,13 @@ export const HospitalPortal: React.FC = () => {
                   <p>✓ <strong>ISO 27001 / HIPAA:</strong> Certified Security</p>
                 </div>
               </div>
+            </div>
+          )}
+
+          {/* SECTION: SUPPORT & HELPDESK */}
+          {activeNavTab === 'support' && (
+            <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs animate-in fade-in duration-200">
+              <UserSupportCenter userRole="hospital" />
             </div>
           )}
 

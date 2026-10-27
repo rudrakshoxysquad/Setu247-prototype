@@ -7,6 +7,9 @@ Designed specifically for executive and stakeholder demonstrations, this prototy
 - 🩺 **Doctor / Healthcare Provider Web Portal**
 - 🛡️ **Super Admin Platform Operations & Governance Dashboard**
 
+> 📖 **Comprehensive Architectural & System Flow Documentation:**  
+> For the complete 15-section breakdown covering every interface, user journey, state flow, appointment scheduling logic, SLA telemetry engine, risk inventory, and beginner-friendly guides, see **[PRANCURA_COMPLETE_PROJECT_FLOW.md](docs/PRANCURA_COMPLETE_PROJECT_FLOW.md)**.
+
 ---
 
 ## 🚀 Running the Prototype Locally

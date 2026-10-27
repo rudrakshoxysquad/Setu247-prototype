@@ -32,8 +32,10 @@ import {
   User,
   HeartHandshake,
   BarChart3,
-  PlusCircle
+  PlusCircle,
+  LifeBuoy
 } from 'lucide-react';
+import { UserSupportCenter } from '../support/UserSupportCenter';
 
 export type EquipmentTab =
   | 'dashboard'
@@ -49,7 +51,8 @@ export type EquipmentTab =
   | 'handover'
   | 'messages'
   | 'profile'
-  | 'auth';
+  | 'auth'
+  | 'support';
 
 export const EquipmentHubPortal: React.FC = () => {
   const { showToast } = usePlatform();
@@ -116,7 +119,8 @@ export const EquipmentHubPortal: React.FC = () => {
     { id: 'handover' as const, name: 'Logistics & Handover', icon: Truck },
     { id: 'messages' as const, name: 'Alerts & Messages', icon: Bell, count: unreadAlerts },
     { id: 'profile' as const, name: 'Profile & Settings', icon: User },
-    { id: 'auth' as const, name: 'Account / Demo Access', icon: UserCheck }
+    { id: 'auth' as const, name: 'Account / Demo Access', icon: UserCheck },
+    { id: 'support' as const, name: 'Support & Helpdesk', icon: LifeBuoy }
   ];
 
   return (
@@ -411,6 +415,10 @@ export const EquipmentHubPortal: React.FC = () => {
           <EquipmentWelcomeAuth
             onAuthenticated={() => setActiveTab('dashboard')}
           />
+        )}
+
+        {activeTab === 'support' && (
+          <UserSupportCenter userRole="equipment" />
         )}
 
       </main>

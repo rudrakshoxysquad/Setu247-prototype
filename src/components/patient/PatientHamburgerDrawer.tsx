@@ -17,7 +17,8 @@ import {
   RotateCcw,
   ExternalLink,
   ShieldAlert,
-  Gift
+  Gift,
+  Sparkles
 } from 'lucide-react';
 
 interface PatientHamburgerDrawerProps {
@@ -31,6 +32,7 @@ export const PatientHamburgerDrawer: React.FC<PatientHamburgerDrawerProps> = ({ 
     setIsAiDrawerOpen,
     paymentRecords,
     appointments,
+    serviceBookings,
     showToast,
     setRole,
     patientAuth,
@@ -163,6 +165,20 @@ export const PatientHamburgerDrawer: React.FC<PatientHamburgerDrawerProps> = ({ 
               </button>
 
               <button
+                id="drawer-nav-services"
+                onClick={() => handleNav('services')}
+                className="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 font-semibold transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <Sparkles className="w-4 h-4 text-sky-600" />
+                  <span>Services Provided by Us</span>
+                </div>
+                <span className="text-[10px] font-bold bg-sky-50 text-sky-700 px-2 py-0.5 rounded-full border border-sky-200">
+                  12 Services
+                </span>
+              </button>
+
+              <button
                 id="drawer-nav-appointments"
                 onClick={() => handleNav('appointments')}
                 className="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 font-semibold transition-colors"
@@ -172,7 +188,7 @@ export const PatientHamburgerDrawer: React.FC<PatientHamburgerDrawerProps> = ({ 
                   <span>Consultations & Bookings</span>
                 </div>
                 <span className="text-[10px] font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full border border-indigo-200">
-                  {appointments.length}
+                  {appointments.length + serviceBookings.length}
                 </span>
               </button>
 

@@ -6,6 +6,7 @@ import {
   AdminScreen,
   Doctor,
   Appointment,
+  PatientServiceBooking,
   Prescription,
   SupportTicket,
   NotificationItem,
@@ -35,6 +36,7 @@ import {
 import {
   INITIAL_DOCTORS,
   INITIAL_APPOINTMENTS,
+  INITIAL_SERVICE_BOOKINGS,
   INITIAL_NOTIFICATIONS,
   MOCK_INSURANCE,
   MOCK_MEDICINES,
@@ -106,13 +108,16 @@ interface PlatformContextType {
   setSelectedDoctorId: (id: string | null) => void;
   verifyDoctor: (id: string, status: 'verified' | 'rejected') => void;
 
-  // Appointments
+  // Appointments & Service Bookings
   appointments: Appointment[];
   selectedAppointmentId: string | null;
   setSelectedAppointmentId: (id: string | null) => void;
   bookAppointment: (newApt: Omit<Appointment, 'id'>) => Appointment;
   cancelAppointment: (id: string) => void;
   completeAppointmentConsultation: (aptId: string, prescription: Prescription) => void;
+  serviceBookings: PatientServiceBooking[];
+  bookService: (newBooking: Omit<PatientServiceBooking, 'id' | 'bookingRef'>) => PatientServiceBooking;
+  cancelServiceBooking: (id: string) => void;
 
   // Support & Helpdesk
   tickets: SupportTicket[];
@@ -259,6 +264,7 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const [appointments, setAppointments] = useState<Appointment[]>(INITIAL_APPOINTMENTS);
   const [selectedAppointmentId, setSelectedAppointmentId] = useState<string | null>('apt-101');
+  const [serviceBookings, setServiceBookings] = useState<PatientServiceBooking[]>(INITIAL_SERVICE_BOOKINGS);
 
   const [tickets, setTickets] = useState<SupportTicket[]>(INITIAL_SUPPORT_TICKETS);
   const [slaConfigs, setSLAConfigs] = useState<SLAConfigItem[]>(DEFAULT_SLA_CONFIGS);
@@ -719,6 +725,79 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     showToast('success', 'Consultation Concluded', 'Prescription generated & dispatched to patient digital health locker.');
   };
 
+  const bookService = (newBookingData: Omit<PatientServiceBooking, 'id' | 'bookingRef'>): PatientServiceBooking => {
+    const randomNum = Math.floor(100 + Math.random() * 900);
+    const prefix = newBookingData.category === 'laboratory'
+      ? 'PRAN-LAB'
+      : newBookingData.category === 'paramedical'
+      ? 'PRAN-CARE'
+      : newBookingData.category === 'equipment'
+      ? 'PRAN-EQ'
+      : newBookingData.category === 'ambulance'
+      ? 'PRAN-AMB'
+      : 'PRAN-SRV';
+
+    const newBooking: PatientServiceBooking = {
+      ...newBookingData,
+      id: `s-book-${Date.now()}`,
+      bookingRef: `${prefix}-${randomNum}`
+    };
+
+    setServiceBookings((prev) => [newBooking, ...prev]);
+
+    // Record in payment ledger
+    addPaymentRecord({
+      category: newBooking.category === 'laboratory'
+        ? 'Diagnostic Labs'
+        : newBooking.category === 'equipment'
+        ? 'Medical Equipment'
+        : newBooking.category === 'ambulance'
+        ? 'Ambulance SOS'
+        : 'Doctor Consultation',
+      serviceTitle: newBooking.title,
+      providerName: newBooking.providerName,
+      date: newBooking.date,
+      time: newBooking.timeSlot,
+      amount: newBooking.fee,
+      paymentMethod: newBooking.paymentMethod || 'UPI',
+      status: 'Successful',
+      breakdown: {
+        serviceFee: newBooking.fee,
+        platformFee: 0,
+        taxes: 0,
+        insuranceCoverage: 0
+      }
+    });
+
+    showToast('success', 'Booking Confirmed!', `${newBooking.title} confirmed. Ref: ${newBooking.bookingRef}`);
+    return newBooking;
+  };
+
+  const cancelServiceBooking = (id: string) => {
+    const target = serviceBookings.find(b => b.id === id);
+    setServiceBookings(prev =>
+      prev.map(b => (b.id === id ? { ...b, status: 'cancelled' as const } : b))
+    );
+    if (target) {
+      addPaymentRecord({
+        category: 'Refund',
+        serviceTitle: `Refund for Cancelled Service (${target.title})`,
+        providerName: 'Prancura Payment Gateway',
+        date: new Date().toISOString().split('T')[0],
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        amount: target.fee,
+        paymentMethod: target.paymentMethod,
+        status: 'Refunded',
+        breakdown: {
+          serviceFee: target.fee,
+          platformFee: 0,
+          taxes: 0
+        }
+      });
+    }
+    showToast('warning', 'Booking Cancelled', 'Slot released. ₹' + (target?.fee || 0) + ' refund initiated.');
+  };
+
   const createTicket = (
     ticketData: Omit<SupportTicket, 'id' | 'ticketNumber' | 'createdAt' | 'slaRemainingMinutes' | 'messages' | 'timeline'> & { initialMessage?: string }
   ): SupportTicket => {
@@ -1007,6 +1086,7 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const resetAllDemoData = () => {
     setDoctors(INITIAL_DOCTORS);
     setAppointments(INITIAL_APPOINTMENTS);
+    setServiceBookings(INITIAL_SERVICE_BOOKINGS);
     setTickets(MOCK_SUPPORT_TICKETS);
     setNotifications(INITIAL_NOTIFICATIONS);
     setEmergencyDispatch(null);
@@ -1046,6 +1126,9 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         bookAppointment,
         cancelAppointment,
         completeAppointmentConsultation,
+        serviceBookings,
+        bookService,
+        cancelServiceBooking,
         tickets,
         createTicket,
         replyToTicket,

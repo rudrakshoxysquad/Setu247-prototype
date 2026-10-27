@@ -17,6 +17,7 @@ import {
   EyeOff,
   UserCheck
 } from 'lucide-react';
+import { PreLoginHelpSupport } from '../common/PreLoginHelpSupport';
 
 export const DoctorAuth: React.FC = () => {
   const { loginDoctor, registerDoctor, showToast } = usePlatform();
@@ -454,6 +455,12 @@ export const DoctorAuth: React.FC = () => {
             </button>
           </form>
         )}
+
+        {/* Pre-Login Need Help & Support Section */}
+        <PreLoginHelpSupport
+          portalRole="doctor"
+          portalName="Medical Practitioner & Specialist"
+        />
 
       </div>
 

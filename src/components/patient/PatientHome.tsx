@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { usePlatform } from '../../context/PlatformContext';
 import {
-  Search,
   Stethoscope,
   FlaskConical,
   Pill,
@@ -17,11 +16,9 @@ import {
   ShieldCheck,
   Clock,
   ArrowUpRight,
-  FileText,
-  UserCheck,
-  CreditCard,
   Star,
-  Gift
+  Gift,
+  CheckCircle2
 } from 'lucide-react';
 import { DoctorAdCarousel } from './DoctorAdCarousel';
 import { UniversalSearchBar } from '../common/UniversalSearchBar';
@@ -35,11 +32,15 @@ export const PatientHome: React.FC = () => {
     setSelectedAppointmentId,
     patientAuth,
     doctors,
+    serviceBookings,
     patientRewardPoints
   } = usePlatform();
 
-  // Find next upcoming appointment
-  const nextAppointment = appointments.find(a => a.status === 'confirmed');
+  const [activeBookingCategoryTab, setActiveBookingCategoryTab] = useState<'all' | 'doctors' | 'services'>('all');
+
+  const upcomingDoctorAppointments = appointments.filter(a => a.status === 'confirmed' || a.status === 'in-progress');
+  const activeServicesList = serviceBookings.filter(b => b.status === 'confirmed' || b.status === 'in-progress');
+  const totalActiveBookings = upcomingDoctorAppointments.length + activeServicesList.length;
 
   const categories = [
     { id: 'doctors', name: 'Doctors', icon: Stethoscope, color: 'from-sky-500 to-blue-600', screen: 'doctors' as const },
@@ -97,14 +98,19 @@ export const PatientHome: React.FC = () => {
       {/* Categories Grid */}
       <div>
         <div className="flex items-center justify-between mb-2.5 px-1">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-            Healthcare Services
-          </h3>
+          <div className="flex items-center gap-1.5">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              Healthcare Services
+            </h3>
+           
+          </div>
           <button
-            onClick={() => setPatientScreen('doctors')}
-            className="text-xs font-semibold text-sky-600 hover:text-sky-700 flex items-center gap-0.5"
+            id="btn-explore-more-services"
+            onClick={() => setPatientScreen('services')}
+            className="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1 cursor-pointer bg-sky-50 hover:bg-sky-100 px-2.5 py-1 rounded-xl border border-sky-200 transition-colors"
           >
-            Explore all <ChevronRight className="w-3.5 h-3.5" />
+            <span>Explore More</span>
+            <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>
 
@@ -210,80 +216,249 @@ export const PatientHome: React.FC = () => {
         </div>
       </div>
 
-      {/* Upcoming Appointment Card */}
-      {nextAppointment && (
-        <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-card">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-            <div className="flex items-center gap-2">
-              <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                Upcoming Appointment
-              </span>
-            </div>
-            <span className="text-[11px] font-semibold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200">
-              {nextAppointment.type === 'video' ? 'Telehealth Video' : 'In-Clinic Visit'}
+      {/* My Bookings Section - Immediately Visible in User Interface */}
+      <div id="patient-home-bookings-section" className="space-y-3">
+        <div className="flex items-center justify-between px-1">
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
+              My Bookings
+            </h3>
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+              {totalActiveBookings} Active
             </span>
           </div>
 
-          <div className="flex items-start gap-3 mt-3">
-            <img
-              src={nextAppointment.doctorAvatar}
-              alt={nextAppointment.doctorName}
-              className="w-12 h-12 rounded-2xl object-cover border border-slate-200 flex-shrink-0"
-            />
-            <div className="flex-1 min-w-0">
-              <h4 className="text-sm font-bold text-slate-900 truncate">{nextAppointment.doctorName}</h4>
-              <p className="text-xs text-sky-700 font-medium">{nextAppointment.doctorSpecialty}</p>
-              <div className="flex items-center gap-3 text-xs text-slate-500 mt-1">
-                <span className="flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5 text-slate-400" />
-                  {nextAppointment.date}
-                </span>
-                <span className="flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-slate-400" />
-                  {nextAppointment.timeSlot}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-            <button
-              onClick={() => {
-                setSelectedAppointmentId(nextAppointment.id);
-                setPatientScreen('appointments');
-              }}
-              className="text-xs font-semibold text-slate-600 hover:text-slate-900 px-3 py-1.5 rounded-xl hover:bg-slate-100 transition-colors"
-            >
-              View Details
-            </button>
-
-            {nextAppointment.type === 'video' ? (
-              <button
-                onClick={() => {
-                  setSelectedAppointmentId(nextAppointment.id);
-                  setPatientScreen('telehealth');
-                }}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm shadow-sky-600/20 transition-all"
-              >
-                <Video className="w-3.5 h-3.5" />
-                <span>Join Video Room</span>
-              </button>
-            ) : (
-              <button
-                onClick={() => {
-                  setSelectedAppointmentId(nextAppointment.id);
-                  setPatientScreen('appointments');
-                }}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-xs font-bold shadow-sm transition-all"
-              >
-                <Building2 className="w-3.5 h-3.5" />
-                <span>Get Clinic Pass</span>
-              </button>
-            )}
-          </div>
+          <button
+            id="btn-view-all-bookings"
+            onClick={() => setPatientScreen('appointments')}
+            className="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1 cursor-pointer bg-sky-50 hover:bg-sky-100 px-2.5 py-1 rounded-xl border border-sky-200 transition-colors"
+          >
+            <span>View All ({appointments.length + serviceBookings.length})</span>
+            <ChevronRight className="w-3.5 h-3.5" />
+          </button>
         </div>
-      )}
+
+        {/* Quick Tabs: All | Doctor Visits | Diagnostic & Services */}
+        {totalActiveBookings > 0 && (
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button
+              onClick={() => setActiveBookingCategoryTab('all')}
+              className={`px-2.5 py-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer ${
+                activeBookingCategoryTab === 'all'
+                  ? 'bg-slate-900 text-white'
+                  : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+              }`}
+            >
+              All Active ({totalActiveBookings})
+            </button>
+            <button
+              onClick={() => setActiveBookingCategoryTab('doctors')}
+              className={`px-2.5 py-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer ${
+                activeBookingCategoryTab === 'doctors'
+                  ? 'bg-slate-900 text-white'
+                  : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+              }`}
+            >
+              Doctor Consults ({upcomingDoctorAppointments.length})
+            </button>
+            <button
+              onClick={() => setActiveBookingCategoryTab('services')}
+              className={`px-2.5 py-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer ${
+                activeBookingCategoryTab === 'services'
+                  ? 'bg-slate-900 text-white'
+                  : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+              }`}
+            >
+              Labs & Home Care ({activeServicesList.length})
+            </button>
+          </div>
+        )}
+
+        {totalActiveBookings === 0 ? (
+          <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-card text-center">
+            <Calendar className="w-8 h-8 text-slate-300 mx-auto mb-1.5" />
+            <h4 className="text-xs font-bold text-slate-800">No active bookings right now</h4>
+            <p className="text-[11px] text-slate-500 mt-0.5">
+              Explore our verified healthcare services to schedule consultations or lab tests.
+            </p>
+            <button
+              onClick={() => setPatientScreen('services')}
+              className="mt-3 px-3.5 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold hover:bg-sky-700 transition-colors cursor-pointer"
+            >
+              Explore Services
+            </button>
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {/* 1. Doctor Appointments Cards */}
+            {(activeBookingCategoryTab === 'all' || activeBookingCategoryTab === 'doctors') &&
+              upcomingDoctorAppointments.map((apt) => (
+                <div
+                  key={apt.id}
+                  className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-card hover:border-sky-300 transition-all"
+                >
+                  <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[10px] font-extrabold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">
+                        REF #{apt.id.toUpperCase()}
+                      </span>
+                      <span className="text-[10px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md border border-sky-200">
+                        Doctor Consultation
+                      </span>
+                    </div>
+
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
+                      <CheckCircle2 className="w-2.5 h-2.5" />
+                      {apt.status}
+                    </span>
+                  </div>
+
+                  <div className="flex items-start gap-3 mt-3">
+                    <img
+                      src={apt.doctorAvatar}
+                      alt={apt.doctorName}
+                      className="w-12 h-12 rounded-2xl object-cover border border-slate-200 flex-shrink-0"
+                    />
+                    <div className="flex-1 min-w-0">
+                      <h4 className="text-sm font-bold text-slate-900 truncate">{apt.doctorName}</h4>
+                      <p className="text-xs text-sky-700 font-semibold">{apt.doctorSpecialty}</p>
+                      <div className="flex items-center gap-3 text-xs text-slate-500 mt-1 flex-wrap">
+                        <span className="flex items-center gap-1">
+                          <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                          {apt.date}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <Clock className="w-3.5 h-3.5 text-slate-400" />
+                          {apt.timeSlot}
+                        </span>
+                        <span className="font-semibold text-slate-800">
+                          {apt.type === 'video' ? 'Telehealth Video' : 'In-Clinic Pass'}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
+                    <div className="text-[11px] text-slate-600">
+                      <span>Fee: <strong>₹{apt.fee}</strong></span>
+                      <span className="text-emerald-600 font-semibold ml-1.5">(Paid via {apt.paymentMethod})</span>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => {
+                          setSelectedAppointmentId(apt.id);
+                          setPatientScreen('appointments');
+                        }}
+                        className="text-xs font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-1 rounded-xl hover:bg-slate-100 transition-colors"
+                      >
+                        Details
+                      </button>
+
+                      {apt.type === 'video' ? (
+                        <button
+                          onClick={() => {
+                            setSelectedAppointmentId(apt.id);
+                            setPatientScreen('telehealth');
+                          }}
+                          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-2xs transition-all cursor-pointer"
+                        >
+                          <Video className="w-3.5 h-3.5" />
+                          <span>Join Video Room</span>
+                        </button>
+                      ) : (
+                        <button
+                          onClick={() => {
+                            setSelectedAppointmentId(apt.id);
+                            setPatientScreen('appointments');
+                          }}
+                          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-xs font-bold shadow-2xs transition-all cursor-pointer"
+                        >
+                          <Building2 className="w-3.5 h-3.5" />
+                          <span>View Clinic Pass</span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+
+            {/* 2. Service Bookings (Diagnostic Labs, Paramedic, Equipment) Cards */}
+            {(activeBookingCategoryTab === 'all' || activeBookingCategoryTab === 'services') &&
+              activeServicesList.map((service) => (
+                <div
+                  key={service.id}
+                  className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-card hover:border-teal-300 transition-all"
+                >
+                  <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[10px] font-extrabold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">
+                        REF #{service.bookingRef}
+                      </span>
+                      <span className="text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md border border-teal-200">
+                        {service.categoryTitle}
+                      </span>
+                    </div>
+
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
+                      <CheckCircle2 className="w-2.5 h-2.5" />
+                      {service.status}
+                    </span>
+                  </div>
+
+                  <div className="flex items-start gap-3 mt-3">
+                    <div className="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-200 flex items-center justify-center text-teal-700 font-bold flex-shrink-0">
+                      {service.category === 'laboratory' && <FlaskConical className="w-6 h-6 text-teal-600" />}
+                      {service.category === 'paramedical' && <Activity className="w-6 h-6 text-purple-600" />}
+                      {service.category === 'equipment' && <HeartPulse className="w-6 h-6 text-amber-600" />}
+                      {service.category === 'ambulance' && <Siren className="w-6 h-6 text-rose-600" />}
+                    </div>
+
+                    <div className="flex-1 min-w-0">
+                      <h4 className="text-sm font-bold text-slate-900 truncate">{service.title}</h4>
+                      <p className="text-xs text-teal-700 font-semibold">{service.providerName}</p>
+                      <div className="flex items-center gap-3 text-xs text-slate-500 mt-1 flex-wrap">
+                        <span className="flex items-center gap-1">
+                          <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                          {service.date}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <Clock className="w-3.5 h-3.5 text-slate-400" />
+                          {service.timeSlot}
+                        </span>
+                        <span className="font-semibold text-slate-700">
+                          {service.mode}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {service.notes && (
+                    <p className="text-[11px] text-slate-500 mt-2 bg-slate-50 p-2 rounded-xl border border-slate-100">
+                      <strong>Instructions:</strong> {service.notes}
+                    </p>
+                  )}
+
+                  <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
+                    <div className="text-[11px] text-slate-600">
+                      <span>Total: <strong>₹{service.fee}</strong></span>
+                      <span className="text-emerald-600 font-semibold ml-1.5">({service.paymentStatus === 'paid' ? 'Paid' : 'Pending'})</span>
+                    </div>
+
+                    <button
+                      onClick={() => setPatientScreen('appointments')}
+                      className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all cursor-pointer"
+                    >
+                      <span>Manage Booking</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+          </div>
+        )}
+      </div>
 
       {/* Featured Doctors Section */}
       <div>
@@ -370,7 +545,7 @@ export const PatientHome: React.FC = () => {
           </div>
           <div>
             <h4 className="text-xs font-bold text-tealbrand-950">Full Body Screening (78 Tests)</h4>
-            <p className="text-[11px] text-tealbrand-700 mt-0.5">Free home sample collection available</p>
+            <p className="text-[11px] text-tealbrand-700 mt-0.5">home sample collection available</p>
           </div>
         </div>
         <button

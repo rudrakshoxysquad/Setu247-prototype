@@ -44,8 +44,11 @@ import {
   Award,
   Sparkles,
   HelpCircle,
-  ExternalLink
+  ExternalLink,
+  LifeBuoy
 } from 'lucide-react';
+import { PreLoginHelpSupport } from '../common/PreLoginHelpSupport';
+import { UserSupportCenter } from '../support/UserSupportCenter';
 import { INITIAL_PATIENT_USERS, INITIAL_PHARMACY_PARTNERS } from '../../mock/mockData';
 
 // --- TYPES FOR PHARMACY PORTAL ---
@@ -436,7 +439,7 @@ export const PharmacyPortal: React.FC = () => {
 
   // Navigation Sidebar State
   const [activeNav, setActiveNav] = useState<
-    'dashboard' | 'find-patient' | 'current-rx' | 'rx-history' | 'referrals' | 'dispensing' | 'profile' | 'notifications' | 'audit-log'
+    'dashboard' | 'find-patient' | 'current-rx' | 'rx-history' | 'referrals' | 'dispensing' | 'profile' | 'notifications' | 'audit-log' | 'support'
   >('dashboard');
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
@@ -833,6 +836,12 @@ export const PharmacyPortal: React.FC = () => {
               <span>Form 20/21 Drug License Verified • HIPAA &amp; ABDM Gateway Compliant</span>
             </div>
 
+            {/* Pre-Login Need Help & Support Section */}
+            <PreLoginHelpSupport
+              portalRole="pharmacy"
+              portalName="Retail & In-Hospital Pharmacy"
+            />
+
           </div>
         </div>
       ) : (
@@ -890,6 +899,7 @@ export const PharmacyPortal: React.FC = () => {
                   { id: 'profile', label: 'Pharmacy Profile', icon: Store },
                   { id: 'notifications', label: 'Notifications', icon: Bell, count: 3 },
                   { id: 'audit-log', label: 'Audit Log', icon: FileSpreadsheet },
+                  { id: 'support', label: 'Support & Helpdesk', icon: LifeBuoy },
                 ].map((item) => {
                   const Icon = item.icon;
                   const isActive = activeNav === item.id;
@@ -2126,6 +2136,12 @@ export const PharmacyPortal: React.FC = () => {
                     </div>
                   ))}
                 </div>
+              </div>
+            )}
+
+            {activeNav === 'support' && (
+              <div className="bg-white rounded-3xl border border-slate-200 shadow-card p-6">
+                <UserSupportCenter userRole="pharmacy" />
               </div>
             )}
 

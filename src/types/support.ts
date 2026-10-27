@@ -21,7 +21,9 @@ export type RequesterRole =
   | 'ambulance' 
   | 'paramedic' 
   | 'bloodbank' 
-  | 'equipment';
+  | 'equipment'
+  | 'admin'
+  | 'guest';
 
 export interface SupportMessage {
   id: string;
