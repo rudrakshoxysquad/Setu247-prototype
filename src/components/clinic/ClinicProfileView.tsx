@@ -20,13 +20,17 @@ import { usePlatform } from '../../context/PlatformContext';
 
 interface ClinicProfileViewProps {
   profile: ClinicProfile;
-  branches: ClinicBranch[];
+  branches?: ClinicBranch[];
+  branchesCount?: number;
+  doctorsCount?: number;
   onUpdateProfile: (updated: ClinicProfile) => void;
 }
 
 export const ClinicProfileView: React.FC<ClinicProfileViewProps> = ({
   profile,
-  branches,
+  branches = [],
+  branchesCount,
+  doctorsCount,
   onUpdateProfile
 }) => {
   const { showToast } = usePlatform();
@@ -348,7 +352,7 @@ export const ClinicProfileView: React.FC<ClinicProfileViewProps> = ({
       {/* Network Branches Overview */}
       <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-card">
         <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 pb-3 border-b border-slate-100">
-          Clinic Branches Under This License ({branches.length} Registered Centers)
+          Clinic Branches Under This License ({branchesCount ?? branches.length} Registered Centers)
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
           {branches.map(br => (

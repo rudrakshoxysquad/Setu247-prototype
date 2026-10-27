@@ -52,6 +52,7 @@ import {
 } from '../mock/mockData';
 import {
   INITIAL_SUPPORT_TICKETS,
+  MOCK_SUPPORT_TICKETS,
   DEFAULT_SLA_CONFIGS,
   DEMO_SUPPORT_AGENTS
 } from '../mock/supportMockData';

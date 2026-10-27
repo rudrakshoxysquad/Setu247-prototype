@@ -375,7 +375,7 @@ export const ClinicDoctorManager: React.FC<ClinicDoctorManagerProps> = ({
                 </button>
 
                 <button
-                  onClick={() => onViewDoctorAppointments(doc.id)}
+                  onClick={() => onViewDoctorAppointments?.(doc.id)}
                   className="px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-semibold flex items-center gap-1 cursor-pointer"
                   title="View Doctor Appointments"
                 >

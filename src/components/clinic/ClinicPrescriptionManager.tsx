@@ -21,7 +21,8 @@ import {
   ClinicPrescriptionItem,
   ClinicPatient,
   ClinicDoctor,
-  ClinicAppointment
+  ClinicAppointment,
+  ClinicBranch
 } from '../../types/clinic';
 import { usePlatform } from '../../context/PlatformContext';
 
@@ -29,19 +30,26 @@ interface ClinicPrescriptionManagerProps {
   prescriptions: ClinicPrescription[];
   patients: ClinicPatient[];
   doctors: ClinicDoctor[];
-  appointments: ClinicAppointment[];
-  onCreatePrescription: (newRx: ClinicPrescription) => void;
-  onReferToPharmacy: (rx: ClinicPrescription) => void;
+  appointments?: ClinicAppointment[];
+  branches?: ClinicBranch[];
+  activeBranchFilter?: string;
+  onCreatePrescription?: (newRx: ClinicPrescription) => void;
+  onAddPrescription?: (newRx: ClinicPrescription) => void;
+  onReferToPharmacy?: (rx: ClinicPrescription) => void;
 }
 
 export const ClinicPrescriptionManager: React.FC<ClinicPrescriptionManagerProps> = ({
   prescriptions,
   patients,
   doctors,
-  appointments,
+  appointments = [],
+  branches = [],
+  activeBranchFilter = 'all',
   onCreatePrescription,
+  onAddPrescription,
   onReferToPharmacy
 }) => {
+  const handleAddPrescription = onAddPrescription || onCreatePrescription;
   const { showToast } = usePlatform();
   const [searchQuery, setSearchQuery] = useState('');
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
@@ -74,12 +82,15 @@ export const ClinicPrescriptionManager: React.FC<ClinicPrescriptionManagerProps>
     }
   ]);
 
-  const filteredPrescriptions = prescriptions.filter(p =>
-    p.patientName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    p.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    p.doctorName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    p.diagnosis.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filteredPrescriptions = prescriptions.filter(p => {
+    const matchesSearch =
+      p.patientName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      p.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      p.doctorName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      p.diagnosis.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesBranch = activeBranchFilter === 'all' || !activeBranchFilter || p.branchId === activeBranchFilter;
+    return matchesSearch && matchesBranch;
+  });
 
   const handleAddMedicineRow = () => {
     setMedicineRows(prev => [
@@ -126,7 +137,7 @@ export const ClinicPrescriptionManager: React.FC<ClinicPrescriptionManagerProps>
       doctorId: doctor.id,
       doctorName: doctor.name,
       appointmentId: selectedAppointmentId || 'APT-OPD-WALKIN',
-      branchId: 'branch-1',
+      branchId: (activeBranchFilter !== 'all' && activeBranchFilter) ? activeBranchFilter : (branches[0]?.id || 'branch-1'),
       issueDate: '2026-10-26',
       diagnosis,
       medicines: medicineRows,
@@ -135,7 +146,7 @@ export const ClinicPrescriptionManager: React.FC<ClinicPrescriptionManagerProps>
       status: 'Active'
     };
 
-    onCreatePrescription(newRx);
+    handleAddPrescription?.(newRx);
     setIsCreateModalOpen(false);
     showToast('success', 'e-Prescription Issued', `Signed digital prescription ${newRx.id} generated for ${patient.name}.`);
   };
@@ -256,7 +267,7 @@ export const ClinicPrescriptionManager: React.FC<ClinicPrescriptionManagerProps>
                       </button>
 
                       <button
-                        onClick={() => onReferToPharmacy(rx)}
+                        onClick={() => onReferToPharmacy?.(rx)}
                         className="px-2.5 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold cursor-pointer"
                         title="Route to Partner Pharmacy"
                       >

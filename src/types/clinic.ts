@@ -63,6 +63,8 @@ export type ClinicAppointmentStatus =
   | 'Cancelled'
   | 'No Show';
 
+export type AppointmentStatus = ClinicAppointmentStatus;
+
 export interface ClinicAppointment {
   id: string;
   patientId: string;

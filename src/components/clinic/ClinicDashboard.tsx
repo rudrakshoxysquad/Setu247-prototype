@@ -28,11 +28,14 @@ import {
   ClinicAppointment,
   ClinicInvoice,
   ClinicNotification,
-  ClinicScreen
+  ClinicScreen,
+  ClinicProfile
 } from '../../types/clinic';
 
 interface ClinicDashboardProps {
-  selectedBranchId: string;
+  selectedBranchId?: string;
+  activeBranchFilter?: string;
+  profile?: ClinicProfile;
   branches: ClinicBranch[];
   doctors: ClinicDoctor[];
   patients: ClinicPatient[];
@@ -40,18 +43,20 @@ interface ClinicDashboardProps {
   invoices: ClinicInvoice[];
   notifications: ClinicNotification[];
   onNavigate: (screen: ClinicScreen) => void;
-  onOpenBookAppointmentModal: () => void;
-  onOpenRegisterPatientModal: () => void;
-  onOpenAddDoctorModal: () => void;
-  onOpenCreatePrescriptionModal: () => void;
-  onOpenCreateInvoiceModal: () => void;
-  onOpenPharmacyReferralModal: () => void;
-  onOpenLabReferralModal: () => void;
-  onSelectAppointment: (apt: ClinicAppointment) => void;
+  onOpenBookAppointmentModal?: () => void;
+  onOpenRegisterPatientModal?: () => void;
+  onOpenAddDoctorModal?: () => void;
+  onOpenCreatePrescriptionModal?: () => void;
+  onOpenCreateInvoiceModal?: () => void;
+  onOpenPharmacyReferralModal?: () => void;
+  onOpenLabReferralModal?: () => void;
+  onSelectAppointment?: (apt: ClinicAppointment) => void;
 }
 
 export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
   selectedBranchId,
+  activeBranchFilter,
+  profile,
   branches,
   doctors,
   patients,
@@ -68,18 +73,20 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
   onOpenLabReferralModal,
   onSelectAppointment
 }) => {
+  const currentBranchId = activeBranchFilter || selectedBranchId || 'all';
+
   // Filter by selected branch if not 'all'
-  const filteredAppointments = selectedBranchId === 'all'
+  const filteredAppointments = currentBranchId === 'all'
     ? appointments
-    : appointments.filter(a => a.branchId === selectedBranchId);
+    : appointments.filter(a => a.branchId === currentBranchId);
 
-  const filteredDoctors = selectedBranchId === 'all'
+  const filteredDoctors = currentBranchId === 'all'
     ? doctors
-    : doctors.filter(d => d.assignedBranchIds.includes(selectedBranchId));
+    : doctors.filter(d => d.assignedBranchIds.includes(currentBranchId));
 
-  const filteredInvoices = selectedBranchId === 'all'
+  const filteredInvoices = currentBranchId === 'all'
     ? invoices
-    : invoices.filter(inv => inv.branchId === selectedBranchId);
+    : invoices.filter(inv => inv.branchId === currentBranchId);
 
   // Calculations
   const todayAppointments = filteredAppointments.filter(a => a.date === '2026-10-26');
@@ -94,9 +101,9 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
   const pendingInvoicesCount = filteredInvoices.filter(i => i.paymentStatus === 'Unpaid' || i.paymentStatus === 'Partially Paid' || i.paymentStatus === 'Overdue').length;
   const activeBranchesCount = branches.filter(b => b.status === 'Active').length;
 
-  const activeBranchName = selectedBranchId === 'all'
-    ? 'All 3 Clinic Branches'
-    : branches.find(b => b.id === selectedBranchId)?.name || 'Selected Branch';
+  const activeBranchName = currentBranchId === 'all'
+    ? `All ${branches.length} Clinic Branches`
+    : branches.find(b => b.id === currentBranchId)?.name || 'Selected Branch';
 
   return (
     <div className="space-y-6">
@@ -124,14 +131,14 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
 
           <div className="flex flex-wrap items-center gap-2.5">
             <button
-              onClick={onOpenBookAppointmentModal}
+              onClick={() => onOpenBookAppointmentModal ? onOpenBookAppointmentModal() : onNavigate('appointments')}
               className="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md shadow-sky-600/20 transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <PlusCircle className="w-4 h-4" />
               <span>Book Appointment</span>
             </button>
             <button
-              onClick={onOpenRegisterPatientModal}
+              onClick={() => onOpenRegisterPatientModal ? onOpenRegisterPatientModal() : onNavigate('patients')}
               className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs border border-slate-200 transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <Users className="w-4 h-4 text-slate-500" />
@@ -411,7 +418,7 @@ export const ClinicDashboard: React.FC<ClinicDashboardProps> = ({
                 todayAppointments.map(apt => (
                   <div
                     key={apt.id}
-                    onClick={() => onSelectAppointment(apt)}
+                    onClick={() => onSelectAppointment ? onSelectAppointment(apt) : onNavigate('appointments')}
                     className="py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 hover:bg-slate-50/70 p-2.5 rounded-2xl transition-colors cursor-pointer"
                   >
                     <div className="flex items-center gap-3">

@@ -822,3 +822,5 @@ export const INITIAL_SUPPORT_TICKETS: SupportTicket[] = [
     ]
   }
 ];
+
+export const MOCK_SUPPORT_TICKETS: SupportTicket[] = INITIAL_SUPPORT_TICKETS;

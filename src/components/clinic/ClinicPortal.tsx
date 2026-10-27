@@ -121,7 +121,7 @@ export const ClinicPortal: React.FC = () => {
         id: `notif-${Date.now()}`,
         type: 'system',
         title: 'New Branch Provisioned',
-        message: `${branch.name} (${branch.code}) has been registered with ${branch.doctorIds.length} assigned doctors.`,
+        message: `${branch.name} (${branch.code}) has been registered with ${branch.assignedDoctorIds.length} assigned doctors.`,
         timestamp: 'Just now',
         isRead: false,
         targetScreen: 'branches'
@@ -191,13 +191,13 @@ export const ClinicPortal: React.FC = () => {
     // update doctor appointment count
     setDoctors(doctors.map(d => d.id === appointment.doctorId ? { ...d, appointmentCount: d.appointmentCount + 1 } : d));
     // update branch appointment count
-    setBranches(branches.map(b => b.id === appointment.branchId ? { ...b, appointmentsCount: b.appointmentsCount + 1 } : b));
+    setBranches(branches.map(b => b.id === appointment.branchId ? { ...b, appointmentCount: b.appointmentCount + 1 } : b));
     setNotifications([
       {
         id: `notif-${Date.now()}`,
         type: 'appointment',
         title: 'Appointment Booked',
-        message: `Consultation confirmed for ${appointment.patientName} with ${appointment.doctorName} at ${appointment.time}.`,
+        message: `Consultation confirmed for ${appointment.patientName} with ${appointment.doctorName} at ${appointment.timeSlot}.`,
         timestamp: 'Just now',
         isRead: false,
         targetScreen: 'appointments'
@@ -210,12 +210,12 @@ export const ClinicPortal: React.FC = () => {
     setAppointments(appointments.map(a => a.id === appointmentId ? { ...a, status } : a));
   };
 
-  const handleRescheduleAppointment = (appointmentId: string, date: string, time: string) => {
-    setAppointments(appointments.map(a => a.id === appointmentId ? { ...a, date, time, status: 'Confirmed' } : a));
+  const handleRescheduleAppointment = (appointmentId: string, date: string, time: string, branchId?: string) => {
+    setAppointments(appointments.map(a => a.id === appointmentId ? { ...a, date, timeSlot: time, ...(branchId ? { branchId } : {}), status: 'Confirmed' } : a));
   };
 
-  const handleReassignDoctor = (appointmentId: string, doctorId: string, doctorName: string) => {
-    setAppointments(appointments.map(a => a.id === appointmentId ? { ...a, doctorId, doctorName } : a));
+  const handleReassignDoctor = (appointmentId: string, doctorId: string, doctorName: string, specialty?: string) => {
+    setAppointments(appointments.map(a => a.id === appointmentId ? { ...a, doctorId, doctorName, ...(specialty ? { specialty } : {}) } : a));
   };
 
   const handleAddPrescription = (rx: ClinicPrescription) => {
@@ -496,6 +496,7 @@ export const ClinicPortal: React.FC = () => {
         {activeScreen === 'profile' && (
           <ClinicProfileView
             profile={clinicProfile}
+            branches={branches}
             branchesCount={branches.length}
             doctorsCount={doctors.length}
             onUpdateProfile={(updated) => setClinicProfile(updated)}
@@ -507,7 +508,7 @@ export const ClinicPortal: React.FC = () => {
             branches={branches}
             doctors={doctors}
             activeBranchFilter={activeBranchFilter}
-            onSelectBranchFilter={(id) => setActiveBranchFilter(id)}
+            onSelectBranchFilter={(id: string) => setActiveBranchFilter(id)}
             onAddBranch={handleAddBranch}
             onEditBranch={handleEditBranch}
           />
@@ -559,7 +560,7 @@ export const ClinicPortal: React.FC = () => {
             doctors={doctors}
             branches={branches}
             activeBranchFilter={activeBranchFilter}
-            onBookFromSlot={(date, time, doctorId, branchId) => {
+            onBookFromSlot={(date: string, time: string, doctorId?: string, branchId?: string) => {
               setActiveScreen('appointments');
             }}
           />

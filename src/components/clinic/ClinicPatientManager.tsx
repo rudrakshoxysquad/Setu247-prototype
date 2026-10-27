@@ -301,7 +301,7 @@ export const ClinicPatientManager: React.FC<ClinicPatientManagerProps> = ({
                           <span>Dossier</span>
                         </button>
                         <button
-                          onClick={() => onBookAppointmentForPatient(patient)}
+                          onClick={() => onBookAppointmentForPatient?.(patient)}
                           className="px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-bold cursor-pointer"
                           title="Book Slot"
                         >

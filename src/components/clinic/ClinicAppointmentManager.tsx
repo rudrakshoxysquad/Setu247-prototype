@@ -32,14 +32,17 @@ interface ClinicAppointmentManagerProps {
   doctors: ClinicDoctor[];
   patients: ClinicPatient[];
   branches: ClinicBranch[];
-  selectedBranchId: string;
+  selectedBranchId?: string;
+  activeBranchFilter?: string;
   onBookAppointment: (newApt: ClinicAppointment) => void;
-  onUpdateAppointmentStatus: (aptId: string, status: ClinicAppointmentStatus) => void;
-  onRescheduleAppointment: (aptId: string, date: string, timeSlot: string, branchId: string) => void;
-  onReassignDoctor: (aptId: string, doctorId: string, doctorName: string, specialty: string) => void;
-  onOpenPatientDossier: (patient: ClinicPatient) => void;
-  onOpenCreatePrescriptionForAppointment: (apt: ClinicAppointment) => void;
-  onOpenCreateInvoiceForAppointment: (apt: ClinicAppointment) => void;
+  onUpdateStatus?: (aptId: string, status: ClinicAppointmentStatus) => void;
+  onUpdateAppointmentStatus?: (aptId: string, status: ClinicAppointmentStatus) => void;
+  onReschedule?: (aptId: string, date: string, timeSlot: string, branchId?: string) => void;
+  onRescheduleAppointment?: (aptId: string, date: string, timeSlot: string, branchId: string) => void;
+  onReassignDoctor?: (aptId: string, doctorId: string, doctorName: string, specialty?: string) => void;
+  onOpenPatientDossier?: (patient: ClinicPatient) => void;
+  onOpenCreatePrescriptionForAppointment?: (apt: ClinicAppointment) => void;
+  onOpenCreateInvoiceForAppointment?: (apt: ClinicAppointment) => void;
 }
 
 export const ClinicAppointmentManager: React.FC<ClinicAppointmentManagerProps> = ({
@@ -48,20 +51,33 @@ export const ClinicAppointmentManager: React.FC<ClinicAppointmentManagerProps> =
   patients,
   branches,
   selectedBranchId,
+  activeBranchFilter,
   onBookAppointment,
+  onUpdateStatus,
   onUpdateAppointmentStatus,
+  onReschedule,
   onRescheduleAppointment,
   onReassignDoctor,
   onOpenPatientDossier,
   onOpenCreatePrescriptionForAppointment,
   onOpenCreateInvoiceForAppointment
 }) => {
+  const currentBranch = activeBranchFilter || selectedBranchId || 'all';
+  const handleUpdateAppointmentStatus = onUpdateStatus || onUpdateAppointmentStatus;
+  const handleRescheduleAppointment = onReschedule || onRescheduleAppointment;
+
   const { showToast } = usePlatform();
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('All');
   const [doctorFilter, setDoctorFilter] = useState<string>('All');
-  const [branchFilter, setBranchFilter] = useState<string>(selectedBranchId);
+  const [branchFilter, setBranchFilter] = useState<string>(currentBranch);
   const [dateFilter, setDateFilter] = useState<string>('All');
+
+  React.useEffect(() => {
+    if (activeBranchFilter !== undefined) {
+      setBranchFilter(activeBranchFilter);
+    }
+  }, [activeBranchFilter]);
 
   // Modals
   const [isBookModalOpen, setIsBookModalOpen] = useState(false);
@@ -160,7 +176,7 @@ export const ClinicAppointmentManager: React.FC<ClinicAppointmentManagerProps> =
     e.preventDefault();
     if (!reschedulingAppointment) return;
 
-    onRescheduleAppointment(reschedulingAppointment.id, rescheduleDate, rescheduleSlot, rescheduleBranchId);
+    handleRescheduleAppointment?.(reschedulingAppointment.id, rescheduleDate, rescheduleSlot, rescheduleBranchId);
     setReschedulingAppointment(null);
     showToast('success', 'Appointment Rescheduled', `Updated to ${rescheduleDate} at ${rescheduleSlot}.`);
   };
@@ -172,7 +188,7 @@ export const ClinicAppointmentManager: React.FC<ClinicAppointmentManagerProps> =
     const doc = doctors.find(d => d.id === newDoctorId);
     if (!doc) return;
 
-    onReassignDoctor(reassigningAppointment.id, doc.id, doc.name, doc.specialty);
+    onReassignDoctor?.(reassigningAppointment.id, doc.id, doc.name, doc.specialty);
     setReassigningAppointment(null);
     showToast('success', 'Physician Reassigned', `Consultation assigned to ${doc.name}.`);
   };
@@ -355,7 +371,7 @@ export const ClinicAppointmentManager: React.FC<ClinicAppointmentManagerProps> =
                         {apt.status === 'Confirmed' && (
                           <button
                             onClick={() => {
-                              onUpdateAppointmentStatus(apt.id, 'Checked In');
+                              handleUpdateAppointmentStatus?.(apt.id, 'Checked In');
                               showToast('success', 'Patient Checked In', `${apt.patientName} has arrived at ${apt.branchName}.`);
                             }}
                             className="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-bold cursor-pointer"
@@ -368,7 +384,7 @@ export const ClinicAppointmentManager: React.FC<ClinicAppointmentManagerProps> =
                         {apt.status === 'Checked In' && (
                           <button
                             onClick={() => {
-                              onUpdateAppointmentStatus(apt.id, 'In Consultation');
+                              handleUpdateAppointmentStatus?.(apt.id, 'In Consultation');
                               showToast('info', 'Consultation Started', `${apt.patientName} entered doctor chamber.`);
                             }}
                             className="px-2 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold cursor-pointer shadow-2xs"
@@ -381,7 +397,7 @@ export const ClinicAppointmentManager: React.FC<ClinicAppointmentManagerProps> =
                         {apt.status === 'In Consultation' && (
                           <button
                             onClick={() => {
-                              onUpdateAppointmentStatus(apt.id, 'Completed');
+                              handleUpdateAppointmentStatus?.(apt.id, 'Completed');
                               showToast('success', 'Consultation Finished', `Consultation for ${apt.patientName} marked completed.`);
                             }}
                             className="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold cursor-pointer shadow-2xs"
@@ -476,7 +492,7 @@ export const ClinicAppointmentManager: React.FC<ClinicAppointmentManagerProps> =
               <button
                 onClick={() => {
                   const pat = patients.find(p => p.id === viewingAppointment.patientId);
-                  if (pat) onOpenPatientDossier(pat);
+                  if (pat && onOpenPatientDossier) onOpenPatientDossier(pat);
                   setViewingAppointment(null);
                 }}
                 className="px-3 py-2 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50"
@@ -486,7 +502,7 @@ export const ClinicAppointmentManager: React.FC<ClinicAppointmentManagerProps> =
 
               <button
                 onClick={() => {
-                  onOpenCreatePrescriptionForAppointment(viewingAppointment);
+                  onOpenCreatePrescriptionForAppointment?.(viewingAppointment);
                   setViewingAppointment(null);
                 }}
                 className="px-3 py-2 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 text-xs font-bold hover:bg-sky-100"
@@ -496,7 +512,7 @@ export const ClinicAppointmentManager: React.FC<ClinicAppointmentManagerProps> =
 
               <button
                 onClick={() => {
-                  onOpenCreateInvoiceForAppointment(viewingAppointment);
+                  onOpenCreateInvoiceForAppointment?.(viewingAppointment);
                   setViewingAppointment(null);
                 }}
                 className="px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold hover:bg-emerald-100"

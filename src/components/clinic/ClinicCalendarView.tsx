@@ -23,9 +23,11 @@ interface ClinicCalendarViewProps {
   appointments: ClinicAppointment[];
   doctors: ClinicDoctor[];
   branches: ClinicBranch[];
-  selectedBranchId: string;
-  onSelectAppointment: (apt: ClinicAppointment) => void;
-  onBookSlotPrefilled: (date: string, timeSlot: string, doctorId?: string, branchId?: string) => void;
+  selectedBranchId?: string;
+  activeBranchFilter?: string;
+  onSelectAppointment?: (apt: ClinicAppointment) => void;
+  onBookSlotPrefilled?: (date: string, timeSlot: string, doctorId?: string, branchId?: string) => void;
+  onBookFromSlot?: (date: string, time: string, doctorId?: string, branchId?: string) => void;
 }
 
 export const ClinicCalendarView: React.FC<ClinicCalendarViewProps> = ({
@@ -33,14 +35,25 @@ export const ClinicCalendarView: React.FC<ClinicCalendarViewProps> = ({
   doctors,
   branches,
   selectedBranchId,
+  activeBranchFilter,
   onSelectAppointment,
-  onBookSlotPrefilled
+  onBookSlotPrefilled,
+  onBookFromSlot
 }) => {
   const { showToast } = usePlatform();
   const [calendarView, setCalendarView] = useState<'day' | 'week' | 'month'>('week');
   const [calendarDoctorId, setCalendarDoctorId] = useState<string>('all');
-  const [calendarBranchId, setCalendarBranchId] = useState<string>(selectedBranchId);
+  const initialBranch = activeBranchFilter || selectedBranchId || 'all';
+  const [calendarBranchId, setCalendarBranchId] = useState<string>(initialBranch);
   const [currentWeekIndex, setCurrentWeekIndex] = useState(0); // 0 = current week
+
+  React.useEffect(() => {
+    if (activeBranchFilter !== undefined) {
+      setCalendarBranchId(activeBranchFilter);
+    }
+  }, [activeBranchFilter]);
+
+  const handleBookSlot = onBookFromSlot || onBookSlotPrefilled;
 
   const weekDays = [
     { dayName: 'Mon', date: '2026-10-26', isToday: true, label: 'Oct 26' },
@@ -256,7 +269,7 @@ export const ClinicCalendarView: React.FC<ClinicCalendarViewProps> = ({
                         key={wd.date + slot}
                         onClick={() => {
                           if (cellAppointments.length === 0 && !isSunday) {
-                            onBookSlotPrefilled(wd.date, slot, calendarDoctorId !== 'all' ? calendarDoctorId : undefined, calendarBranchId !== 'all' ? calendarBranchId : undefined);
+                            handleBookSlot?.(wd.date, slot, calendarDoctorId !== 'all' ? calendarDoctorId : undefined, calendarBranchId !== 'all' ? calendarBranchId : undefined);
                           }
                         }}
                         className={`p-1.5 border-r border-slate-100 last:border-r-0 relative group transition-colors ${
@@ -280,7 +293,7 @@ export const ClinicCalendarView: React.FC<ClinicCalendarViewProps> = ({
                                 key={apt.id}
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  onSelectAppointment(apt);
+                                  onSelectAppointment?.(apt);
                                 }}
                                 className={`p-1.5 rounded-xl border text-[10px] transition-all cursor-pointer shadow-2xs hover:scale-102 ${
                                   apt.status === 'In Consultation'

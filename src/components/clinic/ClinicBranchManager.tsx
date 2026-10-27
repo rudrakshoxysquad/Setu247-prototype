@@ -22,20 +22,29 @@ import { usePlatform } from '../../context/PlatformContext';
 interface ClinicBranchManagerProps {
   branches: ClinicBranch[];
   doctors: ClinicDoctor[];
-  selectedBranchId: string;
-  onSelectBranch: (branchId: string) => void;
+  selectedBranchId?: string;
+  activeBranchFilter?: string;
+  onSelectBranch?: (branchId: string) => void;
+  onSelectBranchFilter?: (branchId: string) => void;
   onAddBranch: (newBranch: ClinicBranch) => void;
-  onUpdateBranch: (updatedBranch: ClinicBranch) => void;
+  onUpdateBranch?: (updatedBranch: ClinicBranch) => void;
+  onEditBranch?: (updatedBranch: ClinicBranch) => void;
 }
 
 export const ClinicBranchManager: React.FC<ClinicBranchManagerProps> = ({
   branches,
   doctors,
   selectedBranchId,
+  activeBranchFilter,
   onSelectBranch,
+  onSelectBranchFilter,
   onAddBranch,
-  onUpdateBranch
+  onUpdateBranch,
+  onEditBranch
 }) => {
+  const currentBranchId = activeBranchFilter ?? selectedBranchId ?? 'all';
+  const handleSelectBranch = onSelectBranchFilter ?? onSelectBranch ?? (() => {});
+  const handleUpdate = onEditBranch ?? onUpdateBranch ?? (() => {});
   const { showToast } = usePlatform();
   const [searchQuery, setSearchQuery] = useState('');
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -130,7 +139,7 @@ export const ClinicBranchManager: React.FC<ClinicBranchManagerProps> = ({
       assignedDoctorIds: selectedDoctorIds
     };
 
-    onUpdateBranch(updated);
+    handleUpdate(updated);
     setEditingBranch(null);
     showToast('success', 'Branch Updated', `${updated.name} parameters updated.`);
   };
@@ -180,9 +189,9 @@ export const ClinicBranchManager: React.FC<ClinicBranchManagerProps> = ({
           <div className="flex items-center gap-2 text-xs">
             <span className="text-slate-500 font-semibold">Active Filter Context:</span>
             <button
-              onClick={() => onSelectBranch('all')}
+              onClick={() => handleSelectBranch('all')}
               className={`px-3 py-1.5 rounded-xl font-bold transition-all ${
-                selectedBranchId === 'all'
+                currentBranchId === 'all'
                   ? 'bg-sky-600 text-white shadow-xs'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
@@ -196,7 +205,7 @@ export const ClinicBranchManager: React.FC<ClinicBranchManagerProps> = ({
       {/* Branch Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {filteredBranches.map(branch => {
-          const isSelected = selectedBranchId === branch.id;
+          const isSelected = currentBranchId === branch.id;
           const assignedDocs = doctors.filter(d => branch.assignedDoctorIds.includes(d.id));
 
           return (
@@ -275,7 +284,7 @@ export const ClinicBranchManager: React.FC<ClinicBranchManagerProps> = ({
               {/* Bottom Actions */}
               <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                 <button
-                  onClick={() => onSelectBranch(branch.id)}
+                  onClick={() => handleSelectBranch(branch.id)}
                   className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     isSelected
                       ? 'bg-sky-600 text-white shadow-xs'
