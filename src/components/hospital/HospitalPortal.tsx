@@ -46,7 +46,10 @@ import {
   CalendarDays,
   ExternalLink,
   ChevronDown,
-  LifeBuoy
+  LifeBuoy,
+  Receipt,
+  IndianRupee,
+  TrendingUp
 } from 'lucide-react';
 import { UserSupportCenter } from '../support/UserSupportCenter';
 import { PreLoginHelpSupport } from '../common/PreLoginHelpSupport';
@@ -65,11 +68,15 @@ import {
   HOSPITAL_DEMO_RECORDS,
   HOSPITAL_DEMO_IMAGING,
   HOSPITAL_DEMO_TIMELINE,
-  HOSPITAL_DEMO_AUDIT_LOGS
+  HOSPITAL_DEMO_AUDIT_LOGS,
+  HospitalInvoice,
+  HOSPITAL_DEMO_INVOICES
 } from '../../mock/hospitalMockData';
+import { HospitalRevenueManager } from './HospitalRevenueManager';
 
 type HospitalSidebarTab = 
   | 'dashboard'
+  | 'revenue'
   | 'verify-otp'
   | 'patient-ehr'
   | 'recent-patients'
@@ -126,6 +133,14 @@ export const HospitalPortal: React.FC = () => {
   const [searchedPatientPreview, setSearchedPatientPreview] = useState<typeof defaultPatient | null>(defaultPatient);
   const [treatmentPurpose, setTreatmentPurpose] = useState('Emergency & Acute Clinical Care');
   const [consentScope, setConsentScope] = useState('Comprehensive Health History (Consults, Labs, Rx, Imaging)');
+  // Helper to resolve user-friendly labels for health history consent scope
+  const getConsentScopeLabel = (scope: string) => {
+    if (scope === 'Comprehensive Health History (Consults, Labs, Rx, Imaging)') return 'My Health Records';
+    if (scope === 'Diagnostic & Pathology Reports Only') return 'My Test Reports';
+    if (scope === 'Active Prescriptions & Allergy Safety Scope') return 'My Medicines';
+    return scope;
+  };
+
   
   const [otpSent, setOtpSent] = useState(false);
   const [simulatedOtp, setSimulatedOtp] = useState('');
@@ -144,6 +159,48 @@ export const HospitalPortal: React.FC = () => {
   const [imagingDocs, setImagingDocs] = useState<HospitalImagingDocument[]>(HOSPITAL_DEMO_IMAGING);
   const [timelineItems, setTimelineItems] = useState<HospitalTimelineItem[]>(HOSPITAL_DEMO_TIMELINE);
   const [auditLogs, setAuditLogs] = useState<HospitalAuditLog[]>(HOSPITAL_DEMO_AUDIT_LOGS);
+  const [hospitalInvoices, setHospitalInvoices] = useState<HospitalInvoice[]>(HOSPITAL_DEMO_INVOICES);
+
+  const handleAddHospitalInvoice = (newInv: HospitalInvoice) => {
+    setHospitalInvoices(prev => [newInv, ...prev]);
+    setAuditLogs(prev => [
+      {
+        id: `aud-${Date.now()}`,
+        timestamp: 'Just now',
+        staffName: hospitalProfile.staffName,
+        staffId: hospitalProfile.staffId,
+        hospital: hospitalProfile.name,
+        action: 'Clinical Note Recorded',
+        patientId: newInv.patientAbhaId || newInv.patientId,
+        patientName: newInv.patientName,
+        purpose: `Hospital Tax Invoice ${newInv.invoiceNumber} Generated (₹${newInv.totalAmount.toLocaleString('en-IN')})`,
+        ipAddress: '10.14.88.21 (Internal Hospital Billing HIS)'
+      },
+      ...prev
+    ]);
+  };
+
+  const handleUpdateHospitalInvoiceStatus = (
+    invoiceId: string,
+    status: HospitalInvoice['paymentStatus'],
+    amountPaid?: number,
+    notes?: string
+  ) => {
+    setHospitalInvoices(prev => prev.map(inv => {
+      if (inv.id === invoiceId) {
+        const updatedPaid = amountPaid !== undefined ? amountPaid : inv.amountPaid;
+        const updatedBalance = Math.max(0, inv.totalAmount - updatedPaid);
+        return {
+          ...inv,
+          paymentStatus: status,
+          amountPaid: updatedPaid,
+          balanceDue: updatedBalance,
+          notes: notes || inv.notes
+        };
+      }
+      return inv;
+    }));
+  };
 
   // Modal Viewers
   const [viewingLabReport, setViewingLabReport] = useState<HospitalLabReport | null>(null);
@@ -934,6 +991,25 @@ export const HospitalPortal: React.FC = () => {
             </button>
 
             <button
+              onClick={() => setActiveNavTab('revenue')}
+              className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
+                activeNavTab === 'revenue'
+                  ? 'bg-sky-600 text-white font-bold shadow-xs'
+                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+              }`}
+            >
+              <div className="flex items-center gap-2 sm:gap-2.5">
+                <Receipt className="w-4 h-4 flex-shrink-0" />
+                <span>Revenue &amp; Billing</span>
+              </div>
+              <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ${
+                activeNavTab === 'revenue' ? 'bg-sky-500 text-white' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+              }`}>
+                ₹12.2L
+              </span>
+            </button>
+
+            <button
               onClick={() => setActiveNavTab('verify-otp')}
               className={`flex-shrink-0 md:w-full flex items-center justify-between gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl sm:rounded-2xl transition-all cursor-pointer whitespace-nowrap md:whitespace-normal ${
                 activeNavTab === 'verify-otp'
@@ -1161,8 +1237,8 @@ export const HospitalPortal: React.FC = () => {
                 </form>
               </div>
 
-              {/* 5 KPI Cards */}
-              <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+              {/* 6 KPI Cards including Revenue */}
+              <div className="grid grid-cols-2 lg:grid-cols-6 gap-3">
                 <div className="p-4 rounded-3xl bg-white border border-slate-200 shadow-xs space-y-1">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Total Accessed</span>
                   <span className="text-2xl font-black text-slate-900 font-mono block">142</span>
@@ -1187,7 +1263,19 @@ export const HospitalPortal: React.FC = () => {
                   <span className="text-[10px] text-emerald-600 font-semibold">Active Rx records</span>
                 </div>
 
-                <div className="p-4 rounded-3xl bg-white border border-slate-200 shadow-xs space-y-1 col-span-2 lg:col-span-1">
+                <div 
+                  onClick={() => setActiveNavTab('revenue')}
+                  className="p-4 rounded-3xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200/80 shadow-xs space-y-1 cursor-pointer hover:shadow-sm transition-all"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 block">Gross Revenue</span>
+                    <Receipt className="w-3.5 h-3.5 text-emerald-600" />
+                  </div>
+                  <span className="text-2xl font-black text-emerald-950 font-mono block">₹12.2L</span>
+                  <span className="text-[10px] text-emerald-700 font-semibold">91.9% Realized &bull; View &rarr;</span>
+                </div>
+
+                <div className="p-4 rounded-3xl bg-white border border-slate-200 shadow-xs space-y-1">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Compliance</span>
                   <span className="text-2xl font-black text-emerald-600 font-mono block">100%</span>
                   <span className="text-[10px] text-emerald-600 font-semibold">ABDM &amp; HIPAA</span>
@@ -1294,9 +1382,47 @@ export const HospitalPortal: React.FC = () => {
                   </div>
                 </div>
 
+                {/* Financial & Revenue Highlights Banner */}
+                <div className="col-span-1 lg:col-span-3 bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-bold uppercase tracking-wider">
+                        HIS Fiscal Ledger
+                      </span>
+                      <span className="text-[10px] text-slate-300 font-medium">Real-time collections</span>
+                    </div>
+                    <h3 className="text-base sm:text-lg font-bold text-white">
+                      Hospital Revenue Realization: ₹11.24 Lakhs (91.9%)
+                    </h3>
+                    <p className="text-xs text-slate-300 max-w-xl">
+                      Tracking Inpatient (IPD), ICU Critical Care, Cath Lab procedures, and Star Health / PM-JAY cashless claims across {hospitalProfile.name}.
+                    </p>
+                  </div>
+
+                  <button
+                    onClick={() => setActiveNavTab('revenue')}
+                    className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-emerald-500/25 transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap self-start md:self-auto"
+                  >
+                    <Receipt className="w-4 h-4 text-slate-950" />
+                    <span>View Revenue &amp; Billing Ledger &rarr;</span>
+                  </button>
+                </div>
+
               </div>
 
             </div>
+          )}
+
+          {/* -------------------------------------------------------- */}
+          {/* SECTION: HOSPITAL REVENUE & FINANCIAL MANAGEMENT */}
+          {/* -------------------------------------------------------- */}
+          {activeNavTab === 'revenue' && (
+            <HospitalRevenueManager
+              invoices={hospitalInvoices}
+              hospitalProfile={hospitalProfile}
+              onAddInvoice={handleAddHospitalInvoice}
+              onUpdateInvoiceStatus={handleUpdateHospitalInvoiceStatus}
+            />
           )}
 
           {/* -------------------------------------------------------- */}
@@ -1442,9 +1568,9 @@ export const HospitalPortal: React.FC = () => {
                           onChange={(e) => setConsentScope(e.target.value)}
                           className="w-full px-3 py-2 rounded-xl border border-slate-300 font-medium text-xs bg-white"
                         >
-                          <option value="Comprehensive Health History (Consults, Labs, Rx, Imaging)">Comprehensive Health History</option>
-                          <option value="Diagnostic & Pathology Reports Only">Diagnostic &amp; Pathology Reports Only</option>
-                          <option value="Active Prescriptions & Allergy Safety Scope">Active Prescriptions &amp; Allergies</option>
+                          <option value="Comprehensive Health History (Consults, Labs, Rx, Imaging)">My Health Records</option>
+                          <option value="Diagnostic & Pathology Reports Only">My Test Reports</option>
+                          <option value="Active Prescriptions & Allergy Safety Scope">My Medicines</option>
                         </select>
                       </div>
                     </div>
@@ -1802,7 +1928,7 @@ export const HospitalPortal: React.FC = () => {
                       </div>
                       <div className="space-y-1.5 text-[11px] text-slate-600">
                         <p><strong>Purpose:</strong> {treatmentPurpose}</p>
-                        <p><strong>Scope:</strong> {consentScope}</p>
+                        <p><strong>Scope:</strong> {getConsentScopeLabel(consentScope)}</p>
                         <p><strong>Hospital:</strong> {hospitalProfile.name}</p>
                         <p><strong>Duty Clinician:</strong> {hospitalProfile.staffName}</p>
                         <p><strong>Session TTL:</strong> 45 mins auto-expire</p>

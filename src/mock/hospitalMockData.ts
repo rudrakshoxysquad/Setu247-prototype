@@ -531,3 +531,408 @@ export const HOSPITAL_DEMO_AUDIT_LOGS: HospitalAuditLog[] = [
     ipAddress: '10.14.92.14 (BioChem Analyzer Bay)'
   }
 ];
+
+// ==========================================
+// HOSPITAL REVENUE, INVOICING & BILLING TYPES
+// ==========================================
+
+export interface HospitalInvoiceItem {
+  id: string;
+  category: 'Bed & Room Charges' | 'Surgical & Procedure Fee' | 'Doctor Rounds & Consultations' | 'Diagnostic & Imaging' | 'Pharmacy & Consumables' | 'Nursing & ICU Care';
+  description: string;
+  quantity: number;
+  unitPrice: number;
+  totalPrice: number;
+}
+
+export interface HospitalInvoice {
+  id: string;
+  invoiceNumber: string;
+  patientId: string;
+  patientName: string;
+  patientPhone: string;
+  patientAbhaId?: string;
+  patientGender?: 'Male' | 'Female' | 'Other';
+  patientAge?: number;
+  encounterType: 'Inpatient (IPD) Admission' | 'Emergency & Trauma' | 'Outpatient (OPD)' | 'Day Surgery / Cath Lab' | 'ICU Critical Care';
+  department: 'Cardiology' | 'Neurology' | 'Orthopedics' | 'General Surgery' | 'Critical Care' | 'Emergency & Trauma' | 'Oncology' | 'Pediatrics';
+  doctorName: string;
+  admissionDate: string;
+  dischargeDate: string;
+  wardBed: string;
+  items: HospitalInvoiceItem[];
+  subtotal: number;
+  tax: number;
+  discount: number;
+  totalAmount: number;
+  amountPaid: number;
+  balanceDue: number;
+  paymentStatus: 'Paid' | 'Partially Paid' | 'Pending Insurance Claim' | 'Overdue';
+  paymentMethod: 'TPA / Cashless Health Insurance' | 'UPI' | 'Credit/Debit Card' | 'Ayushman Bharat (PM-JAY)' | 'Cash' | 'Corporate Cashless';
+  insuranceDetails?: {
+    provider: string;
+    policyNumber: string;
+    claimId: string;
+    claimStatus: 'Approved & Settled' | 'Pre-Auth Approved' | 'Under Review' | 'Disbursed';
+    approvedAmount: number;
+    coPayAmount: number;
+  };
+  billingDate: string;
+  notes?: string;
+}
+
+export const HOSPITAL_DEMO_INVOICES: HospitalInvoice[] = [
+  {
+    id: 'hosp-inv-8901',
+    invoiceNumber: 'APL-2026-8901',
+    patientId: 'pat-101',
+    patientName: 'Arjun Sharma',
+    patientPhone: '+91 98765 43210',
+    patientAbhaId: '91-8849-2011-4029',
+    patientGender: 'Male',
+    patientAge: 44,
+    encounterType: 'Inpatient (IPD) Admission',
+    department: 'Cardiology',
+    doctorName: 'Dr. Priya Sharma',
+    admissionDate: '12 Sep 2026',
+    dischargeDate: '15 Sep 2026',
+    wardBed: 'Deluxe Cardiac Ward 304',
+    items: [
+      { id: 'it-1', category: 'Bed & Room Charges', description: 'Deluxe Single Ward Bed (3 days @ ₹8,500)', quantity: 3, unitPrice: 8500, totalPrice: 25500 },
+      { id: 'it-2', category: 'Surgical & Procedure Fee', description: 'Coronary Angiography & Cath Lab Procedure', quantity: 1, unitPrice: 45000, totalPrice: 45000 },
+      { id: 'it-3', category: 'Pharmacy & Consumables', description: 'Drug Eluting Stent (DES) & Balloon Catheter Consumables', quantity: 1, unitPrice: 120000, totalPrice: 120000 },
+      { id: 'it-4', category: 'Doctor Rounds & Consultations', description: 'Sr. Interventional Cardiologist Rounds (3 days)', quantity: 3, unitPrice: 4000, totalPrice: 12000 },
+      { id: 'it-5', category: 'Diagnostic & Imaging', description: '12-Lead ECG, Cardiac Enzymes & Stress Echo', quantity: 1, unitPrice: 13500, totalPrice: 13500 },
+      { id: 'it-6', category: 'Pharmacy & Consumables', description: 'Inpatient Heparin & Cardiovascular Infusions', quantity: 1, unitPrice: 14000, totalPrice: 14000 }
+    ],
+    subtotal: 230000,
+    tax: 0,
+    discount: 0,
+    totalAmount: 230000,
+    amountPaid: 230000,
+    balanceDue: 0,
+    paymentStatus: 'Paid',
+    paymentMethod: 'TPA / Cashless Health Insurance',
+    insuranceDetails: {
+      provider: 'Star Health Allied Insurance',
+      policyNumber: 'SH-POL-2024-99120',
+      claimId: 'SH-CLM-98214',
+      claimStatus: 'Approved & Settled',
+      approvedAmount: 210000,
+      coPayAmount: 20000
+    },
+    billingDate: '15 Sep 2026',
+    notes: 'Cashless pre-auth processed via MediBuddy TPA Desk. Co-pay of ₹20,000 settled via UPI.'
+  },
+  {
+    id: 'hosp-inv-8902',
+    invoiceNumber: 'APL-2026-8902',
+    patientId: 'pat-102',
+    patientName: 'Rajesh Singhal',
+    patientPhone: '+91 98112 33445',
+    patientAbhaId: '91-4412-8901-2231',
+    patientGender: 'Male',
+    patientAge: 58,
+    encounterType: 'ICU Critical Care',
+    department: 'Critical Care',
+    doctorName: 'Dr. Raman Singhania',
+    admissionDate: '18 Oct 2026',
+    dischargeDate: '24 Oct 2026',
+    wardBed: 'Medical ICU Bed 06',
+    items: [
+      { id: 'it-1', category: 'Nursing & ICU Care', description: 'Intensive Care Unit (ICU) Level 3 Stay with Ventilator Support', quantity: 6, unitPrice: 32000, totalPrice: 192000 },
+      { id: 'it-2', category: 'Doctor Rounds & Consultations', description: 'Critical Care Intensivist & Pulmonologist Multi-Disciplinary Rounds', quantity: 6, unitPrice: 7000, totalPrice: 42000 },
+      { id: 'it-3', category: 'Pharmacy & Consumables', description: 'Broad-Spectrum IV Antibiotics & Inotropic Supports', quantity: 1, unitPrice: 118000, totalPrice: 118000 },
+      { id: 'it-4', category: 'Diagnostic & Imaging', description: 'Serial Arterial Blood Gas (ABG), Bedside Ultrasound & High-Resolution CT Chest', quantity: 1, unitPrice: 88000, totalPrice: 88000 }
+    ],
+    subtotal: 440000,
+    tax: 0,
+    discount: 0,
+    totalAmount: 440000,
+    amountPaid: 350000,
+    balanceDue: 90000,
+    paymentStatus: 'Pending Insurance Claim',
+    paymentMethod: 'TPA / Cashless Health Insurance',
+    insuranceDetails: {
+      provider: 'HDFC ERGO General Insurance',
+      policyNumber: 'HE-HEALTH-88291',
+      claimId: 'HE-90412',
+      claimStatus: 'Pre-Auth Approved',
+      approvedAmount: 350000,
+      coPayAmount: 90000
+    },
+    billingDate: '24 Oct 2026',
+    notes: 'Initial pre-auth approved for ₹3,50,000. Enhancement request for remaining ₹90,000 under final query review with TPA desk.'
+  },
+  {
+    id: 'hosp-inv-8903',
+    invoiceNumber: 'APL-2026-8903',
+    patientId: 'pat-103',
+    patientName: 'Sunita Mehra',
+    patientPhone: '+91 98205 11982',
+    patientAbhaId: '91-3301-7782-9901',
+    patientGender: 'Female',
+    patientAge: 62,
+    encounterType: 'Inpatient (IPD) Admission',
+    department: 'Orthopedics',
+    doctorName: 'Dr. Vikramaditya Joshi',
+    admissionDate: '08 Oct 2026',
+    dischargeDate: '12 Oct 2026',
+    wardBed: 'Orthopedic Special Ward 208',
+    items: [
+      { id: 'it-1', category: 'Surgical & Procedure Fee', description: 'Unilateral Total Knee Replacement (TKR) OT Package', quantity: 1, unitPrice: 140000, totalPrice: 140000 },
+      { id: 'it-2', category: 'Pharmacy & Consumables', description: 'High-Flexion Cobalt-Chromium Knee Implant (FDA Approved)', quantity: 1, unitPrice: 65000, totalPrice: 65000 },
+      { id: 'it-3', category: 'Bed & Room Charges', description: 'Twin Sharing Post-Operative Ward (4 days @ ₹4,500)', quantity: 4, unitPrice: 4500, totalPrice: 18000 },
+      { id: 'it-4', category: 'Doctor Rounds & Consultations', description: 'Orthopedic Surgeon Rounds & Inpatient Physiotherapy (4 days)', quantity: 4, unitPrice: 3000, totalPrice: 12000 }
+    ],
+    subtotal: 235000,
+    tax: 0,
+    discount: 0,
+    totalAmount: 235000,
+    amountPaid: 235000,
+    balanceDue: 0,
+    paymentStatus: 'Paid',
+    paymentMethod: 'Ayushman Bharat (PM-JAY)',
+    insuranceDetails: {
+      provider: 'National Health Authority (AB-PMJAY)',
+      policyNumber: 'AB-DEL-99201-PMJAY',
+      claimId: 'PMJAY-DL-8812',
+      claimStatus: 'Approved & Settled',
+      approvedAmount: 235000,
+      coPayAmount: 0
+    },
+    billingDate: '12 Oct 2026',
+    notes: 'Government scheme cashless bundle settlement disburse code verified by TMS portal.'
+  },
+  {
+    id: 'hosp-inv-8904',
+    invoiceNumber: 'APL-2026-8904',
+    patientId: 'pat-104',
+    patientName: 'Amitav Roy',
+    patientPhone: '+91 98450 77112',
+    patientAbhaId: '91-1192-3349-0129',
+    patientGender: 'Male',
+    patientAge: 39,
+    encounterType: 'Day Surgery / Cath Lab',
+    department: 'General Surgery',
+    doctorName: 'Dr. Ayesha Siddiqui',
+    admissionDate: '19 Oct 2026',
+    dischargeDate: '19 Oct 2026',
+    wardBed: 'Day Surgery Recovery Bay 04',
+    items: [
+      { id: 'it-1', category: 'Surgical & Procedure Fee', description: 'Laparoscopic Cholecystectomy (Minimally Invasive Gallbladder Resection)', quantity: 1, unitPrice: 75000, totalPrice: 75000 },
+      { id: 'it-2', category: 'Nursing & ICU Care', description: 'Modular OT Gas & Anesthesia Monitoring Charges', quantity: 1, unitPrice: 18000, totalPrice: 18000 },
+      { id: 'it-3', category: 'Bed & Room Charges', description: 'Day Care Observation Bed (8 hours)', quantity: 1, unitPrice: 6000, totalPrice: 6000 },
+      { id: 'it-4', category: 'Pharmacy & Consumables', description: 'Post-Operative Analgesics, Antibiotics & Trocar Dressing Kit', quantity: 1, unitPrice: 13000, totalPrice: 13000 }
+    ],
+    subtotal: 112000,
+    tax: 0,
+    discount: 0,
+    totalAmount: 112000,
+    amountPaid: 112000,
+    balanceDue: 0,
+    paymentStatus: 'Paid',
+    paymentMethod: 'Credit/Debit Card',
+    billingDate: '19 Oct 2026',
+    notes: 'Full payment cleared via HDFC Visa Corporate Platinum Card at Discharge Billing Desk.'
+  },
+  {
+    id: 'hosp-inv-8905',
+    invoiceNumber: 'APL-2026-8905',
+    patientId: 'pat-105',
+    patientName: 'Meenakshi Iyer',
+    patientPhone: '+91 98920 66554',
+    patientAbhaId: '91-7721-8890-4411',
+    patientGender: 'Female',
+    patientAge: 51,
+    encounterType: 'Inpatient (IPD) Admission',
+    department: 'Neurology',
+    doctorName: 'Dr. Meenakshi Sundaram',
+    admissionDate: '20 Oct 2026',
+    dischargeDate: '22 Oct 2026',
+    wardBed: 'Neuro Stroke Care Suite 12',
+    items: [
+      { id: 'it-1', category: 'Bed & Room Charges', description: 'Stroke Stepdown Monitored Bed (2 days @ ₹9,000)', quantity: 2, unitPrice: 9000, totalPrice: 18000 },
+      { id: 'it-2', category: 'Diagnostic & Imaging', description: 'Brain MRI (3 Tesla) with MR Angiography & Carotid Doppler', quantity: 1, unitPrice: 24500, totalPrice: 24500 },
+      { id: 'it-3', category: 'Doctor Rounds & Consultations', description: 'Consultant Neurologist Twice-Daily Rounds', quantity: 2, unitPrice: 5000, totalPrice: 10000 },
+      { id: 'it-4', category: 'Pharmacy & Consumables', description: 'Antiplatelet, Statin & Neuro-protective IV Infusions', quantity: 1, unitPrice: 16000, totalPrice: 16000 }
+    ],
+    subtotal: 68500,
+    tax: 0,
+    discount: 0,
+    totalAmount: 68500,
+    amountPaid: 68500,
+    balanceDue: 0,
+    paymentStatus: 'Paid',
+    paymentMethod: 'UPI',
+    billingDate: '22 Oct 2026',
+    notes: 'Paid via instant UPI QR code scan at central reception counter.'
+  },
+  {
+    id: 'hosp-inv-8906',
+    invoiceNumber: 'APL-2026-8906',
+    patientId: 'pat-106',
+    patientName: 'Harish Chawla',
+    patientPhone: '+91 98221 44556',
+    patientAbhaId: '91-6602-1188-3344',
+    patientGender: 'Male',
+    patientAge: 35,
+    encounterType: 'Emergency & Trauma',
+    department: 'Emergency & Trauma',
+    doctorName: 'Dr. Raman Singhania',
+    admissionDate: '25 Oct 2026',
+    dischargeDate: '25 Oct 2026',
+    wardBed: 'Emergency Triage Bay 02',
+    items: [
+      { id: 'it-1', category: 'Doctor Rounds & Consultations', description: 'Emergency Physician Acute Trauma Triage & Resuscitation', quantity: 1, unitPrice: 3500, totalPrice: 3500 },
+      { id: 'it-2', category: 'Diagnostic & Imaging', description: 'Polytrauma Digital X-Rays (Chest & Pelvis) & Bedside FAST Ultrasound', quantity: 1, unitPrice: 6500, totalPrice: 6500 },
+      { id: 'it-3', category: 'Surgical & Procedure Fee', description: 'Minor OT Wound Debridement & Layered Suturing', quantity: 1, unitPrice: 5500, totalPrice: 5500 },
+      { id: 'it-4', category: 'Pharmacy & Consumables', description: 'Tetanus Toxoid, IV Fluids, Antibiotics & Dressing Consumables', quantity: 1, unitPrice: 3000, totalPrice: 3000 }
+    ],
+    subtotal: 18500,
+    tax: 0,
+    discount: 0,
+    totalAmount: 18500,
+    amountPaid: 10000,
+    balanceDue: 8500,
+    paymentStatus: 'Partially Paid',
+    paymentMethod: 'UPI',
+    billingDate: '25 Oct 2026',
+    notes: 'Initial emergency deposit of ₹10,000 collected. Patient requested 48-hour deferral for residual ₹8,500 due on follow-up visit.'
+  },
+  {
+    id: 'hosp-inv-8907',
+    invoiceNumber: 'APL-2026-8907',
+    patientId: 'pat-107',
+    patientName: 'Dr. Anjali Deshpande',
+    patientPhone: '+91 98192 88771',
+    patientAbhaId: '91-8822-4411-9900',
+    patientGender: 'Female',
+    patientAge: 48,
+    encounterType: 'Outpatient (OPD)',
+    department: 'Cardiology',
+    doctorName: 'Dr. Priya Sharma',
+    admissionDate: '26 Oct 2026',
+    dischargeDate: '26 Oct 2026',
+    wardBed: 'OPD Consultation Suite 104',
+    items: [
+      { id: 'it-1', category: 'Doctor Rounds & Consultations', description: 'Sr. Consultant Cardiology Comprehensive OPD Consultation', quantity: 1, unitPrice: 2000, totalPrice: 2000 },
+      { id: 'it-2', category: 'Diagnostic & Imaging', description: '2D Speckle Tracking Echocardiography & Treadmill Stress Test (TMT)', quantity: 1, unitPrice: 8500, totalPrice: 8500 },
+      { id: 'it-3', category: 'Diagnostic & Imaging', description: 'High-Sensitivity Troponin-I & NT-proBNP Serum Panel', quantity: 1, unitPrice: 2000, totalPrice: 2000 }
+    ],
+    subtotal: 12500,
+    tax: 0,
+    discount: 0,
+    totalAmount: 12500,
+    amountPaid: 12500,
+    balanceDue: 0,
+    paymentStatus: 'Paid',
+    paymentMethod: 'UPI',
+    billingDate: '26 Oct 2026',
+    notes: 'Paid in full via GPay at Cardiology outpatient registration desk.'
+  },
+  {
+    id: 'hosp-inv-8908',
+    invoiceNumber: 'APL-2026-8908',
+    patientId: 'pat-108',
+    patientName: 'Vikram Merchant',
+    patientPhone: '+91 98331 22991',
+    patientAbhaId: '91-2299-8811-0022',
+    patientGender: 'Male',
+    patientAge: 56,
+    encounterType: 'Inpatient (IPD) Admission',
+    department: 'Oncology',
+    doctorName: 'Dr. Raman Singhania',
+    admissionDate: '24 Oct 2026',
+    dischargeDate: '25 Oct 2026',
+    wardBed: 'Day Oncology Lounge Suite 03',
+    items: [
+      { id: 'it-1', category: 'Bed & Room Charges', description: 'Chemotherapy Day Care Infusion Lounge (1 Day)', quantity: 1, unitPrice: 5000, totalPrice: 5000 },
+      { id: 'it-2', category: 'Pharmacy & Consumables', description: 'Targeted Monoclonal Antibody Infusion & Antiemetic Regimen', quantity: 1, unitPrice: 38000, totalPrice: 38000 },
+      { id: 'it-3', category: 'Diagnostic & Imaging', description: 'Serial CBC, LFT, KFT & Flow Cytometry Monitoring', quantity: 1, unitPrice: 7000, totalPrice: 7000 },
+      { id: 'it-4', category: 'Doctor Rounds & Consultations', description: 'Medical Oncologist Protocol Review & Administration Oversight', quantity: 1, unitPrice: 4000, totalPrice: 4000 }
+    ],
+    subtotal: 54000,
+    tax: 0,
+    discount: 0,
+    totalAmount: 54000,
+    amountPaid: 54000,
+    balanceDue: 0,
+    paymentStatus: 'Paid',
+    paymentMethod: 'Corporate Cashless',
+    insuranceDetails: {
+      provider: 'Tata Consultancy Services (TCS) Healthcare Network',
+      policyNumber: 'CORP-TCS-EMP-7712',
+      claimId: 'CORP-TCS-9021',
+      claimStatus: 'Approved & Settled',
+      approvedAmount: 54000,
+      coPayAmount: 0
+    },
+    billingDate: '25 Oct 2026',
+    notes: 'Direct corporate settlement authorization approved by Tata Memorial Network liaison.'
+  },
+  {
+    id: 'hosp-inv-8909',
+    invoiceNumber: 'APL-2026-8909',
+    patientId: 'pat-109',
+    patientName: 'Kabir Sharma',
+    patientPhone: '+91 98201 55667',
+    patientAbhaId: '91-5501-3322-8811',
+    patientGender: 'Male',
+    patientAge: 6,
+    encounterType: 'Inpatient (IPD) Admission',
+    department: 'Pediatrics',
+    doctorName: 'Dr. Ananya Sen',
+    admissionDate: '21 Oct 2026',
+    dischargeDate: '23 Oct 2026',
+    wardBed: 'Pediatric Care Room 101',
+    items: [
+      { id: 'it-1', category: 'Bed & Room Charges', description: 'Pediatric Deluxe Room with Mother Stay (2 days @ ₹6,000)', quantity: 2, unitPrice: 6000, totalPrice: 12000 },
+      { id: 'it-2', category: 'Doctor Rounds & Consultations', description: 'Pediatrician Consultations & Nebulization Protocol Supervision', quantity: 2, unitPrice: 3500, totalPrice: 7000 },
+      { id: 'it-3', category: 'Pharmacy & Consumables', description: 'IV Antibiotics, Pediatric Bronchodilators & Infusion Sets', quantity: 1, unitPrice: 11000, totalPrice: 11000 },
+      { id: 'it-4', category: 'Diagnostic & Imaging', description: 'Pediatric Digital Chest X-Ray & Blood Culture Series', quantity: 1, unitPrice: 8000, totalPrice: 8000 }
+    ],
+    subtotal: 38000,
+    tax: 0,
+    discount: 0,
+    totalAmount: 38000,
+    amountPaid: 38000,
+    balanceDue: 0,
+    paymentStatus: 'Paid',
+    paymentMethod: 'Credit/Debit Card',
+    billingDate: '23 Oct 2026',
+    notes: 'Settled via ICICI Coral Credit Card at Pediatric wing cashier.'
+  },
+  {
+    id: 'hosp-inv-8910',
+    invoiceNumber: 'APL-2026-8910',
+    patientId: 'pat-110',
+    patientName: 'Pooja Venkatesh',
+    patientPhone: '+91 98192 77889',
+    patientAbhaId: '91-9988-1122-3344',
+    patientGender: 'Female',
+    patientAge: 29,
+    encounterType: 'Emergency & Trauma',
+    department: 'Emergency & Trauma',
+    doctorName: 'Dr. Raman Singhania',
+    admissionDate: '26 Oct 2026',
+    dischargeDate: '26 Oct 2026',
+    wardBed: 'Emergency Minor OT Bay 01',
+    items: [
+      { id: 'it-1', category: 'Doctor Rounds & Consultations', description: 'Emergency Physician Consultation & Assessment', quantity: 1, unitPrice: 2200, totalPrice: 2200 },
+      { id: 'it-2', category: 'Surgical & Procedure Fee', description: 'Foreign Body Extraction & Topical Skin Suture Closure', quantity: 1, unitPrice: 6000, totalPrice: 6000 },
+      { id: 'it-3', category: 'Pharmacy & Consumables', description: 'Tetanus Immunization, Local Anesthetic & Sterile Dressing Pack', quantity: 1, unitPrice: 2500, totalPrice: 2500 },
+      { id: 'it-4', category: 'Diagnostic & Imaging', description: 'Digital Soft Tissue X-Ray Forearm', quantity: 1, unitPrice: 3500, totalPrice: 3500 }
+    ],
+    subtotal: 14200,
+    tax: 0,
+    discount: 0,
+    totalAmount: 14200,
+    amountPaid: 14200,
+    balanceDue: 0,
+    paymentStatus: 'Paid',
+    paymentMethod: 'Cash',
+    billingDate: '26 Oct 2026',
+    notes: 'Paid in cash at Emergency billing counter. Cash receipt #RCP-DEL-401 issued.'
+  }
+];
