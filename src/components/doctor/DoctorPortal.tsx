@@ -2,6 +2,8 @@ import React from 'react';
 import { usePlatform } from '../../context/PlatformContext';
 import {
   LayoutDashboard,
+  CalendarDays,
+  Clock,
   Video,
   Calendar,
   DollarSign,
@@ -16,6 +18,7 @@ import {
 import { DoctorDashboard } from './DoctorDashboard';
 import { DoctorConsultationRoom } from './DoctorConsultationRoom';
 import { DoctorSchedule } from './DoctorSchedule';
+import { DoctorCalendarView } from './DoctorCalendarView';
 import { DoctorEarnings } from './DoctorEarnings';
 import { DoctorPharmacyReferrals } from './DoctorPharmacyReferrals';
 import { DoctorAuth } from './DoctorAuth';
@@ -32,9 +35,10 @@ export const DoctorPortal: React.FC = () => {
 
   const navItems = [
     { id: 'dashboard' as const, name: 'Patient Queue & Stats', icon: LayoutDashboard },
+    { id: 'calendar' as const, name: 'Appointment Calendar', icon: CalendarDays },
     { id: 'consultation' as const, name: 'Telehealth Consultation', icon: Video },
+    { id: 'schedule' as const, name: 'Availability & Slot Config', icon: Clock },
     { id: 'pharmacy-referrals' as const, name: 'Pharmacy Referrals & Points', icon: Building2, badge: `${doctorRewardPoints} pts` },
-    { id: 'schedule' as const, name: 'Availability & Slots', icon: Calendar },
     { id: 'earnings' as const, name: 'Earnings & Payouts', icon: DollarSign },
     { id: 'support' as const, name: 'Support & Helpdesk', icon: LifeBuoy, badge: doctorOpenTicketsCount > 0 ? `${doctorOpenTicketsCount}` : undefined },
   ];
@@ -140,6 +144,7 @@ export const DoctorPortal: React.FC = () => {
       {/* Main Doctor Workspace */}
       <main className="flex-1 p-3.5 sm:p-6 overflow-y-auto max-w-7xl mx-auto w-full">
         {doctorScreen === 'dashboard' && <DoctorDashboard />}
+        {doctorScreen === 'calendar' && <DoctorCalendarView />}
         {doctorScreen === 'consultation' && <DoctorConsultationRoom />}
         {doctorScreen === 'pharmacy-referrals' && <DoctorPharmacyReferrals />}
         {doctorScreen === 'schedule' && <DoctorSchedule />}

@@ -10,7 +10,9 @@ import {
   Clock, 
   ChevronRight, 
   CheckCircle2, 
-  Play, 
+  Play,
+  CalendarDays,
+  SlidersHorizontal, 
   ShieldCheck, 
   FileText 
 } from 'lucide-react';
@@ -20,15 +22,51 @@ export const DoctorDashboard: React.FC = () => {
     appointments, 
     setSelectedAppointmentId, 
     setDoctorScreen,
+    doctorScheduleConfig,
     showToast 
   } = usePlatform();
 
   // Find appointments relevant to Dr. Priya Sharma (or all demo appointments)
-  const todayAppointments = appointments.filter(a => a.date === '2026-10-15');
+  const todayAppointments = appointments.filter(a => a.date === '2026-10-28' || a.date === '2026-10-15');
   const waitingPatient = todayAppointments.find(a => a.status === 'confirmed');
+
 
   return (
     <div className="space-y-6">
+
+      {/* Calendar & Customizable Slot Length Quick Action Bar */}
+      <div className="bg-gradient-to-r from-sky-600 via-sky-700 to-indigo-800 rounded-3xl p-5 text-white shadow-elevated flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <span className="p-1.5 rounded-xl bg-white/20 backdrop-blur-xs">
+              <CalendarDays className="w-5 h-5 text-white" />
+            </span>
+            <h2 className="text-base sm:text-lg font-black tracking-tight">Interactive Appointment Calendar Active</h2>
+          </div>
+          <p className="text-xs text-sky-100 max-w-xl">
+            View full month, week, and day consultation schedules. Current slot length configured to <strong>{doctorScheduleConfig.slotDuration} minutes</strong> (+{doctorScheduleConfig.bufferDuration}m rest buffer).
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2 self-start md:self-auto flex-wrap">
+          <button
+            onClick={() => setDoctorScreen('schedule')}
+            className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+            title="Configure Slot Durations & Buffers"
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5" />
+            <span>Customize Slot Length</span>
+          </button>
+
+          <button
+            onClick={() => setDoctorScreen('calendar')}
+            className="px-4 py-2 rounded-xl bg-white hover:bg-sky-50 text-sky-800 font-extrabold text-xs shadow-md transition-all cursor-pointer flex items-center gap-1.5"
+          >
+            <CalendarDays className="w-3.5 h-3.5 text-sky-600" />
+            <span>Open Full Calendar →</span>
+          </button>
+        </div>
+      </div>
       
       {/* Top Welcome & KPI Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">

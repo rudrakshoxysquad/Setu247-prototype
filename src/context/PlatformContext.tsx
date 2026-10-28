@@ -17,6 +17,7 @@ import {
   HospitalFacility,
   PatientUser,
   DoctorUser,
+  DoctorScheduleConfig,
   AdminUser,
   StaffMember,
   PharmacyPartner,
@@ -50,7 +51,8 @@ import {
   INITIAL_STAFF_MEMBERS,
   INITIAL_PHARMACY_PARTNERS,
   INITIAL_PHARMACY_REFERRALS,
-  INITIAL_USER_REFERRALS
+  INITIAL_USER_REFERRALS,
+  DEFAULT_DOCTOR_SCHEDULE_CONFIG
 } from '../mock/mockData';
 import {
   INITIAL_SUPPORT_TICKETS,
@@ -115,6 +117,11 @@ interface PlatformContextType {
   bookAppointment: (newApt: Omit<Appointment, 'id'>) => Appointment;
   cancelAppointment: (id: string) => void;
   completeAppointmentConsultation: (aptId: string, prescription: Prescription) => void;
+  rescheduleAppointment: (id: string, newDate: string, newTimeSlot: string) => void;
+
+  // Doctor Schedule & Customizable Slot Configuration
+  doctorScheduleConfig: DoctorScheduleConfig;
+  updateDoctorScheduleConfig: (config: Partial<DoctorScheduleConfig>) => void;
   serviceBookings: PatientServiceBooking[];
   bookService: (newBooking: Omit<PatientServiceBooking, 'id' | 'bookingRef'>) => PatientServiceBooking;
   cancelServiceBooking: (id: string) => void;
@@ -264,6 +271,7 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const [appointments, setAppointments] = useState<Appointment[]>(INITIAL_APPOINTMENTS);
   const [selectedAppointmentId, setSelectedAppointmentId] = useState<string | null>('apt-101');
+  const [doctorScheduleConfig, setDoctorScheduleConfig] = useState<DoctorScheduleConfig>(DEFAULT_DOCTOR_SCHEDULE_CONFIG);
   const [serviceBookings, setServiceBookings] = useState<PatientServiceBooking[]>(INITIAL_SERVICE_BOOKINGS);
 
   const [tickets, setTickets] = useState<SupportTicket[]>(INITIAL_SUPPORT_TICKETS);
@@ -725,6 +733,20 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     showToast('success', 'Consultation Concluded', 'Prescription generated & dispatched to patient digital health locker.');
   };
 
+  const rescheduleAppointment = (id: string, newDate: string, newTimeSlot: string) => {
+    setAppointments((prev) =>
+      prev.map((apt) => (apt.id === id ? { ...apt, date: newDate, timeSlot: newTimeSlot } : apt))
+    );
+    showToast('success', 'Appointment Rescheduled', `Consultation moved to ${newDate} at ${newTimeSlot}.`);
+  };
+
+  const updateDoctorScheduleConfig = (configOverrides: Partial<DoctorScheduleConfig>) => {
+    setDoctorScheduleConfig((prev) => ({
+      ...prev,
+      ...configOverrides
+    }));
+  };
+
   const bookService = (newBookingData: Omit<PatientServiceBooking, 'id' | 'bookingRef'>): PatientServiceBooking => {
     const randomNum = Math.floor(100 + Math.random() * 900);
     const prefix = newBookingData.category === 'laboratory'
@@ -1087,6 +1109,7 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setDoctors(INITIAL_DOCTORS);
     setAppointments(INITIAL_APPOINTMENTS);
     setServiceBookings(INITIAL_SERVICE_BOOKINGS);
+    setDoctorScheduleConfig(DEFAULT_DOCTOR_SCHEDULE_CONFIG);
     setTickets(MOCK_SUPPORT_TICKETS);
     setNotifications(INITIAL_NOTIFICATIONS);
     setEmergencyDispatch(null);
@@ -1126,6 +1149,9 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         bookAppointment,
         cancelAppointment,
         completeAppointmentConsultation,
+        rescheduleAppointment,
+        doctorScheduleConfig,
+        updateDoctorScheduleConfig,
         serviceBookings,
         bookService,
         cancelServiceBooking,

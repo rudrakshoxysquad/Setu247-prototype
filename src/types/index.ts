@@ -124,6 +124,7 @@ export interface PaymentRecord {
 
 export type DoctorScreen =
   | 'dashboard'
+  | 'calendar'
   | 'consultation'
   | 'appointments'
   | 'patients'
@@ -132,6 +133,24 @@ export type DoctorScreen =
   | 'pharmacy-referrals'
   | 'profile'
   | 'support';
+
+export interface DoctorScheduleConfig {
+  slotDuration: number;
+  videoSlotDuration: number;
+  clinicSlotDuration: number;
+  bufferDuration: number;
+  customSlotDuration?: number;
+  vacationMode: boolean;
+  morningShift: { start: string; end: string; enabled: boolean };
+  eveningShift: { start: string; end: string; enabled: boolean };
+  days: Array<{
+    day: string;
+    enabled: boolean;
+    morning: string;
+    evening: string;
+    mode: 'Both' | 'Video Only' | 'Clinic Only' | 'None';
+  }>;
+}
 
 export interface PharmacyPartner {
   id: string;
