@@ -14,7 +14,8 @@ import {
   ClinicNotification,
   AppointmentStatus,
   PharmacyReferralStatus,
-  LabReferralStatus
+  LabReferralStatus,
+  ClinicSlotConfig
 } from '../../types/clinic';
 import {
   INITIAL_CLINIC_PROFILE,
@@ -26,7 +27,8 @@ import {
   INITIAL_CLINIC_INVOICES,
   INITIAL_CLINIC_PHARMACY_REFERRALS,
   INITIAL_CLINIC_LAB_REFERRALS,
-  INITIAL_CLINIC_NOTIFICATIONS
+  INITIAL_CLINIC_NOTIFICATIONS,
+  DEFAULT_CLINIC_SLOT_CONFIG
 } from '../../mock/clinicMockData';
 
 // Subcomponents
@@ -97,6 +99,7 @@ export const ClinicPortal: React.FC = () => {
   const [pharmacyReferrals, setPharmacyReferrals] = useState<ClinicPharmacyReferral[]>(INITIAL_CLINIC_PHARMACY_REFERRALS);
   const [labReferrals, setLabReferrals] = useState<ClinicLabReferral[]>(INITIAL_CLINIC_LAB_REFERRALS);
   const [notifications, setNotifications] = useState<ClinicNotification[]>(INITIAL_CLINIC_NOTIFICATIONS);
+  const [clinicSlotConfig, setClinicSlotConfig] = useState<ClinicSlotConfig>(DEFAULT_CLINIC_SLOT_CONFIG);
 
   // If user is not authenticated in clinic portal, show Login & Registration
   if (!clinicAuth.isAuthenticated) {
@@ -116,6 +119,23 @@ export const ClinicPortal: React.FC = () => {
     setLabReferrals(INITIAL_CLINIC_LAB_REFERRALS);
     setNotifications(INITIAL_CLINIC_NOTIFICATIONS);
     setActiveBranchFilter('all');
+    setClinicSlotConfig(DEFAULT_CLINIC_SLOT_CONFIG);
+  };
+
+  const handleUpdateSlotConfig = (newConfig: ClinicSlotConfig) => {
+    setClinicSlotConfig(newConfig);
+    setNotifications(prev => [
+      {
+        id: `notif-${Date.now()}`,
+        type: 'system',
+        title: 'Schedule Slots Reconfigured',
+        message: `Slot duration adjusted to ${newConfig.defaultSlotDuration} mins with ${newConfig.bufferDuration}m buffer across clinic shifts.`,
+        timestamp: 'Just now',
+        isRead: false,
+        targetScreen: 'calendar'
+      },
+      ...prev
+    ]);
   };
 
   // State mutation handlers
@@ -562,6 +582,7 @@ export const ClinicPortal: React.FC = () => {
             doctors={doctors}
             branches={branches}
             activeBranchFilter={activeBranchFilter}
+            slotConfig={clinicSlotConfig}
             autoOpenBookModal={pendingQuickAction === 'book-appointment'}
             onBookAppointment={handleBookAppointment}
             onUpdateStatus={handleUpdateAppointmentStatus}
@@ -576,6 +597,8 @@ export const ClinicPortal: React.FC = () => {
             doctors={doctors}
             branches={branches}
             activeBranchFilter={activeBranchFilter}
+            slotConfig={clinicSlotConfig}
+            onUpdateSlotConfig={handleUpdateSlotConfig}
             onBookFromSlot={(date: string, time: string, doctorId?: string, branchId?: string) => {
               navigateToScreen('appointments', 'book-appointment');
             }}
@@ -653,6 +676,10 @@ export const ClinicPortal: React.FC = () => {
         {activeScreen === 'settings' && (
           <ClinicSettingsView
             onResetDemoData={handleResetDemoData}
+            slotConfig={clinicSlotConfig}
+            onUpdateSlotConfig={handleUpdateSlotConfig}
+            branches={branches}
+            doctors={doctors}
           />
         )}
 

@@ -79,6 +79,7 @@ export const ClinicDoctorManager: React.FC<ClinicDoctorManagerProps> = ({
   const [docHours, setDocHours] = useState('09:00 AM - 01:00 PM, 04:00 PM - 07:30 PM');
   const [docBranches, setDocBranches] = useState<string[]>(['branch-1']);
   const [docBio, setDocBio] = useState('');
+  const [docSlotDuration, setDocSlotDuration] = useState<number>(20);
 
   const specialtiesList = [
     'All',
@@ -177,7 +178,9 @@ export const ClinicDoctorManager: React.FC<ClinicDoctorManagerProps> = ({
       rating: 4.9,
       reviewCount: 12,
       status: 'Active',
-      bio: docBio
+      bio: docBio,
+      slotDuration: docSlotDuration,
+      bufferDuration: 5
     };
 
     onAddDoctor(newDoc);
@@ -201,7 +204,8 @@ export const ClinicDoctorManager: React.FC<ClinicDoctorManagerProps> = ({
       consultationFee: parseInt(docFee) || 800,
       assignedBranchIds: docBranches,
       workingHours: docHours,
-      bio: docBio
+      bio: docBio,
+      slotDuration: docSlotDuration
     };
 
     if (onUpdateDoctor) {
@@ -353,6 +357,12 @@ export const ClinicDoctorManager: React.FC<ClinicDoctorManagerProps> = ({
                   <div className="flex items-center justify-between text-xs pt-1">
                     <span className="text-slate-500">Consultation Fee:</span>
                     <span className="font-bold text-slate-900 text-sm">₹{doc.consultationFee}</span>
+                  </div>
+                  <div className="flex items-center justify-between text-xs pt-1">
+                    <span className="text-slate-500">Slot Duration:</span>
+                    <span className="font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md border border-sky-100 text-[11px]">
+                      ⏱️ {doc.slotDuration || 20} mins
+                    </span>
                   </div>
                 </div>
 
@@ -619,6 +629,23 @@ export const ClinicDoctorManager: React.FC<ClinicDoctorManagerProps> = ({
                     required
                   />
                 </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Doctor Consultation Slot Duration</label>
+                <select
+                  value={docSlotDuration}
+                  onChange={(e) => setDocSlotDuration(parseInt(e.target.value, 10))}
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-slate-900 bg-white"
+                >
+                  <option value={10}>10 mins (Express Outpatient)</option>
+                  <option value={15}>15 mins (Pediatrics / High Throughput)</option>
+                  <option value={20}>20 mins (Standard Consultation)</option>
+                  <option value={25}>25 mins (OB/GYN / Specialized)</option>
+                  <option value={30}>30 mins (Cardiology / Comprehensive Evaluation)</option>
+                  <option value={45}>45 mins (Specialist Assessment)</option>
+                  <option value={60}>60 mins (Extended Clinical Evaluation)</option>
+                </select>
               </div>
 
               <div>

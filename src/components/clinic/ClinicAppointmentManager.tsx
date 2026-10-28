@@ -23,8 +23,11 @@ import {
   ClinicDoctor,
   ClinicPatient,
   ClinicBranch,
-  ClinicAppointmentStatus
+  ClinicAppointmentStatus,
+  ClinicSlotConfig
 } from '../../types/clinic';
+import { DEFAULT_CLINIC_SLOT_CONFIG } from '../../mock/clinicMockData';
+import { generateClinicSlots, getEffectiveSlotDuration } from '../../utils/clinicSlotUtils';
 import { usePlatform } from '../../context/PlatformContext';
 
 interface ClinicAppointmentManagerProps {
@@ -34,6 +37,7 @@ interface ClinicAppointmentManagerProps {
   branches: ClinicBranch[];
   selectedBranchId?: string;
   activeBranchFilter?: string;
+  slotConfig?: ClinicSlotConfig;
   onBookAppointment: (newApt: ClinicAppointment) => void;
   onUpdateStatus?: (aptId: string, status: ClinicAppointmentStatus) => void;
   onUpdateAppointmentStatus?: (aptId: string, status: ClinicAppointmentStatus) => void;
@@ -53,6 +57,7 @@ export const ClinicAppointmentManager: React.FC<ClinicAppointmentManagerProps> =
   branches,
   selectedBranchId,
   activeBranchFilter,
+  slotConfig,
   autoOpenBookModal = false,
   onBookAppointment,
   onUpdateStatus,
@@ -110,20 +115,33 @@ export const ClinicAppointmentManager: React.FC<ClinicAppointmentManagerProps> =
   // Reassign form state
   const [newDoctorId, setNewDoctorId] = useState(doctors[0]?.id || '');
 
-  const availableSlots = [
-    '09:00 AM - 09:30 AM',
-    '09:30 AM - 10:00 AM',
-    '10:00 AM - 10:30 AM',
-    '10:30 AM - 11:00 AM',
-    '11:00 AM - 11:30 AM',
-    '11:30 AM - 12:00 PM',
-    '02:00 PM - 02:30 PM',
-    '02:30 PM - 03:00 PM',
-    '03:00 PM - 03:30 PM',
-    '04:00 PM - 04:30 PM',
-    '05:00 PM - 05:30 PM',
-    '06:00 PM - 06:30 PM'
-  ];
+  const activeSlotConfig = slotConfig || DEFAULT_CLINIC_SLOT_CONFIG;
+
+  const dynamicBookSlots = generateClinicSlots(
+    activeSlotConfig,
+    bookDoctorId,
+    bookBranchId,
+    bookType
+  );
+
+  const dynamicRescheduleSlots = generateClinicSlots(
+    activeSlotConfig,
+    reschedulingAppointment?.doctorId,
+    rescheduleBranchId
+  );
+
+  const { slotDuration: effectiveBookDuration, bufferDuration: effectiveBookBuffer } = getEffectiveSlotDuration(
+    activeSlotConfig,
+    bookDoctorId,
+    bookBranchId,
+    bookType
+  );
+
+  React.useEffect(() => {
+    if (dynamicBookSlots.length > 0 && !dynamicBookSlots.includes(bookTimeSlot)) {
+      setBookTimeSlot(dynamicBookSlots[0]);
+    }
+  }, [bookDoctorId, bookBranchId, bookType, slotConfig]);
 
   const filteredAppointments = appointments.filter(a => {
     const matchesSearch = a.patientName.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -219,13 +237,24 @@ export const ClinicAppointmentManager: React.FC<ClinicAppointmentManagerProps> =
             </p>
           </div>
 
-          <button
-            onClick={handleOpenBookModal}
-            className="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-sm transition-all flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
-          >
-            <PlusCircle className="w-4 h-4" />
-            <span>Book Appointment</span>
-          </button>
+          <div className="flex items-center gap-2.5 self-start sm:self-auto">
+            <div className="hidden sm:flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-700">
+              <Clock className="w-3.5 h-3.5 text-sky-600" />
+              <span className="font-medium">Slot Duration:</span>
+              <span className="font-black text-slate-900">{activeSlotConfig.defaultSlotDuration}m</span>
+              {activeSlotConfig.bufferDuration > 0 && (
+                <span className="text-slate-400 font-normal">(+{activeSlotConfig.bufferDuration}m buf)</span>
+              )}
+            </div>
+
+            <button
+              onClick={handleOpenBookModal}
+              className="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
+            >
+              <PlusCircle className="w-4 h-4" />
+              <span>Book Appointment</span>
+            </button>
+          </div>
         </div>
 
         {/* Filters Grid */}
@@ -621,7 +650,7 @@ export const ClinicAppointmentManager: React.FC<ClinicAppointmentManagerProps> =
                     onChange={(e) => setBookTimeSlot(e.target.value)}
                     className="w-full px-3 py-2 rounded-xl border border-slate-200 text-slate-900 bg-white"
                   >
-                    {availableSlots.map(s => (
+                    {dynamicBookSlots.map(s => (
                       <option key={s} value={s}>{s}</option>
                     ))}
                   </select>
@@ -710,7 +739,7 @@ export const ClinicAppointmentManager: React.FC<ClinicAppointmentManagerProps> =
                   onChange={(e) => setRescheduleSlot(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl border border-slate-200 text-slate-900 bg-white"
                 >
-                  {availableSlots.map(s => (
+                  {dynamicRescheduleSlots.map(s => (
                     <option key={s} value={s}>{s}</option>
                   ))}
                 </select>

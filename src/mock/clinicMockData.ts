@@ -8,8 +8,39 @@ import {
   ClinicInvoice,
   ClinicPharmacyReferral,
   ClinicLabReferral,
-  ClinicNotification
+  ClinicNotification,
+  ClinicSlotConfig
 } from '../types/clinic';
+
+export const DEFAULT_CLINIC_SLOT_CONFIG: ClinicSlotConfig = {
+  defaultSlotDuration: 20,
+  bufferDuration: 5,
+  customSlotMinutes: 20,
+  inClinicSlotDuration: 20,
+  telehealthSlotDuration: 15,
+  followUpSlotDuration: 15,
+  diagnosticSlotDuration: 15,
+  shiftTimings: {
+    morningStart: '09:00 AM',
+    morningEnd: '01:00 PM',
+    eveningStart: '02:00 PM',
+    eveningEnd: '07:00 PM'
+  },
+  branchOverrides: {
+    'branch-1': { slotDuration: 20, bufferDuration: 5 },
+    'branch-2': { slotDuration: 15, bufferDuration: 5 },
+    'branch-3': { slotDuration: 25, bufferDuration: 5 }
+  },
+  doctorOverrides: {
+    'cldoc-1': { slotDuration: 30, bufferDuration: 5 },
+    'cldoc-2': { slotDuration: 15, bufferDuration: 5 },
+    'cldoc-3': { slotDuration: 20, bufferDuration: 5 },
+    'cldoc-4': { slotDuration: 20, bufferDuration: 5 },
+    'cldoc-5': { slotDuration: 20, bufferDuration: 5 },
+    'cldoc-6': { slotDuration: 25, bufferDuration: 5 }
+  }
+};
+
 
 export const INITIAL_CLINIC_PROFILE: ClinicProfile = {
   id: 'clinic-careplus-01',

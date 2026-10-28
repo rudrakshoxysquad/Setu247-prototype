@@ -11,6 +11,8 @@ export interface ClinicBranch {
   appointmentCount: number;
   status: 'Active' | 'Maintenance' | 'New';
   facilities: string[];
+  slotDuration?: number;
+  bufferDuration?: number;
 }
 
 export interface ClinicDoctor {
@@ -32,6 +34,8 @@ export interface ClinicDoctor {
   reviewCount: number;
   status: 'Active' | 'On Leave' | 'Inactive';
   bio?: string;
+  slotDuration?: number;
+  bufferDuration?: number;
 }
 
 export interface ClinicPatient {
@@ -83,6 +87,7 @@ export interface ClinicAppointment {
   paymentStatus: 'Paid' | 'Pending' | 'Partial';
   symptoms: string;
   notes?: string;
+  slotDuration?: number;
 }
 
 export interface ClinicPrescriptionItem {
@@ -244,3 +249,21 @@ export type ClinicScreen =
   | 'notifications'
   | 'support'
   | 'settings';
+
+export interface ClinicSlotConfig {
+  defaultSlotDuration: number; // in mins: 10, 15, 20, 30, 45, 60, or custom
+  bufferDuration: number; // in mins: 0, 5, 10, 15
+  customSlotMinutes?: number;
+  telehealthSlotDuration?: number;
+  inClinicSlotDuration?: number;
+  followUpSlotDuration?: number;
+  diagnosticSlotDuration?: number;
+  shiftTimings: {
+    morningStart: string; // e.g. '09:00 AM'
+    morningEnd: string;   // e.g. '01:00 PM'
+    eveningStart: string; // e.g. '02:00 PM'
+    eveningEnd: string;   // e.g. '07:00 PM'
+  };
+  branchOverrides?: Record<string, { slotDuration: number; bufferDuration: number }>;
+  doctorOverrides?: Record<string, { slotDuration: number; bufferDuration: number }>;
+}
