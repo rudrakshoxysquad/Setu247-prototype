@@ -80,7 +80,7 @@ export const UserSupportCenter: React.FC<UserSupportCenterProps> = ({
     if (userRole === 'doctor') {
       return {
         name: doctorAuth.user?.name || 'Dr. Priya Sharma',
-        email: doctorAuth.user?.email || 'dr.priya@prancura.com',
+        email: doctorAuth.user?.email || 'dr.priya@setu247.com',
         phone: doctorAuth.user?.phone || '+91 98112 55432',
         avatar: doctorAuth.user?.avatar || 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=120'
       };
@@ -152,14 +152,14 @@ export const UserSupportCenter: React.FC<UserSupportCenterProps> = ({
     if (userRole === 'equipment') {
       return {
         name: 'MedEquip Logistics & Inventory Hub',
-        email: 'equipment-hub@prancura.demo',
+        email: 'equipment-hub@setu247.demo',
         phone: '+91 80 6700 8899',
         avatar: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=120'
       };
     }
     return {
-      name: 'Prancura Guest / User',
-      email: 'guest@prancura.health',
+      name: 'Setu247 Guest / User',
+      email: 'guest@setu247.health',
       phone: '+91 90000 00000',
       avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=120'
     };
@@ -268,7 +268,7 @@ export const UserSupportCenter: React.FC<UserSupportCenterProps> = ({
   // Handle FAQ Helpful vote
   const handleVoteHelpful = (faqId: string) => {
     setHelpfulFeedback(prev => ({ ...prev, [faqId]: true }));
-    showToast('success', 'Thank You!', 'Your feedback helps improve Prancura healthcare guides.');
+    showToast('success', 'Thank You!', 'Your feedback helps improve Setu247 healthcare guides.');
   };
 
   return (
@@ -293,7 +293,7 @@ export const UserSupportCenter: React.FC<UserSupportCenterProps> = ({
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <h1 className="text-xl font-black text-slate-900 tracking-tight">
-                  Prancura Helpdesk &amp; Support Desk
+                  Setu247 Helpdesk &amp; Support Desk
                 </h1>
                 <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
                   {userRole === 'patient' ? 'Citizen Care Desk' : userRole === 'doctor' ? 'Clinician Support Desk' : 'Clinic Operations Support'}
@@ -310,7 +310,7 @@ export const UserSupportCenter: React.FC<UserSupportCenterProps> = ({
             <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
             <div className="text-left text-xs">
               <span className="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">Emergency Hotline</span>
-              <span className="font-mono font-bold text-slate-800">1800-PRANCURA</span>
+              <span className="font-mono font-bold text-slate-800">1800-SETU247</span>
             </div>
           </div>
         </div>
@@ -606,7 +606,7 @@ export const UserSupportCenter: React.FC<UserSupportCenterProps> = ({
 
             <div className="p-3.5 rounded-2xl bg-sky-50 border border-sky-100 text-[11px] text-sky-800 space-y-1">
               <span className="font-bold block">Patient Safety &amp; Non-Emergency Clause:</span>
-              <p>For life-threatening medical emergencies, please do not wait for ticket response. Dial <strong>108</strong> or trigger the Prancura SOS button immediately.</p>
+              <p>For life-threatening medical emergencies, please do not wait for ticket response. Dial <strong>108</strong> or trigger the Setu247 SOS button immediately.</p>
             </div>
 
             <div className="pt-2 flex items-center justify-end gap-3">

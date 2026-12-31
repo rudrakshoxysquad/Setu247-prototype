@@ -21,7 +21,7 @@ import { PreLoginHelpSupport } from '../common/PreLoginHelpSupport';
 export const AdminAuth: React.FC = () => {
   const { loginAdmin, showToast } = usePlatform();
 
-  const [email, setEmail] = useState('compliance@prancura.health');
+  const [email, setEmail] = useState('compliance@setu247.health');
   const [password, setPassword] = useState('••••••••••••');
   const [showPassword, setShowPassword] = useState(false);
   
@@ -60,13 +60,17 @@ export const AdminAuth: React.FC = () => {
 
       {/* Admin Security Header */}
       <div className="text-center max-w-md mx-auto mb-6 relative z-10">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-sky-600 via-sky-700 to-indigo-700 text-white shadow-xl shadow-sky-600/20 mb-3 border border-sky-400/30">
-          <ShieldAlert className="w-7 h-7 stroke-[2.2]" />
+        <div className="flex items-center justify-center mb-3">
+          <img
+            src="/setu247-logo.png"
+            alt="Setu 247 — Connecting Healthcare | 24*7"
+            className="h-14 sm:h-16 w-auto object-contain"
+          />
         </div>
         
         <div className="flex items-center justify-center gap-2">
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-            Prancura Super Admin Login
+          <h1 className="text-xl font-black text-slate-900 tracking-tight">
+            Super Admin Login
           </h1>
           <span className="text-[10px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
             2FA Protected
@@ -104,7 +108,7 @@ export const AdminAuth: React.FC = () => {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="compliance@prancura.health"
+                  placeholder="compliance@setu247.health"
                   className="w-full text-xs text-slate-900 font-medium bg-transparent focus:outline-none"
                 />
               </div>

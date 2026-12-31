@@ -1,4 +1,4 @@
-# Prancura — Complete Project Flow Analysis & Architectural Documentation
+# Setu247 — Complete Project Flow Analysis & Architectural Documentation
 
 **Document Version:** 1.0.0  
 **Classification:** Enterprise System Architecture & Product Flow Documentation  
@@ -8,7 +8,7 @@
 ---
 
 ## Table of Contents
-1. [Executive Summary of Prancura](#1-executive-summary-of-prancura)
+1. [Executive Summary of Setu247](#1-executive-summary-of-setu247)
 2. [Technology Stack & Project Structure](#2-technology-stack--project-structure)
 3. [Application Startup, Routing & Navigation Architecture](#3-application-startup-routing--navigation-architecture)
 4. [Detailed Breakdown of Every Interface](#4-detailed-breakdown-of-every-interface)
@@ -31,11 +31,11 @@
 
 ---
 
-## 1. Executive Summary of Prancura
+## 1. Executive Summary of Setu247
 
-**Prancura** is a unified, multi-stakeholder digital healthcare ecosystem prototype designed for India's digital health infrastructure (aligned with the **Ayushman Bharat Digital Mission / ABDM** and **ABHA ID** standards).
+**Setu247** is a unified, multi-stakeholder digital healthcare ecosystem prototype designed for India's digital health infrastructure (aligned with the **Ayushman Bharat Digital Mission / ABDM** and **ABHA ID** standards).
 
-The platform bridges **11 distinct healthcare personas** plus **2 governance and support layers** into a single cohesive web application. Rather than deploying disconnected software for clinics, doctors, diagnostic labs, pharmacies, emergency fleets, and citizens, Prancura demonstrates how data, referrals, emergency dispatches, consent-governed health records, and support tickets move across an interconnected healthcare network.
+The platform bridges **11 distinct healthcare personas** plus **2 governance and support layers** into a single cohesive web application. Rather than deploying disconnected software for clinics, doctors, diagnostic labs, pharmacies, emergency fleets, and citizens, Setu247 demonstrates how data, referrals, emergency dispatches, consent-governed health records, and support tickets move across an interconnected healthcare network.
 
 ```
                            ┌──────────────────────────┐
@@ -176,7 +176,7 @@ index.html
 
 ### 3.2 State-Driven Router (No URL Routes)
 
-Prancura avoids `react-router-dom` in favor of a **deterministic state router**. This allows seamless live switching between completely different personas (e.g., viewing an appointment as a Patient, then instantly switching to the Doctor's consultation desk or the Super Admin's audit desk) without losing in-memory session state.
+Setu247 avoids `react-router-dom` in favor of a **deterministic state router**. This allows seamless live switching between completely different personas (e.g., viewing an appointment as a Patient, then instantly switching to the Doctor's consultation desk or the Super Admin's audit desk) without losing in-memory session state.
 
 The platform navigation operates across three levels:
 
@@ -429,7 +429,7 @@ Beyond the four primary interfaces, the codebase includes complete implementatio
 8. **Execution Function:** Clicking "Pay & Confirm" calls `bookAppointment(newAptData)` in [`PlatformContext.tsx`](file:///c:/Users/hp/.gemini/antigravity-ide/scratch/prancura-prototype/src/context/PlatformContext.tsx).
 9. **Data Mutation:**
    - Appends new `Appointment` object with unique ID `apt-103` to `appointments` state.
-   - Automatically invokes `addPaymentRecord()` creating invoice `INV-2026-XXXX` and transaction `TXN-PRAN-XXXX`.
+   - Automatically invokes `addPaymentRecord()` creating invoice `INV-2026-XXXX` and transaction `TXN-SETU-XXXX`.
 10. **Resulting Views:**
     - **Patient App:** Modal advances to Step 4 (Success Checkmark). Redirects to `patientScreen = 'appointments'`, showing the active appointment card with countdown.
     - **Doctor Portal:** The patient appears in **Doctor Dashboard** ([`DoctorDashboard.tsx`](file:///c:/Users/hp/.gemini/antigravity-ide/scratch/prancura-prototype/src/components/doctor/DoctorDashboard.tsx)) under "Today's Appointment Queue" for Dr. Priya Sharma.
@@ -449,11 +449,11 @@ Beyond the four primary interfaces, the codebase includes complete implementatio
 4. **Data Input:** User clicks "New Ticket", selects Category (`Billing & Refund`), Priority (`High`), Subject ("Double deduction on consultation apt-102"), and enters description.
 5. **Validation:** Verifies subject and description are not empty.
 6. **Execution Function:** Form submit calls `createTicket(...)` in [`PlatformContext.tsx`](file:///c:/Users/hp/.gemini/antigravity-ide/scratch/prancura-prototype/src/context/PlatformContext.tsx).
-7. **Data Mutation:** Generates ticket `PRAN-TK-8842` with `userRole: 'patient'`, calculates target SLA (`120 mins`), sets status to `Open`, and prepends to `tickets` state.
+7. **Data Mutation:** Generates ticket `SETU-TK-8842` with `userRole: 'patient'`, calculates target SLA (`120 mins`), sets status to `Open`, and prepends to `tickets` state.
 8. **Patient Result:** Ticket appears in patient's active ticket list with status badge "Open" and live SLA timer.
 9. **Super Admin Response:**
    - Admin switches role to `admin` and opens **Support & SLA Desk** ([`SupportDesk.tsx`](file:///c:/Users/hp/.gemini/antigravity-ide/scratch/prancura-prototype/src/components/admin/SupportDesk.tsx)).
-   - Ticket `PRAN-TK-8842` appears in the queue highlighted in Amber (High Priority).
+   - Ticket `SETU-TK-8842` appears in the queue highlighted in Amber (High Priority).
    - Admin selects the ticket, reviews the conversation thread, types an internal note (`addInternalNote()`), and replies to the patient (`replyToTicket()`).
    - Admin clicks "Resolve Ticket", triggering `resolveTicket()`.
 10. **Cross-Interface Result:** The ticket status transitions to `Resolved`. The patient's view updates to show the resolution note and the closed timeline audit trail.
@@ -601,7 +601,7 @@ The platform features an enterprise-grade support architecture modeled across [`
 
 ### 8.1 Data Model
 Every support request conforms to [`SupportTicket`](file:///c:/Users/hp/.gemini/antigravity-ide/scratch/prancura-prototype/src/types/support.ts):
-- `ticketNumber`: Standardized tracking code (e.g., `PRAN-TK-8812`).
+- `ticketNumber`: Standardized tracking code (e.g., `SETU-TK-8812`).
 - `userRole`: Originating persona (`patient`, `doctor`, `clinic`, `hospital`, etc.).
 - `category`: `Booking & Schedule`, `Billing & Refund`, `Prescription Issue`, `Provider Dispute`, `Technical`, `General Inquiry`.
 - `priority`: `Urgent`, `High`, `Medium`, `Low`.
@@ -717,7 +717,7 @@ flowchart TD
     Form --> Submit[Calls PlatformContext.createTicket]
     
     subgraph Engine[SLA & Ticket Engine]
-        Submit --> GenID[Assign Ticket # PRAN-TK-XXXX]
+        Submit --> GenID[Assign Ticket # SETU-TK-XXXX]
         GenID --> SLA[Look up SLA Target Minutes from slaConfigs]
         SLA --> InitTimeline[Append initial SupportTimelineEvent]
         InitTimeline --> SaveTicket[(PlatformContext.tickets State)]
@@ -920,7 +920,7 @@ This inventory distinguishes between features that are **fully implemented in th
 
 ## 14. Beginner-Friendly Glossary of Technical Terms
 
-| Term | Simple Definition | How It Applies in Prancura |
+| Term | Simple Definition | How It Applies in Setu247 |
 |---|---|---|
 | **State** | Data that can change over time inside the application | When you book an appointment, the list of appointments updates in state. |
 | **Props** | Data passed from a parent component down to a child component | Passing the doctor's details into `BookingModal` so it knows who is being booked. |
@@ -928,7 +928,7 @@ This inventory distinguishes between features that are **fully implemented in th
 | **Mock Data** | Realistic sample data used to test and demonstrate an application | The files in `src/mock/` contain pre-written doctors, clinics, and appointments. |
 | **Re-render** | When React redraws a screen because the underlying data changed | When an admin clicks "Approve", the doctor's badge changes from Amber to Green immediately. |
 | **Singleton Service** | A software pattern where only one instance of a service exists | `labService.ts` maintains a single central list of lab tests for all components. |
-| **ABHA ID** | Ayushman Bharat Health Account — India's 14-digit digital health ID | Used throughout Prancura to simulate patient identification and consent-based health record exchange. |
+| **ABHA ID** | Ayushman Bharat Health Account — India's 14-digit digital health ID | Used throughout Setu247 to simulate patient identification and consent-based health record exchange. |
 | **ePCR** | Electronic Patient Care Report | The digital triage sheet used in `ParamedicPortal.tsx` to record vitals and medications during emergency transit. |
 | **SLA** | Service Level Agreement — the target time to resolve a support ticket | Urgent tickets in `SupportDesk.tsx` have a 30-minute target resolution timer. |
 | **Double-Booking** | When two different patients reserve the exact same doctor at the same time | A missing feature in the current prototype that must be added in the backend. |
@@ -937,10 +937,10 @@ This inventory distinguishes between features that are **fully implemented in th
 
 ## 15. The Five Most Important Things to Understand First
 
-When explaining the Prancura project to investors, stakeholders, or technical leads, these are the **five core pillars** you should emphasize:
+When explaining the Setu247 project to investors, stakeholders, or technical leads, these are the **five core pillars** you should emphasize:
 
 1. **It is an Integrated Healthcare Ecosystem, Not Just a Doctor Booking App:**
-   Prancura connects 11 distinct healthcare personas (Patients, Doctors, Clinics, Hospitals, Labs, Radiology, Pharmacies, Blood Banks, Ambulances, Paramedics, and Equipment Hubs) under a unified governance console. Every action in one portal can trigger workflows in another.
+   Setu247 connects 11 distinct healthcare personas (Patients, Doctors, Clinics, Hospitals, Labs, Radiology, Pharmacies, Blood Banks, Ambulances, Paramedics, and Equipment Hubs) under a unified governance console. Every action in one portal can trigger workflows in another.
 
 2. **It Uses a Central State Hub (`PlatformContext.tsx`):**
    Instead of traditional URL routing, the entire prototype is driven by React Context. Changing the `role` in the top navigation bar instantly swaps the portal view while preserving all active appointments, support tickets, and patient consent settings in memory.

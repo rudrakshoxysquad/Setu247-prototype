@@ -488,7 +488,7 @@ export const PatientInsurance: React.FC = () => {
             <div className="bg-white text-slate-900 p-4 rounded-2xl shadow-card border border-slate-200/90 space-y-3">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-[9px] font-extrabold uppercase text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">Prancura TPA Health Pass</span>
+                  <span className="text-[9px] font-extrabold uppercase text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">Setu247 TPA Health Pass</span>
                   <p className="text-xs font-bold text-slate-900 mt-1">HDFC ERGO Platinum</p>
                 </div>
                 <ShieldCheck className="w-5 h-5 text-emerald-600" />
@@ -649,7 +649,7 @@ export const PatientInsurance: React.FC = () => {
 
               <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1">
                 <span className="font-bold text-slate-800 block">Supporting Documents</span>
-                <p>Digital medical prescriptions & doctor referral from Prancura will be attached automatically.</p>
+                <p>Digital medical prescriptions & doctor referral from Setu247 will be attached automatically.</p>
               </div>
 
               <button

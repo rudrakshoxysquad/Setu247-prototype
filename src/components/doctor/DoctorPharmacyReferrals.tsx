@@ -61,7 +61,7 @@ export const DoctorPharmacyReferrals: React.FC = () => {
   };
 
   const handleShareWhatsApp = () => {
-    const text = `Join Prancura Doctor-Pharmacy Network! Use my referral code ${doctorReferralCode} to register your retail pharmacy and receive digital prescription routing: https://prancura.health/pharmacy-partner`;
+    const text = `Join Setu247 Doctor-Pharmacy Network! Use my referral code ${doctorReferralCode} to register your retail pharmacy and receive digital prescription routing: https://setu247.health/pharmacy-partner`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
   };
 
@@ -543,7 +543,7 @@ export const DoctorPharmacyReferrals: React.FC = () => {
               {[
                 { title: 'Direct Bank / UPI Cashout (₹2,000)', pts: 2000, desc: 'Instant transfer to verified doctor bank account' },
                 { title: 'National Cardiology Conclave 2026 Pass', pts: 1500, desc: 'Full delegate entry + 10 CME accreditation points' },
-                { title: 'Prancura Pro Suite 1-Month Fee Waiver', pts: 1000, desc: 'Zero commission on next 30 telehealth consultations' },
+                { title: 'Setu247 Pro Suite 1-Month Fee Waiver', pts: 1000, desc: 'Zero commission on next 30 telehealth consultations' },
                 { title: '₹500 Medical Equipment & Stethoscope Voucher', pts: 500, desc: 'Redeemable on 3M Littmann, Omron & Welch Allyn' }
               ].map((item, idx) => (
                 <div 

@@ -86,7 +86,7 @@ export const PatientHamburgerDrawer: React.FC<PatientHamburgerDrawerProps> = ({ 
                   {patientAuth.user?.name || 'Arjun Sharma'}
                 </h3>
                 <p className="text-[11px] text-slate-500 mt-0.5">
-                  {patientAuth.user?.email || 'arjun.sharma@prancura.in'}
+                  {patientAuth.user?.email || 'arjun.sharma@setu247.in'}
                 </p>
                 <div className="flex items-center gap-1.5 mt-1 text-[10px] text-slate-600">
                   <span className="font-bold text-rose-700 bg-rose-50 px-1.5 py-0.2 rounded border border-rose-200">

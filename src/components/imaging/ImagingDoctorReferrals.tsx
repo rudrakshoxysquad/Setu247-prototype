@@ -169,7 +169,7 @@ export const ImagingDoctorReferrals: React.FC<ImagingDoctorReferralsProps> = ({
           <div className="text-xl sm:text-2xl font-black text-sky-700">
             ₹{totalIncentive.toLocaleString('en-IN')}
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">({totalPoints} PRAN Reward Points)</p>
+          <p className="text-[11px] text-slate-500 mt-1">({totalPoints} Setu247 Reward Points)</p>
         </div>
 
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">

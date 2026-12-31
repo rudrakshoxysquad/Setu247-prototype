@@ -421,7 +421,7 @@ class LaboratoryService {
       status: 'ordered',
       collectionTime: new Date().toLocaleString([], { hour: '2-digit', minute: '2-digit', month: 'short', day: 'numeric', year: 'numeric' }),
       clinicalNotes: orderData.clinicalNotes,
-      labFacilityName: 'Prancura Central NABL Diagnostic Laboratory',
+      labFacilityName: 'Setu247 Central NABL Diagnostic Laboratory',
       accreditationNumber: 'NABL-MED-2026-0914',
       sharedWithPatient: true,
       results: initialResults
@@ -558,7 +558,7 @@ class LaboratoryService {
     const newApt: LabAppointment = {
       ...data,
       id: `apt-lab-${num}`,
-      bookingRef: `PRAN-LAB-${num}`,
+      bookingRef: `SETU-LAB-${num}`,
       status: 'confirmed'
     };
     this.appointments.unshift(newApt);

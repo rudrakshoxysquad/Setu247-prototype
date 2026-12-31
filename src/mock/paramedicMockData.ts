@@ -548,7 +548,7 @@ export const INITIAL_PARAMEDIC_NOTIFICATIONS: ParamedicNotification[] = [
     incidentId: 'INC-2026-881',
     category: 'Handover Reminder',
     priority: 'Routine',
-    requestingOrg: 'Prancura ePCR Compliance Bot',
+    requestingOrg: 'Setu247 ePCR Compliance Bot',
     location: 'Fortis Escorts Reception',
     patientCount: 1,
     emergencyType: 'Digital Handover Signature Pending',

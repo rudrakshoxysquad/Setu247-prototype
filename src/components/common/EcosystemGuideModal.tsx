@@ -21,10 +21,10 @@ export const EcosystemGuideModal: React.FC<EcosystemGuideModalProps> = ({ isOpen
               <span>Stakeholder Demo Architecture</span>
             </div>
             <h2 className="text-xl font-bold text-slate-900">
-              Prancura Healthcare Ecosystem Prototype
+              Setu247 Healthcare Ecosystem Prototype
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Derived from the 39-slide Prancura Feature Listing specification.
+              Derived from the 39-slide Setu247 Feature Listing specification.
             </p>
           </div>
           <button

@@ -143,7 +143,7 @@ export const PaymentAudit: React.FC = () => {
           <p className="text-2xl font-extrabold text-sky-900 mt-2">
             ₹{platformCommission.toLocaleString('en-IN')}
           </p>
-          <p className="text-[11px] text-sky-600 font-semibold mt-0.5">Prancura Net Revenue retained</p>
+          <p className="text-[11px] text-sky-600 font-semibold mt-0.5">Setu247 Net Revenue retained</p>
         </div>
 
         <div className="bg-white rounded-3xl p-4.5 border border-slate-200/80 shadow-card">
@@ -433,7 +433,7 @@ export const PaymentAudit: React.FC = () => {
               </div>
 
               <div className="flex justify-between text-sky-700 font-semibold">
-                <span>Prancura Platform Commission (15%):</span>
+                <span>Setu247 Platform Commission (15%):</span>
                 <span>₹{Math.round(selectedInvoiceModal.amount * 0.15)}</span>
               </div>
 

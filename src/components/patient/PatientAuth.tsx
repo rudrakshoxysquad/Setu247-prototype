@@ -28,7 +28,7 @@ export const PatientAuth: React.FC = () => {
 
   // Sign In State
   const [phone, setPhone] = useState('9876543210');
-  const [email, setEmail] = useState('arjun.sharma@prancura.in');
+  const [email, setEmail] = useState('arjun.sharma@setu247.in');
   const [password, setPassword] = useState('••••••••');
   const [showPassword, setShowPassword] = useState(false);
   const [abhaId, setAbhaId] = useState('91-8849-2011-4029');
@@ -110,18 +110,19 @@ export const PatientAuth: React.FC = () => {
       
       {/* Brand Header */}
       <div className="text-center mb-5">
-        <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-600 to-teal-500 text-white shadow-lg shadow-sky-500/25 mb-2.5">
-          <Activity className="w-6 h-6 stroke-[2.2]" />
+        <div className="flex items-center justify-center mb-2">
+          <img
+            src="/setu247-logo.png"
+            alt="Setu 247 — Connecting Healthcare | 24*7"
+            className="h-14 sm:h-16 w-auto object-contain"
+          />
         </div>
         <div className="flex items-center justify-center gap-1.5">
-          <h1 className="font-extrabold text-2xl tracking-tight text-slate-900">
-            Prancura
-          </h1>
           <span className="text-[10px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 border border-sky-200">
-            Care
+            Care Portal
           </span>
         </div>
-        <p className="text-xs text-slate-500 mt-0.5">
+        <p className="text-xs text-slate-500 mt-1">
           User Health Portal & Ayushman Bharat Gateway
         </p>
       </div>
@@ -305,7 +306,7 @@ export const PatientAuth: React.FC = () => {
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="arjun.sharma@prancura.in"
+                      placeholder="arjun.sharma@setu247.in"
                       className="w-full text-xs text-slate-900 bg-transparent focus:outline-none font-semibold"
                     />
                   </div>

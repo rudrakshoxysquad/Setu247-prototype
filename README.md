@@ -1,6 +1,6 @@
-# Prancura — Integrated Digital Healthcare Ecosystem Prototype
+# Setu247 — Integrated Digital Healthcare Ecosystem Prototype
 
-A **high-fidelity, interactive, and clickable UI prototype** built from the 39-slide **“Prancura Feature Listing”** specification.
+A **high-fidelity, interactive, and clickable UI prototype** built from the 39-slide **“Setu247 Feature Listing”** specification.
 
 Designed specifically for executive and stakeholder demonstrations, this prototype connects:
 - 📱 **Patient Mobile App Experience** (with device mockup & responsive views)
@@ -8,7 +8,7 @@ Designed specifically for executive and stakeholder demonstrations, this prototy
 - 🛡️ **Super Admin Platform Operations & Governance Dashboard**
 
 > 📖 **Comprehensive Architectural & System Flow Documentation:**  
-> For the complete 15-section breakdown covering every interface, user journey, state flow, appointment scheduling logic, SLA telemetry engine, risk inventory, and beginner-friendly guides, see **[PRANCURA_COMPLETE_PROJECT_FLOW.md](docs/PRANCURA_COMPLETE_PROJECT_FLOW.md)**.
+> For the complete 15-section breakdown covering every interface, user journey, state flow, appointment scheduling logic, SLA telemetry engine, risk inventory, and beginner-friendly guides, see **[SETU247_COMPLETE_PROJECT_FLOW.md](docs/SETU247_COMPLETE_PROJECT_FLOW.md)**.
 
 ---
 
@@ -52,7 +52,7 @@ Use the **Role Switcher in the top header** to seamlessly transition between per
 6. **Emergency SOS & Blood Bank**:
    - 1-tap **Emergency Ambulance Dispatch** with GPS coordinate detection and live ACLS fleet tracking.
    - **Blood Bank & Donor Network**: Broadcast urgent blood requests to nearby verified donors and inspect certified blood bank inventory.
-7. **Prancura AI Navigator (Slide 23)**: Click the floating AI button to ask clinical triage questions, test safe emergency escalations, and translate medical terminology.
+7. **Setu247 AI Navigator (Slide 23)**: Click the floating AI button to ask clinical triage questions, test safe emergency escalations, and translate medical terminology.
 
 ### Journey 2: Doctor / Healthcare Provider Portal
 1. **Provider Dashboard**: Review daily consultations, teleconsultation breakdown, satisfaction score (4.92/5.0), and today’s earnings (₹5,100).
@@ -77,7 +77,7 @@ Use the **Role Switcher in the top header** to seamlessly transition between per
 ---
 
 ## 🎨 Design System & Aesthetics
-- **Color Palette**: Clean clinical white backgrounds with deep sapphire blue (`#0284c7`), vibrant teal (`#0d9488`), and emerald accents.
+- **Color Palette**: Clean clinical white backgrounds with Setu Teal (`#16A2AF`), Deep Teal (`#0F717B`), Pale Teal (`#E8F6F7`), and Setu Black (`#060809`).
 - **Typography**: Google Fonts (*Plus Jakarta Sans* & *Inter*).
 - **Device Mockup**: Sleek iPhone-style frame with dynamic island and status bar, switchable to fluid full-screen responsive presentation.
 - **Zero Backend Required**: Local UI state management with instant feedback toasts, realistic mock datasets, and 1-click demo reset.

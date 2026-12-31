@@ -247,12 +247,12 @@ export const ParamedicalServices: React.FC = () => {
       label = '7-Day Care Package (1 Day Free)';
     }
 
-    const bookingId = `PRAN-CARE-${Math.floor(100000 + Math.random() * 900000)}`;
+    const bookingId = `SETU-CARE-${Math.floor(100000 + Math.random() * 900000)}`;
 
     addPaymentRecord({
       category: 'Doctor Consultation',
       serviceTitle: `${selectedService.name} (${label})`,
-      providerName: 'Prancura Home Healthcare Network',
+      providerName: 'Setu247 Home Healthcare Network',
       date: startDate,
       time: '08:30 AM',
       amount: total,
@@ -341,7 +341,7 @@ export const ParamedicalServices: React.FC = () => {
         <div className="relative z-10 space-y-3">
           <div className="flex items-center justify-between">
             <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-white/20 text-white backdrop-blur-sm">
-              Prancura Clinical Assurance
+              Setu247 Clinical Assurance
             </span>
             <BadgeCheck className="w-5 h-5 text-amber-300" />
           </div>

@@ -35,7 +35,7 @@ export const EquipmentWelcomeAuth: React.FC<EquipmentWelcomeAuthProps> = ({ onAu
   const [forgotEmail, setForgotEmail] = useState('');
 
   // Login form state
-  const [loginEmail, setLoginEmail] = useState('ananya.roy@prancura-hub.org');
+  const [loginEmail, setLoginEmail] = useState('ananya.roy@setu247-hub.org');
   const [loginPassword, setLoginPassword] = useState('demo1234');
   const [rememberMe, setRememberMe] = useState(true);
   const [loginError, setLoginError] = useState('');
@@ -133,7 +133,7 @@ export const EquipmentWelcomeAuth: React.FC<EquipmentWelcomeAuthProps> = ({ onAu
             <div className="space-y-2 max-w-xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-emerald-100 text-xs font-semibold tracking-wide">
                 <HeartHandshake className="w-4 h-4 text-emerald-300" />
-                <span>Prancura Healthcare Ecosystem</span>
+                <span>Setu247 Healthcare Ecosystem</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
                 Medical Equipment Resource Hub

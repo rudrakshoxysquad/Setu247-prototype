@@ -84,7 +84,7 @@ export const AdminManagementView: React.FC<AdminManagementViewProps> = ({
     specifications: '',
     accessories: '',
     inspectionStatus: 'Inspected & Certified Safe',
-    donorOrganization: 'Prancura Biomedical Depot',
+    donorOrganization: 'Setu247 Biomedical Depot',
     eligibilityNotes: 'Open for all healthcare centers and home care',
     imageUrl: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&q=80&w=600'
   });
@@ -151,7 +151,7 @@ export const AdminManagementView: React.FC<AdminManagementViewProps> = ({
       specifications: Array.isArray(item.specifications) ? item.specifications.join('; ') : item.specifications || '',
       accessories: item.accessories || (item.includedAccessories || []).join(', '),
       inspectionStatus: item.inspectionStatus || 'Inspected & Certified Safe',
-      donorOrganization: item.donorOrganization || 'Prancura Hub',
+      donorOrganization: item.donorOrganization || 'Setu247 Hub',
       eligibilityNotes: item.eligibilityNotes || 'Open allocation',
       imageUrl: item.imageUrl
     });

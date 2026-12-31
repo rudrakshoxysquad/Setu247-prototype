@@ -432,7 +432,7 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     };
     setPatientAuth({ isAuthenticated: true, user: newUser });
     setRegisteredUsers(prev => [newUser, ...prev]);
-    showToast('success', `Welcome to Prancura, ${newUser.name}!`, 'User Registration complete. Account activated.');
+    showToast('success', `Welcome to Setu247, ${newUser.name}!`, 'User Registration complete. Account activated.');
   };
 
   const logoutPatient = () => {
@@ -470,8 +470,8 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       rating: 5.0,
       reviewCount: 0,
       consultationFee: details.consultationFee || 750,
-      hospitalAffiliation: 'Prancura Affiliated Network',
-      clinicAddress: details.clinicAddress || 'Prancura Telehealth & Clinical Center',
+      hospitalAffiliation: 'Setu247 Affiliated Network',
+      clinicAddress: details.clinicAddress || 'Setu247 Telehealth & Clinical Center',
       languages: ['English', 'Hindi'],
       bio: `Board-certified ${details.specialty} specialist practicing under ${details.council}.`,
       availability: {
@@ -515,7 +515,7 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     clinicId: 'clinic-careplus-01',
     name: 'CarePlus Multi-Specialty Clinics & Polyclinics',
     contactPerson: 'Dr. Arvind Mehta (Chief Medical Director)',
-    email: 'director@careplusclinics.prancura.com',
+    email: 'director@careplusclinics.setu247.com',
     phone: '+91 (022) 4892-1100',
     licenseNumber: 'CLN-2024-MH-8921',
     role: 'Clinic Super Admin',
@@ -631,7 +631,7 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     const newRec: PaymentRecord = {
       ...record,
       id: 'pay-rec-' + (paymentRecords.length + 1),
-      transactionRef: 'TXN-PRAN-' + Math.floor(800000 + Math.random() * 199999),
+      transactionRef: 'TXN-SETU-' + Math.floor(800000 + Math.random() * 199999),
       invoiceNo: 'INV-2026-' + Math.floor(10000 + Math.random() * 89999)
     };
     setPaymentRecords((prev) => [newRec, ...prev]);
@@ -701,7 +701,7 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       addPaymentRecord({
         category: 'Refund',
         serviceTitle: `Refund for Cancelled Consultation (${targetApt.doctorName})`,
-        providerName: 'Prancura Payment Gateway',
+        providerName: 'Setu247 Payment Gateway',
         date: new Date().toISOString().split('T')[0],
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         amount: targetApt.fee,
@@ -750,14 +750,14 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const bookService = (newBookingData: Omit<PatientServiceBooking, 'id' | 'bookingRef'>): PatientServiceBooking => {
     const randomNum = Math.floor(100 + Math.random() * 900);
     const prefix = newBookingData.category === 'laboratory'
-      ? 'PRAN-LAB'
+      ? 'SETU-LAB'
       : newBookingData.category === 'paramedical'
-      ? 'PRAN-CARE'
+      ? 'SETU-CARE'
       : newBookingData.category === 'equipment'
-      ? 'PRAN-EQ'
+      ? 'SETU-EQ'
       : newBookingData.category === 'ambulance'
-      ? 'PRAN-AMB'
-      : 'PRAN-SRV';
+      ? 'SETU-AMB'
+      : 'SETU-SRV';
 
     const newBooking: PatientServiceBooking = {
       ...newBookingData,
@@ -804,7 +804,7 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       addPaymentRecord({
         category: 'Refund',
         serviceTitle: `Refund for Cancelled Service (${target.title})`,
-        providerName: 'Prancura Payment Gateway',
+        providerName: 'Setu247 Payment Gateway',
         date: new Date().toISOString().split('T')[0],
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         amount: target.fee,
@@ -824,7 +824,7 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     ticketData: Omit<SupportTicket, 'id' | 'ticketNumber' | 'createdAt' | 'slaRemainingMinutes' | 'messages' | 'timeline'> & { initialMessage?: string }
   ): SupportTicket => {
     const id = `tick-${Date.now()}`;
-    const ticketNumber = `PRAN-TK-${Math.floor(8800 + Math.random() * 1000)}`;
+    const ticketNumber = `SETU-TK-${Math.floor(8800 + Math.random() * 1000)}`;
     const now = new Date().toLocaleString([], { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
     const targetConfig = slaConfigs.find(s => s.priority === ticketData.priority) || slaConfigs[2];
     const slaTarget = targetConfig.targetMinutes;

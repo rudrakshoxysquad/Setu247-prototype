@@ -26,7 +26,7 @@ export const DoctorAuth: React.FC = () => {
   const [loginMethod, setLoginMethod] = useState<'email' | 'regNo'>('email');
 
   // Sign In inputs
-  const [email, setEmail] = useState('dr.priyasharma@prancura.health');
+  const [email, setEmail] = useState('dr.priyasharma@setu247.health');
   const [password, setPassword] = useState('••••••••');
   const [showPassword, setShowPassword] = useState(false);
   const [regNo, setRegNo] = useState('MCI-2010-89421');
@@ -83,7 +83,7 @@ export const DoctorAuth: React.FC = () => {
       qualification: docQual,
       experienceYears: Number(docExp) || 8,
       consultationFee: Number(docFee) || 750,
-      clinicAddress: docClinic.trim() || 'Prancura Telehealth Consultation Suite'
+      clinicAddress: docClinic.trim() || 'Setu247 Telehealth Consultation Suite'
     });
   };
 
@@ -92,12 +92,16 @@ export const DoctorAuth: React.FC = () => {
       
       {/* Brand & Portal Header */}
       <div className="text-center max-w-md mx-auto mb-6">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-sky-600 via-sky-700 to-teal-600 text-white shadow-xl shadow-sky-600/20 mb-3 border border-sky-400/30">
-          <Stethoscope className="w-7 h-7 stroke-[2.2]" />
+        <div className="flex items-center justify-center mb-3">
+          <img
+            src="/setu247-logo.png"
+            alt="Setu 247 — Connecting Healthcare | 24*7"
+            className="h-14 sm:h-16 w-auto object-contain"
+          />
         </div>
         <div className="flex items-center justify-center gap-2">
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
-            Prancura Provider Portal
+          <h1 className="text-xl font-extrabold text-slate-900 tracking-tight">
+            Provider Portal
           </h1>
         </div>
         <p className="text-xs text-slate-500 mt-1">
@@ -180,7 +184,7 @@ export const DoctorAuth: React.FC = () => {
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="dr.priyasharma@prancura.health"
+                        placeholder="dr.priyasharma@setu247.health"
                         className="w-full text-xs text-slate-900 font-semibold bg-transparent focus:outline-none"
                       />
                     </div>

@@ -65,7 +65,7 @@ export const AppointmentList: React.FC = () => {
 
   const doctorBookings: DisplayBooking[] = appointments.map(apt => ({
     id: apt.id,
-    bookingRef: `PRAN-DOC-${apt.id.replace('apt-', '')}`,
+    bookingRef: `SETU-DOC-${apt.id.replace('apt-', '')}`,
     kind: 'doctor',
     category: 'doctor',
     categoryTitle: 'Doctor Consultation',
@@ -693,7 +693,7 @@ export const AppointmentList: React.FC = () => {
                 <div className="text-[11px]">
                   <p className="font-bold">Verified Provider Network</p>
                   <p className="text-emerald-700 text-[10px]">
-                    This service is verified under Prancura's healthcare quality standards and ABDM guidelines.
+                    This service is verified under Setu247's healthcare quality standards and ABDM guidelines.
                   </p>
                 </div>
               </div>

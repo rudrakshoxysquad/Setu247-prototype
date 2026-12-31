@@ -36,7 +36,7 @@ interface ClinicLabReferralsProps {
 }
 
 const PARTNER_LABS = [
-  { id: 'l1', name: 'Prancura Central Diagnostic & Imaging Hub', accr: 'NABL & CAP Certified', turn: '4-6 hours' },
+  { id: 'l1', name: 'Setu247 Central Diagnostic & Imaging Hub', accr: 'NABL & CAP Certified', turn: '4-6 hours' },
   { id: 'l2', name: 'Metropolis Healthcare Reference Lab', accr: 'NABL Accredited', turn: 'Same-day (8 hours)' },
   { id: 'l3', name: 'Apollo Diagnostics Centre', accr: 'NABL Accredited', turn: 'Next Morning' },
   { id: 'l4', name: 'Suburban Diagnostics (Imaging & Pathology)', accr: 'ISO & NABL', turn: 'Same-day' }
@@ -466,7 +466,7 @@ export const ClinicLabReferrals: React.FC<ClinicLabReferralsProps> = ({
               {/* End of report */}
               <div className="flex justify-between items-end pt-4 mt-3 border-t border-slate-200 text-[10px] text-slate-400">
                 <span>Verified by Senior Biochemist & MD Pathologist</span>
-                <span className="italic">Prancura Integrated Diagnostics Network • End of Report</span>
+                <span className="italic">Setu247 Integrated Diagnostics Network • End of Report</span>
               </div>
             </div>
 

@@ -703,11 +703,15 @@ export const PharmacyPortal: React.FC = () => {
 
             {/* Logo and Pharmacy Branding */}
             <div className="text-center space-y-2">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-sky-600 to-cyan-600 text-white flex items-center justify-center mx-auto shadow-md shadow-sky-500/20">
-                <Pill className="w-7 h-7 stroke-[2.2]" />
+              <div className="flex items-center justify-center">
+                <img
+                  src="/setu247-logo.png"
+                  alt="Setu 247 — Connecting Healthcare | 24*7"
+                  className="h-12 sm:h-14 w-auto object-contain"
+                />
               </div>
-              <h1 className="text-xl font-bold text-slate-900 tracking-tight">
-                Prancura Pharmacy Portal
+              <h1 className="text-lg font-bold text-slate-900 tracking-tight">
+                Pharmacy Portal
               </h1>
               <p className="text-xs text-slate-500">
                 Authorized Electronic Health Record (EHR) Dispensing Terminal
@@ -996,7 +1000,7 @@ export const PharmacyPortal: React.FC = () => {
                         </span>
                       </span>
                       <p className="text-xs text-slate-200 font-mono mt-0.5">
-                        &ldquo;Prancura Care: <strong>{selectedPharmacy.name}</strong> has requested access to dispense your active prescriptions. Verification OTP is <strong className="text-amber-400 tracking-widest bg-amber-400/10 px-1.5 py-0.5 rounded text-sm">{simulatedOtp}</strong>. Valid for 10 mins.&rdquo;
+                        &ldquo;Setu247 Care: <strong>{selectedPharmacy.name}</strong> has requested access to dispense your active prescriptions. Verification OTP is <strong className="text-amber-400 tracking-widest bg-amber-400/10 px-1.5 py-0.5 rounded text-sm">{simulatedOtp}</strong>. Valid for 10 mins.&rdquo;
                       </p>
                     </div>
                   </div>

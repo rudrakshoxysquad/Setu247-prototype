@@ -249,7 +249,7 @@ export const INITIAL_LAB_ORDERS: LabOrder[] = [
     receivedTime: '2026-10-21 09:45 AM',
     technicianName: 'Suresh Patil (Senior MLT)',
     clinicalNotes: 'Sudden onset palpitations, fatigue, ECG shows peaked T-waves. RULE OUT HYPERKALEMIA STAT.',
-    labFacilityName: 'Prancura Central NABL Diagnostic Laboratory',
+    labFacilityName: 'Setu247 Central NABL Diagnostic Laboratory',
     accreditationNumber: 'NABL-MED-2026-0914',
     sharedWithPatient: true,
     results: [
@@ -319,7 +319,7 @@ export const INITIAL_LAB_ORDERS: LabOrder[] = [
     receivedTime: '2026-10-21 10:15 AM',
     technicianName: 'Pooja Rawat (MLT)',
     clinicalNotes: 'Marked lethargy, pallor, cold extremities. Check for acute blood loss or exacerbation of anemia.',
-    labFacilityName: 'Prancura Central NABL Diagnostic Laboratory',
+    labFacilityName: 'Setu247 Central NABL Diagnostic Laboratory',
     accreditationNumber: 'NABL-MED-2026-0914',
     sharedWithPatient: true,
     results: [
@@ -385,7 +385,7 @@ export const INITIAL_LAB_ORDERS: LabOrder[] = [
     status: 'sample_collected',
     collectionTime: '2026-10-21 10:45 AM',
     clinicalNotes: 'Annual executive lipid review and baseline transaminases prior to oral medication titration.',
-    labFacilityName: 'Prancura Central NABL Diagnostic Laboratory',
+    labFacilityName: 'Setu247 Central NABL Diagnostic Laboratory',
     accreditationNumber: 'NABL-MED-2026-0914',
     sharedWithPatient: true,
     results: []
@@ -415,7 +415,7 @@ export const INITIAL_LAB_ORDERS: LabOrder[] = [
     technicianName: 'Suresh Patil (Senior MLT)',
     pathologistName: 'Dr. Meenakshi Iyer, MD (Pathology), DNB',
     pathologistRemarks: 'Borderline elevated LDL cholesterol observed. Fasting blood sugar and HbA1c remain well within healthy metabolic targets. Recommend lifestyle optimization and reassessment in 6 months.',
-    labFacilityName: 'Prancura Central NABL Diagnostic Laboratory',
+    labFacilityName: 'Setu247 Central NABL Diagnostic Laboratory',
     accreditationNumber: 'NABL-MED-2026-0914',
     sharedWithPatient: true,
     results: [
@@ -497,7 +497,7 @@ export const INITIAL_LAB_ORDERS: LabOrder[] = [
     rejectionNotes: 'Severe in-vitro hemolysis (Index +++). Red blood cell lysis causes artificial pseudohyperkalemia.',
     recollectionRequested: true,
     clinicalNotes: 'Complaining of muscle cramps. Electrolytes requested.',
-    labFacilityName: 'Prancura Central NABL Diagnostic Laboratory',
+    labFacilityName: 'Setu247 Central NABL Diagnostic Laboratory',
     accreditationNumber: 'NABL-MED-2026-0914',
     sharedWithPatient: false,
     results: []
@@ -530,7 +530,7 @@ export const INITIAL_LAB_ORDERS: LabOrder[] = [
     technicianName: 'Pooja Rawat (MLT)',
     pathologistName: 'Dr. Meenakshi Iyer, MD (Pathology), DNB',
     pathologistRemarks: 'Ultrasensitive TSH within expected euthyroid reference interval.',
-    labFacilityName: 'Prancura Central NABL Diagnostic Laboratory',
+    labFacilityName: 'Setu247 Central NABL Diagnostic Laboratory',
     accreditationNumber: 'NABL-MED-2026-0914',
     sharedWithPatient: true,
     results: [
@@ -576,10 +576,10 @@ export const MOCK_REPEAT_TRENDS = {
 export const DEFAULT_LAB_USER: import('../types/laboratory').LabUser = {
   id: 'lab-user-01',
   name: 'Dr. Meenakshi Iyer, MD',
-  email: 'pathology.head@prancura.health',
+  email: 'pathology.head@setu247.health',
   phone: '+91 98220 91823',
   role: 'Chief Pathologist',
-  facilityName: 'Prancura Central NABL Diagnostic Laboratory',
+  facilityName: 'Setu247 Central NABL Diagnostic Laboratory',
   licenseNo: 'MCI-PATH-2008-3921',
   nablAccreditationNo: 'NABL-MED-2026-0914',
   avatar: 'https://images.unsplash.com/photo-1594824813583-05452f4ce2fa?auto=format&fit=crop&q=80&w=300',
@@ -684,7 +684,7 @@ export const INITIAL_LAB_PACKAGES: import('../types/laboratory').LabPackage[] = 
 export const INITIAL_LAB_APPOINTMENTS: import('../types/laboratory').LabAppointment[] = [
   {
     id: 'apt-lab-301',
-    bookingRef: 'PRAN-LAB-301',
+    bookingRef: 'SETU-LAB-301',
     patientId: 'pat-101',
     patientName: 'Arjun Sharma',
     patientAge: 34,
@@ -706,7 +706,7 @@ export const INITIAL_LAB_APPOINTMENTS: import('../types/laboratory').LabAppointm
   },
   {
     id: 'apt-lab-302',
-    bookingRef: 'PRAN-LAB-302',
+    bookingRef: 'SETU-LAB-302',
     patientId: 'pat-102',
     patientName: 'Pooja Sharma',
     patientAge: 29,
@@ -724,7 +724,7 @@ export const INITIAL_LAB_APPOINTMENTS: import('../types/laboratory').LabAppointm
   },
   {
     id: 'apt-lab-303',
-    bookingRef: 'PRAN-LAB-303',
+    bookingRef: 'SETU-LAB-303',
     patientId: 'pat-103',
     patientName: 'Kavita Nair',
     patientAge: 46,
@@ -746,7 +746,7 @@ export const INITIAL_LAB_APPOINTMENTS: import('../types/laboratory').LabAppointm
   },
   {
     id: 'apt-lab-304',
-    bookingRef: 'PRAN-LAB-304',
+    bookingRef: 'SETU-LAB-304',
     patientId: 'pat-104',
     patientName: 'Sanjay Aggarwal',
     patientAge: 58,
@@ -790,7 +790,7 @@ export const INITIAL_DOCTOR_REFERRALS: import('../types/laboratory').LabDoctorRe
     doctorId: 'doc-5',
     doctorName: 'Dr. Ayesha Siddiqui',
     doctorSpecialty: 'Internal Medicine',
-    hospitalOrClinic: 'Prancura Multispecialty Clinic',
+    hospitalOrClinic: 'Setu247 Multispecialty Clinic',
     doctorPhone: '+91 98221 44556',
     patientName: 'Pooja Sharma',
     patientPhone: '+91 98111 22334',
@@ -844,7 +844,7 @@ export const INITIAL_LAB_INVOICES: import('../types/laboratory').LabInvoice[] = 
     netAmount: 997.5,
     paymentMethod: 'UPI',
     paymentStatus: 'Paid',
-    transactionRef: 'UPI-PRAN-889128014',
+    transactionRef: 'UPI-SETU-889128014',
     billedBy: 'Sunita Sharma (Billing Cashier)'
   },
   {

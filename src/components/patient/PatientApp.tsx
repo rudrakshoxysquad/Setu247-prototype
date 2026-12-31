@@ -119,9 +119,11 @@ export const PatientApp: React.FC = () => {
           onClick={() => setPatientScreen('home')}
           className="flex items-center gap-1.5 cursor-pointer select-none"
         >
-          <span className="font-extrabold text-base tracking-tight bg-gradient-to-r from-sky-600 to-teal-600 bg-clip-text text-transparent">
-            Prancura
-          </span>
+          <img
+            src="/setu247-logo.png"
+            alt="Setu 247 — Connecting Healthcare | 24*7"
+            className="h-7 w-auto object-contain"
+          />
           <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.2 rounded bg-sky-50 text-sky-700 border border-sky-200">
             Care
           </span>
@@ -178,7 +180,7 @@ export const PatientApp: React.FC = () => {
                 ? 'absolute bottom-16 right-4'
                 : 'fixed bottom-6 right-6 sm:bottom-8 sm:right-8'
                 } z-40 p-2.5 sm:p-3 rounded-full bg-gradient-to-tr from-sky-600 to-teal-500 text-white shadow-floating hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 group cursor-pointer`}
-              title="Open Prancura AI Assistant"
+              title="Open Setu247 AI Assistant"
             >
               <Sparkles className="w-4 h-4 group-hover:rotate-12 transition-transform" />
               <span className="text-[11px] font-bold pr-0.5">Ask AI</span>

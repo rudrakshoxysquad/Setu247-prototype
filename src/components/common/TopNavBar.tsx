@@ -98,7 +98,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
       case 'support':
         return { label: 'Dedicated Support', icon: Headphones, color: 'text-sky-700 bg-sky-50 border-sky-200' };
       default:
-        return { label: 'Prancura', icon: Activity, color: 'text-sky-700 bg-sky-50 border-sky-200' };
+        return { label: 'Setu247', icon: Activity, color: 'text-sky-700 bg-sky-50 border-sky-200' };
     }
   };
 
@@ -129,22 +129,14 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenGuide }) => {
               className="flex items-center gap-1.5 sm:gap-2.5 cursor-pointer select-none flex-shrink-0 group"
               title="Open Navigation Menu"
             >
-              <div className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-sky-600 to-teal-500 text-white shadow-md shadow-sky-500/20 group-hover:shadow-sky-500/40 transition-all flex-shrink-0">
-                <Activity className="w-4 h-4 sm:w-6 sm:h-6 stroke-[2.2]" />
-              </div>
-              <div className="flex flex-col flex-shrink-0">
-                <div className="flex items-center gap-1 sm:gap-2">
-                  <span className="font-extrabold text-base sm:text-xl tracking-tight bg-gradient-to-r from-sky-700 via-sky-600 to-teal-600 bg-clip-text text-transparent">
-                    Prancura
-                  </span>
-                  <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 hidden sm:inline-block">
-                    Prototype
-                  </span>
-                </div>
-                <p className="text-[10px] text-slate-500 hidden xl:block leading-none">
-                  Unified Healthcare Ecosystem
-                </p>
-              </div>
+              <img
+                src="/setu247-logo.png"
+                alt="Setu 247 — Connecting Healthcare | 24*7"
+                className="h-8 sm:h-10 w-auto object-contain flex-shrink-0 transition-transform group-hover:scale-[1.02]"
+              />
+              <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 hidden sm:inline-block flex-shrink-0">
+                Prototype
+              </span>
             </div>
 
             {/* Compact Current Portal Badge on Screens (< 2xl) */}

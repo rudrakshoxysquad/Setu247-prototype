@@ -81,7 +81,7 @@ export const LabDoctorReferrals: React.FC = () => {
       doctorId: doc.id,
       doctorName: doc.name,
       doctorSpecialty: doc.specialty,
-      hospitalOrClinic: doc.hospitalAffiliation || 'Prancura Network Hospital',
+      hospitalOrClinic: doc.hospitalAffiliation || 'Setu247 Network Hospital',
       doctorPhone: '+91 98112 34567',
       patientName: patientName.trim(),
       patientPhone: patientPhone.trim(),

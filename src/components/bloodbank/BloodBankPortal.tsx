@@ -142,7 +142,7 @@ const INITIAL_BLOOD_REQUESTS: BloodRequest[] = [
     },
     specialRequirements: ['Leukoreduced', 'Rapid Thawing Not Required', 'Emergency High-Flow Transfusion Line'],
     timeline: [
-      { stage: 'Hospital Requisition Submitted', timestamp: '11:45 AM', actor: 'Dr. Vikram Anand (Apollo Trauma OT)', note: 'STAT critical request submitted via Prancura EHR emergency hospital bridge.' },
+      { stage: 'Hospital Requisition Submitted', timestamp: '11:45 AM', actor: 'Dr. Vikram Anand (Apollo Trauma OT)', note: 'STAT critical request submitted via Setu247 EHR emergency hospital bridge.' },
       { stage: 'Automated Triaging', timestamp: '11:46 AM', actor: 'System Gateway', note: 'Priority escalated to CRITICAL (<60 min deadline). SMS & Audio alerts triggered.' }
     ]
   },
@@ -1087,7 +1087,7 @@ export const BloodBankPortal: React.FC = () => {
       id: `toast-auth-${Date.now()}`,
       type: 'success',
       title: 'Authenticated as Transfusion Director',
-      message: 'Access granted to Prancura Central Blood & Biologics Bank.'
+      message: 'Access granted to Setu247 Central Blood & Biologics Bank.'
     });
   };
 
@@ -1218,12 +1218,14 @@ export const BloodBankPortal: React.FC = () => {
           <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 border border-slate-200 shadow-xl space-y-6 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-60 h-60 bg-rose-500/10 rounded-full blur-2xl pointer-events-none" />
 
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-rose-600 to-red-500 flex items-center justify-center text-white shadow-lg shadow-rose-500/30">
-                <Droplet className="w-7 h-7 fill-white/20" />
-              </div>
+            <div className="flex flex-col items-center text-center gap-2">
+              <img
+                src="/setu247-logo.png"
+                alt="Setu 247 — Connecting Healthcare | 24*7"
+                className="h-12 w-auto object-contain"
+              />
               <div>
-                <h1 className="text-xl font-extrabold text-slate-900 tracking-tight">Prancura BloodLink</h1>
+                <h1 className="text-lg font-extrabold text-slate-900 tracking-tight">BloodLink</h1>
                 <p className="text-xs text-slate-500">Central Transfusion & Blood Depot Gateway</p>
               </div>
             </div>
@@ -1245,7 +1247,7 @@ export const BloodBankPortal: React.FC = () => {
                 </label>
                 <input
                   type="text"
-                  value="DL-BB-2022-0994 (Prancura Central Transfusion Depot)"
+                  value="DL-BB-2022-0994 (Setu247 Central Transfusion Depot)"
                   disabled
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-xs font-mono font-medium"
                 />
@@ -1370,7 +1372,7 @@ export const BloodBankPortal: React.FC = () => {
                   <Droplet className="w-4 h-4 sm:w-5 sm:h-5 fill-white/20" />
                 </div>
                 <div className="overflow-hidden">
-                  <h2 className="text-xs sm:text-sm font-extrabold text-slate-900 truncate">Prancura Central BB</h2>
+                  <h2 className="text-xs sm:text-sm font-extrabold text-slate-900 truncate">Setu247 Central BB</h2>
                   <p className="text-[9px] sm:text-[10px] text-slate-500 font-mono">DL-BB-2022-0994</p>
                 </div>
               </div>
@@ -1603,7 +1605,7 @@ export const BloodBankPortal: React.FC = () => {
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
                   <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                    Prancura Central Blood & Biologics Depot
+                    Setu247 Central Blood & Biologics Depot
                   </h1>
                   <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3 text-emerald-600" />
@@ -2600,7 +2602,7 @@ export const BloodBankPortal: React.FC = () => {
                       <Droplet className="w-6 h-6 fill-white/20" />
                     </div>
                     <span className="mt-1.5 px-2.5 py-0.5 rounded-full bg-slate-950/90 text-white text-[10px] font-bold border border-slate-700 shadow-md">
-                      Prancura Central Depot (HQ)
+                      Setu247 Central Depot (HQ)
                     </span>
                   </div>
 
@@ -2998,7 +3000,7 @@ export const BloodBankPortal: React.FC = () => {
                       <Droplet className="w-8 h-8 fill-white/20" />
                     </div>
                     <div>
-                      <h2 className="text-xl font-black text-slate-900">Prancura Central Blood & Biologics Depot</h2>
+                      <h2 className="text-xl font-black text-slate-900">Setu247 Central Blood & Biologics Depot</h2>
                       <p className="text-xs text-slate-500 mt-0.5">
                         Central Transfusion Command & Cold-Chain Repository • Sector 29, Institutional Area, Gurugram / New Delhi
                       </p>

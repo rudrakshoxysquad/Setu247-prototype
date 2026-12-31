@@ -220,7 +220,7 @@ export const ECOSYSTEM_SECTIONS: SectionItemDef[] = [
   {
     id: 'sec-services-provided',
     title: 'Healthcare Services Provided by Us',
-    subtitle: 'Explore all 12 verified healthcare ecosystem services provided by Prancura',
+    subtitle: 'Explore all 12 verified healthcare ecosystem services provided by Setu247',
     categoryLabel: 'Our Services',
     categoryBadgeColor: 'bg-sky-50 text-sky-700 border-sky-200',
     icon: Sparkles,
@@ -268,7 +268,7 @@ export const ECOSYSTEM_SECTIONS: SectionItemDef[] = [
   {
     id: 'sec-insurance',
     title: 'Health Insurance & Cashless Hospitalization',
-    subtitle: 'Prancura Comprehensive Shield, cashless hospital coverage & TPA claims',
+    subtitle: 'Setu247 Comprehensive Shield, cashless hospital coverage & TPA claims',
     categoryLabel: 'Insurance',
     categoryBadgeColor: 'bg-amber-50 text-amber-700 border-amber-200',
     icon: ShieldCheck,
@@ -292,7 +292,7 @@ export const ECOSYSTEM_SECTIONS: SectionItemDef[] = [
   {
     id: 'sec-referrals',
     title: 'Wellness Rewards & Referral Points',
-    subtitle: 'Earn 500 Prancura coins by inviting friends; redeem on tests & orders',
+    subtitle: 'Earn 500 Setu247 coins by inviting friends; redeem on tests & orders',
     categoryLabel: 'Rewards',
     categoryBadgeColor: 'bg-pink-50 text-pink-700 border-pink-200',
     icon: Gift,
@@ -315,7 +315,7 @@ export const ECOSYSTEM_SECTIONS: SectionItemDef[] = [
   },
   {
     id: 'sec-ai',
-    title: 'Prancura AI Clinical Assistant',
+    title: 'Setu247 AI Clinical Assistant',
     subtitle: 'Ask medical questions, check symptoms, drug safety & 24/7 AI triage',
     categoryLabel: 'AI Assistant',
     categoryBadgeColor: 'bg-violet-50 text-violet-700 border-violet-200',
@@ -426,7 +426,7 @@ export const UniversalSearchBar: React.FC<UniversalSearchBarProps> = ({
         onSelect: () => {
           if (sec.isAiDrawer) {
             setIsAiDrawerOpen(true);
-            showToast('info', 'Prancura AI Assistant', 'Opened AI Clinical Assistant.');
+            showToast('info', 'Setu247 AI Assistant', 'Opened AI Clinical Assistant.');
           } else if (sec.screen) {
             setPatientScreen(sec.screen);
             showToast('info', sec.title, `Navigated to ${sec.title}.`);
@@ -658,7 +658,7 @@ export const UniversalSearchBar: React.FC<UniversalSearchBarProps> = ({
     items.push(
       {
         id: 'ins-shield',
-        title: 'Prancura Comprehensive Health Shield',
+        title: 'Setu247 Comprehensive Health Shield',
         subtitle: '₹10,00,000 Cashless Hospitalization Cover',
         category: 'insurance',
         categoryLabel: 'Insurance',
@@ -1031,7 +1031,7 @@ export const UniversalSearchBar: React.FC<UniversalSearchBarProps> = ({
                           onClick={() => {
                             if (sec.isAiDrawer) {
                               setIsAiDrawerOpen(true);
-                              showToast('info', 'Prancura AI Assistant', 'Opened AI Clinical Assistant.');
+                              showToast('info', 'Setu247 AI Assistant', 'Opened AI Clinical Assistant.');
                             } else if (sec.screen) {
                               setPatientScreen(sec.screen);
                               showToast('info', sec.title, `Navigated to ${sec.title}.`);
@@ -1089,7 +1089,7 @@ export const UniversalSearchBar: React.FC<UniversalSearchBarProps> = ({
               /* Results Found */
               <div className="space-y-1">
                 <div className="px-2 py-1 flex items-center justify-between text-[11px] font-semibold text-slate-400">
-                  <span>Found {filteredResults.length} matching result{filteredResults.length > 1 ? 's' : ''} across Prancura</span>
+                  <span>Found {filteredResults.length} matching result{filteredResults.length > 1 ? 's' : ''} across Setu247</span>
                   <span className="text-[10px] text-sky-600 font-bold">Click any item to open</span>
                 </div>
 
@@ -1180,7 +1180,7 @@ export const UniversalSearchBar: React.FC<UniversalSearchBarProps> = ({
 
           {/* Footer bar */}
           <div className="px-4 py-2 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-400 flex-shrink-0">
-            <span>🌐 Prancura Universal Healthcare Index</span>
+            <span>🌐 Setu247 Universal Healthcare Index</span>
             <button
               type="button"
               onClick={() => {

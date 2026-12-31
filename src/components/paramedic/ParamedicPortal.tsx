@@ -2441,7 +2441,7 @@ export const ParamedicPortal: React.FC = () => {
 
             {/* Simulated Map Canvas */}
             <div className="relative h-64 bg-slate-100 border-y border-slate-200 flex items-center justify-center overflow-hidden">
-              <div className="absolute inset-0 opacity-40 bg-[radial-gradient(#0284c7_1px,transparent_1px)] [background-size:16px_16px]" />
+              <div className="absolute inset-0 opacity-40 bg-[radial-gradient(#16A2AF_1px,transparent_1px)] [background-size:16px_16px]" />
               
               {/* Pickup Marker */}
               <div className="absolute left-1/4 top-1/3 flex flex-col items-center">
@@ -2461,7 +2461,7 @@ export const ParamedicPortal: React.FC = () => {
 
               {/* Connecting Simulated Route line */}
               <svg className="absolute inset-0 w-full h-full pointer-events-none">
-                <line x1="25%" y1="35%" x2="75%" y2="65%" stroke="#0284c7" strokeWidth="3" strokeDasharray="6" className="animate-pulse" />
+                <line x1="25%" y1="35%" x2="75%" y2="65%" stroke="#16A2AF" strokeWidth="3" strokeDasharray="6" className="animate-pulse" />
               </svg>
 
               <div className="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-xs p-3 rounded-2xl border border-slate-200 text-slate-800 text-xs flex justify-between items-center shadow-md">

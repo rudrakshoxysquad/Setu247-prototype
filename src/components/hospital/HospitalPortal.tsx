@@ -847,7 +847,7 @@ export const HospitalPortal: React.FC = () => {
                   </span>
                 </div>
                 <p className="text-xs text-slate-200 mt-0.5 font-mono">
-                  &ldquo;Prancura Health: <strong>{hospitalProfile.name.split(',')[0]}</strong> requests access to your medical records for <em>{treatmentPurpose}</em>. Verification OTP is <strong className="text-amber-400 text-sm tracking-widest bg-amber-400/10 px-1.5 py-0.5 rounded">{simulatedOtp || '482910'}</strong>. Valid for 5 mins. Do not share with unauthorized persons.&rdquo;
+                  &ldquo;Setu247 Health: <strong>{hospitalProfile.name.split(',')[0]}</strong> requests access to your medical records for <em>{treatmentPurpose}</em>. Verification OTP is <strong className="text-amber-400 text-sm tracking-widest bg-amber-400/10 px-1.5 py-0.5 rounded">{simulatedOtp || '482910'}</strong>. Valid for 5 mins. Do not share with unauthorized persons.&rdquo;
                 </p>
               </div>
             </div>

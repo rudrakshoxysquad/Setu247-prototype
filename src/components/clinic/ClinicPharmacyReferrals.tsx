@@ -40,7 +40,7 @@ interface ClinicPharmacyReferralsProps {
 }
 
 const PARTNER_PHARMACIES = [
-  { id: 'p1', name: 'Prancura Central Pharmacy Hub', type: 'Hospital & Network Depot', turnaround: '2-4 hours' },
+  { id: 'p1', name: 'Setu247 Central Pharmacy Hub', type: 'Hospital & Network Depot', turnaround: '2-4 hours' },
   { id: 'p2', name: 'Apollo Pharmacy (Flagship)', type: 'Retail & Delivery Partner', turnaround: 'Instant 2-hour' },
   { id: 'p3', name: 'MedPlus Health Services', type: 'Neighborhood Chemist', turnaround: 'Same-day Pickup' },
   { id: 'p4', name: 'Wellness Forever 24x7', type: '24-hour Urgent Pharmacy', turnaround: '1-hour Express' }

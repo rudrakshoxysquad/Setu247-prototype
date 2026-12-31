@@ -118,7 +118,7 @@ const INITIAL_EMERGENCY_REQUESTS: AmbulanceEmergencyRequest[] = [
     requestedAt: '12:35 PM',
     status: 'Pending',
     timeline: [
-      { stage: 'Distress Call Triggered', timestamp: '12:35 PM', actor: 'Patient Mobile App (SOS Button)', note: 'High-priority distress packet received via Prancura Emergency Gateway.' },
+      { stage: 'Distress Call Triggered', timestamp: '12:35 PM', actor: 'Patient Mobile App (SOS Button)', note: 'High-priority distress packet received via Setu247 Emergency Gateway.' },
       { stage: 'Automated GPS Triangulation', timestamp: '12:36 PM', actor: 'Telematics Gateway', note: 'Closest ALS unit AMB-ALS-9912 flagged within 2.3 km radius.' }
     ],
     messages: [
@@ -663,7 +663,7 @@ export const AmbulancePortal: React.FC = () => {
                 <Siren className="w-7 h-7" />
               </div>
               <div>
-                <h1 className="text-xl font-black text-slate-900 tracking-tight">Prancura RapidEMS</h1>
+                <h1 className="text-xl font-black text-slate-900 tracking-tight">Setu247 RapidEMS</h1>
                 <p className="text-xs text-slate-500">Mobile Ambulance Crew Terminal</p>
               </div>
             </div>
@@ -766,7 +766,7 @@ export const AmbulancePortal: React.FC = () => {
           <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4 text-slate-800">
             <div>
               <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-sky-50 text-sky-700 border border-sky-200 uppercase tracking-wider">
-                CENTRAL EMERGENCY DISPATCH COMMAND (108 / PRANCURA EMS)
+                CENTRAL EMERGENCY DISPATCH COMMAND (108 / SETU247 EMS)
               </span>
               <h2 className="text-xl font-black text-slate-900 mt-1">Multi-Agency Fleet & Incident Controller</h2>
               <p className="text-xs text-slate-500">

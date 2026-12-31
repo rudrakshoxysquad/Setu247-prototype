@@ -80,7 +80,7 @@ export const PatientHome: React.FC = () => {
           </div>
 
           <h2 className="text-lg font-bold tracking-tight text-slate-900 mt-2">
-            How can Prancura help you today?
+            How can Setu247 help you today?
           </h2>
 
           {/* Common Universal Search Bar across entire application */}
@@ -174,7 +174,7 @@ export const PatientHome: React.FC = () => {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-slate-900">Ask Prancura AI</span>
+              <span className="text-xs font-bold text-slate-900">Ask Setu247 AI</span>
               <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-sky-50 text-sky-700 border border-sky-200">
                 Healthcare Navigator
               </span>

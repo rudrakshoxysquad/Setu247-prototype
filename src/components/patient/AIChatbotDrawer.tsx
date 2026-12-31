@@ -38,7 +38,7 @@ export const AIChatbotDrawer: React.FC = () => {
     {
       id: 'msg-1',
       sender: 'ai',
-      text: 'Hello Arjun! I am Prancura AI, your healthcare navigation assistant. I can help guide you to the right medical specialty, explain lab report terminology, or find accredited providers. How are you feeling today?'
+      text: 'Hello Arjun! I am Setu247 AI, your healthcare navigation assistant. I can help guide you to the right medical specialty, explain lab report terminology, or find accredited providers. How are you feeling today?'
     }
   ]);
 
@@ -148,7 +148,7 @@ export const AIChatbotDrawer: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <h3 className="font-bold text-sm text-slate-900">Prancura AI Navigator</h3>
+                <h3 className="font-bold text-sm text-slate-900">Setu247 AI Navigator</h3>
                 <span className="text-[9px] font-bold bg-sky-50 text-sky-700 px-1.5 py-0.2 rounded border border-sky-200">
                   Slide 23 Safe AI
                 </span>
@@ -168,7 +168,7 @@ export const AIChatbotDrawer: React.FC = () => {
         <div className="p-2.5 bg-amber-50/90 border-b border-amber-200 text-amber-900 text-[10px] flex items-center gap-2">
           <AlertTriangle className="w-3.5 h-3.5 text-amber-600 flex-shrink-0" />
           <span>
-            <strong>Medical Notice:</strong> Prancura AI does not provide autonomous diagnosis or prescriptions. Always consult a verified physician for medical decisions.
+            <strong>Medical Notice:</strong> Setu247 AI does not provide autonomous diagnosis or prescriptions. Always consult a verified physician for medical decisions.
           </span>
         </div>
 

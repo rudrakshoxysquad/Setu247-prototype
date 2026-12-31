@@ -433,7 +433,7 @@ export const StaffManagement: React.FC = () => {
               <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-100 space-y-2 text-xs">
                 <div className="flex items-center gap-2 text-slate-600">
                   <Building2 className="w-4 h-4 text-slate-400" />
-                  <span>Affiliation: <strong>{selectedStaffModal.hospitalAffiliation || 'Prancura Unified Clinical Network'}</strong></span>
+                  <span>Affiliation: <strong>{selectedStaffModal.hospitalAffiliation || 'Setu247 Unified Clinical Network'}</strong></span>
                 </div>
                 <div className="flex items-center gap-2 text-slate-600">
                   <Mail className="w-4 h-4 text-slate-400" />

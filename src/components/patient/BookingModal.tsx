@@ -76,7 +76,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       paymentStatus: 'paid',
       paymentMethod,
       symptoms,
-      notes: 'Consultation confirmed via Prancura Booking Engine.'
+      notes: 'Consultation confirmed via Setu247 Booking Engine.'
     });
 
     setConfirmedApt(newApt);

@@ -44,11 +44,11 @@ const MODALITY_OPTIONS: ImagingModality[] = [
 ];
 
 const FACILITY_OPTIONS = [
-  'Prancura Central Imaging Pavilion',
-  'Prancura Maternal-Fetal Imaging Center',
-  'Prancura Advanced Molecular Imaging Center',
-  'Prancura Women Wellness & Diagnostic Wing',
-  'Prancura Trauma & Emergency Radiodiagnostics'
+  'Setu247 Central Imaging Pavilion',
+  'Setu247 Maternal-Fetal Imaging Center',
+  'Setu247 Advanced Molecular Imaging Center',
+  'Setu247 Women Wellness & Diagnostic Wing',
+  'Setu247 Trauma & Emergency Radiodiagnostics'
 ];
 
 export const CreateImagingOrder: React.FC<CreateImagingOrderProps> = ({

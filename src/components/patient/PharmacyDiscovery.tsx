@@ -34,7 +34,7 @@ export const PharmacyDiscovery: React.FC = () => {
   const handleCheckout = () => {
     setOrderPlaced(true);
     clearCart();
-    showToast('success', 'Order Placed!', 'Medicines dispatched from nearest Prancura partner pharmacy.');
+    showToast('success', 'Order Placed!', 'Medicines dispatched from nearest Setu247 partner pharmacy.');
   };
 
   return (
@@ -50,7 +50,7 @@ export const PharmacyDiscovery: React.FC = () => {
             <ArrowLeft className="w-4 h-4" />
           </button>
           <div>
-            <h2 className="text-base font-bold text-slate-900">Prancura E-Pharmacy</h2>
+            <h2 className="text-base font-bold text-slate-900">Setu247 E-Pharmacy</h2>
             <p className="text-[11px] text-slate-500">Genuine Medicines • 2-Hour Express Delivery</p>
           </div>
         </div>
@@ -225,7 +225,7 @@ export const PharmacyDiscovery: React.FC = () => {
             </div>
             <h3 className="font-bold text-slate-900 text-base">Medicine Order Dispatched!</h3>
             <p className="text-xs text-slate-500">
-              Order #PRAN-MED-4412 is confirmed. Partner pharmacy is packing your verified items.
+              Order #SETU-MED-4412 is confirmed. Partner pharmacy is packing your verified items.
             </p>
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-left">
               <p className="font-bold text-slate-800">Tracking: Rider Assigned</p>

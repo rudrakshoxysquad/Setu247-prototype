@@ -104,7 +104,7 @@ export const SupportDesk: React.FC = () => {
     if (composerTab === 'internal') {
       addInternalNote(selectedTicket.id, composerText.trim(), 'Super Admin Staff');
     } else {
-      replyToTicket(selectedTicket.id, composerText.trim(), 'Prancura Super Admin Support', 'admin', false);
+      replyToTicket(selectedTicket.id, composerText.trim(), 'Setu247 Super Admin Support', 'admin', false);
     }
 
     setComposerText('');
@@ -260,7 +260,7 @@ export const SupportDesk: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search Ticket # (PRAN-TK-8821), subject, requester name, or keyword..."
+              placeholder="Search Ticket # (SETU-TK-8821), subject, requester name, or keyword..."
               className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-800 font-medium focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-sky-500/20"
             />
           </div>
@@ -491,7 +491,7 @@ export const SupportDesk: React.FC = () => {
                     <td className="py-3.5 px-4">
                       <span className="font-semibold text-slate-800 block">{t.assignedTo}</span>
                       <span className="text-[10px] text-slate-400 block truncate max-w-[130px]">
-                        {t.assignedAgent?.role || 'Prancura Tier-2 Support'}
+                        {t.assignedAgent?.role || 'Setu247 Tier-2 Support'}
                       </span>
                     </td>
 

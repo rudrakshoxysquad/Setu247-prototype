@@ -75,7 +75,7 @@ export const INITIAL_HELP_ARTICLES: HelpArticle[] = [
     category: 'ABHA & Privacy',
     targetRoles: ['patient', 'doctor', 'clinic'],
     summary: 'Seamless digital consent, 14-digit ABHA validation, and ABDM locker synchronization.',
-    content: 'Prancura integrates natively with the National Health Authority ABDM gateway. You can generate a new 14-digit ABHA Number using Aadhaar OTP verification or link your existing ABHA address (e.g. arjun@abdm). Once linked, all digitally signed prescriptions and lab reports are automatically mirrored to your government health locker.',
+    content: 'Setu247 integrates natively with the National Health Authority ABDM gateway. You can generate a new 14-digit ABHA Number using Aadhaar OTP verification or link your existing ABHA address (e.g. arjun@abdm). Once linked, all digitally signed prescriptions and lab reports are automatically mirrored to your government health locker.',
     readTime: '3 min read',
     helpfulCount: 289
   },
@@ -115,7 +115,7 @@ export const INITIAL_HELP_ARTICLES: HelpArticle[] = [
     category: 'Technical',
     targetRoles: ['clinic', 'doctor'],
     summary: 'Troubleshooting automated batch PDF upload timeouts and API endpoint retry policies.',
-    content: 'If your automated laboratory LIS or imaging PACS connector encounters temporary network latency, the Prancura integration broker triggers exponential backoff retries at 1, 5, and 15 minutes. Ensure port 443 allows egress to api.prancura.health and that HMAC payload signatures match your secret key.',
+    content: 'If your automated laboratory LIS or imaging PACS connector encounters temporary network latency, the Setu247 integration broker triggers exponential backoff retries at 1, 5, and 15 minutes. Ensure port 443 allows egress to api.setu247.health and that HMAC payload signatures match your secret key.',
     readTime: '5 min read',
     helpfulCount: 64
   },
@@ -144,7 +144,7 @@ export const INITIAL_HELP_ARTICLES: HelpArticle[] = [
 export const INITIAL_SUPPORT_TICKETS: SupportTicket[] = [
   {
     id: 'tick-301',
-    ticketNumber: 'PRAN-TK-8821',
+    ticketNumber: 'SETU-TK-8821',
     userName: 'Kavita Sundaram',
     userRole: 'patient',
     userAvatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=120',
@@ -181,7 +181,7 @@ export const INITIAL_SUPPORT_TICKETS: SupportTicket[] = [
         senderName: 'Vikash Sen',
         senderRole: 'admin',
         senderAvatar: DEMO_SUPPORT_AGENTS[0].avatar,
-        message: 'Hello Kavita, we apologize for the inconvenience. I have pulled the gateway logs for transaction ref #TXN-PRAN-884920 and can confirm the duplicate authorization. Initiating reverse credit directly to your UPI ID.',
+        message: 'Hello Kavita, we apologize for the inconvenience. I have pulled the gateway logs for transaction ref #TXN-SETU-884920 and can confirm the duplicate authorization. Initiating reverse credit directly to your UPI ID.',
         timestamp: '2026-10-25 09:45 AM'
       },
       {
@@ -219,7 +219,7 @@ export const INITIAL_SUPPORT_TICKETS: SupportTicket[] = [
   },
   {
     id: 'tick-302',
-    ticketNumber: 'PRAN-TK-8819',
+    ticketNumber: 'SETU-TK-8819',
     userName: 'Dr. Vikramaditya Rao',
     userRole: 'doctor',
     userAvatar: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=120',
@@ -279,7 +279,7 @@ export const INITIAL_SUPPORT_TICKETS: SupportTicket[] = [
   },
   {
     id: 'tick-303',
-    ticketNumber: 'PRAN-TK-8810',
+    ticketNumber: 'SETU-TK-8810',
     userName: 'Apollo Medical Center (Indiranagar Hub)',
     userRole: 'clinic',
     userAvatar: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=120',
@@ -348,7 +348,7 @@ export const INITIAL_SUPPORT_TICKETS: SupportTicket[] = [
   },
   {
     id: 'tick-304',
-    ticketNumber: 'PRAN-TK-8804',
+    ticketNumber: 'SETU-TK-8804',
     userName: 'Arjun Sharma',
     userRole: 'patient',
     userAvatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=120',
@@ -408,7 +408,7 @@ export const INITIAL_SUPPORT_TICKETS: SupportTicket[] = [
   },
   {
     id: 'tick-305',
-    ticketNumber: 'PRAN-TK-8790',
+    ticketNumber: 'SETU-TK-8790',
     userName: 'Fortis Heart & Vascular Institute',
     userRole: 'clinic',
     userAvatar: 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&q=80&w=120',
@@ -466,7 +466,7 @@ export const INITIAL_SUPPORT_TICKETS: SupportTicket[] = [
   },
   {
     id: 'tick-306',
-    ticketNumber: 'PRAN-TK-8785',
+    ticketNumber: 'SETU-TK-8785',
     userName: 'Apollo Multispecialty Hospital',
     userRole: 'hospital',
     userAvatar: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=120',
@@ -519,7 +519,7 @@ export const INITIAL_SUPPORT_TICKETS: SupportTicket[] = [
   },
   {
     id: 'tick-307',
-    ticketNumber: 'PRAN-TK-8774',
+    ticketNumber: 'SETU-TK-8774',
     userName: 'MedPlus Express Pharmacy',
     userRole: 'pharmacy',
     userAvatar: 'https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&q=80&w=120',
@@ -564,7 +564,7 @@ export const INITIAL_SUPPORT_TICKETS: SupportTicket[] = [
   },
   {
     id: 'tick-308',
-    ticketNumber: 'PRAN-TK-8762',
+    ticketNumber: 'SETU-TK-8762',
     userName: 'Dr. Lal PathLabs Diagnostic Center',
     userRole: 'laboratory',
     userAvatar: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=120',
@@ -609,7 +609,7 @@ export const INITIAL_SUPPORT_TICKETS: SupportTicket[] = [
   },
   {
     id: 'tick-309',
-    ticketNumber: 'PRAN-TK-8750',
+    ticketNumber: 'SETU-TK-8750',
     userName: 'Mahajan Imaging & Diagnostic Center',
     userRole: 'radiology',
     userAvatar: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=120',
@@ -654,7 +654,7 @@ export const INITIAL_SUPPORT_TICKETS: SupportTicket[] = [
   },
   {
     id: 'tick-310',
-    ticketNumber: 'PRAN-TK-8741',
+    ticketNumber: 'SETU-TK-8741',
     userName: 'City Emergency Ambulance Dispatch',
     userRole: 'ambulance',
     userAvatar: 'https://images.unsplash.com/photo-1587740896339-96a76170508d?auto=format&fit=crop&q=80&w=120',
@@ -699,7 +699,7 @@ export const INITIAL_SUPPORT_TICKETS: SupportTicket[] = [
   },
   {
     id: 'tick-311',
-    ticketNumber: 'PRAN-TK-8733',
+    ticketNumber: 'SETU-TK-8733',
     userName: 'Paramedic Tech Unit (ALS-04)',
     userRole: 'paramedic',
     userAvatar: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=120',
@@ -744,7 +744,7 @@ export const INITIAL_SUPPORT_TICKETS: SupportTicket[] = [
   },
   {
     id: 'tick-312',
-    ticketNumber: 'PRAN-TK-8720',
+    ticketNumber: 'SETU-TK-8720',
     userName: 'Red Cross Regional Blood Transfusion Center',
     userRole: 'bloodbank',
     userAvatar: 'https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&q=80&w=120',
@@ -798,7 +798,7 @@ export const INITIAL_SUPPORT_TICKETS: SupportTicket[] = [
   },
   {
     id: 'tick-313',
-    ticketNumber: 'PRAN-TK-8711',
+    ticketNumber: 'SETU-TK-8711',
     userName: 'Biomedical Equipment & Leasing Hub',
     userRole: 'equipment',
     userAvatar: 'https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&q=80&w=120',

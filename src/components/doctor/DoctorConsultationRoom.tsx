@@ -582,7 +582,7 @@ export const DoctorConsultationRoom: React.FC = () => {
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div>
                 <h3 className="text-base font-bold text-slate-900">Clinical Consultation Notes & e-Rx</h3>
-                <p className="text-xs text-slate-500">Prancura Integrated Prescription & Pharmacy Dispatch</p>
+                <p className="text-xs text-slate-500">Setu247 Integrated Prescription & Pharmacy Dispatch</p>
               </div>
               <span className="text-[11px] font-semibold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-full border border-sky-200">
                 Digital Signature Attached
@@ -809,7 +809,7 @@ export const DoctorConsultationRoom: React.FC = () => {
                     </button>
                   </div>
                   <p className="text-[11px] font-mono text-emerald-800 bg-white/80 p-2 rounded-xl border border-emerald-100">
-                    "Your Prancura EHR access consent OTP for {doctorAuth.user?.name || 'Dr. Priya Sharma'} is <strong className="text-emerald-900">{DEMO_OTP}</strong>. Valid for 10 minutes."
+                    "Your Setu247 EHR access consent OTP for {doctorAuth.user?.name || 'Dr. Priya Sharma'} is <strong className="text-emerald-900">{DEMO_OTP}</strong>. Valid for 10 minutes."
                   </p>
                 </div>
 

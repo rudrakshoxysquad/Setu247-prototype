@@ -47,7 +47,7 @@ export const PatientReferralRewards: React.FC = () => {
   };
 
   const handleShareWhatsApp = () => {
-    const text = `Hey! I use Prancura for 24x7 doctor consultations, doorstep medicine delivery, and home lab tests. Sign up with my referral code ${patientReferralCode} and get ₹150 OFF on your first booking: https://prancura.health/join?ref=${patientReferralCode}`;
+    const text = `Hey! I use Setu247 for 24x7 doctor consultations, doorstep medicine delivery, and home lab tests. Sign up with my referral code ${patientReferralCode} and get ₹150 OFF on your first booking: https://setu247.health/join?ref=${patientReferralCode}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
   };
 
@@ -95,7 +95,7 @@ export const PatientReferralRewards: React.FC = () => {
           <div className="space-y-1">
             <span className="text-[10px] uppercase font-bold tracking-wider text-amber-100 flex items-center gap-1.5">
               <Gift className="w-3.5 h-3.5" />
-              <span>Prancura Health Points Balance</span>
+              <span>Setu247 Health Points Balance</span>
             </span>
             <div className="flex items-baseline gap-2">
               <h1 className="text-3xl font-black text-white">{patientRewardPoints.toLocaleString()}</h1>
@@ -179,7 +179,7 @@ export const PatientReferralRewards: React.FC = () => {
       <div className="bg-gradient-to-r from-sky-50 via-teal-50 to-blue-50 rounded-3xl p-4 border border-sky-200/80 shadow-xs space-y-3">
         <div className="flex items-center gap-2">
           <HeartHandshake className="w-4 h-4 text-sky-700" />
-          <h3 className="text-xs font-extrabold text-slate-900">Invite a Friend to Prancura</h3>
+          <h3 className="text-xs font-extrabold text-slate-900">Invite a Friend to Setu247</h3>
         </div>
         <p className="text-[11px] text-slate-600 leading-relaxed font-medium">
           Enter a friend or family member's details. When they register, <strong>200 Points</strong> are automatically credited to your wallet!

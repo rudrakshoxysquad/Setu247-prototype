@@ -370,7 +370,7 @@ export const LabBillingPayment: React.FC = () => {
               {/* Header */}
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-base font-black text-slate-900">Prancura Diagnostic Laboratory</h3>
+                  <h3 className="text-base font-black text-slate-900">Setu247 Diagnostic Laboratory</h3>
                   <p className="text-[11px] text-slate-500">NABL ISO-15189 Accredited Center • GSTIN: 07AAECP1928K1Z5</p>
                   <p className="text-[10px] text-slate-400">Suite 102, Healthcare Boulevard, Metro South</p>
                 </div>

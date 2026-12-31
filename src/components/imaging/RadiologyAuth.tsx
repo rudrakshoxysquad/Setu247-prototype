@@ -33,7 +33,7 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
   const [loginMethod, setLoginMethod] = useState<'email' | 'license'>('email');
 
   // Sign In inputs
-  const [email, setEmail] = useState('radiology.head@prancura.health');
+  const [email, setEmail] = useState('radiology.head@setu247.health');
   const [password, setPassword] = useState('••••••••');
   const [showPassword, setShowPassword] = useState(false);
   const [licenseNo, setLicenseNo] = useState('MCI-RAD-2009-4821');
@@ -43,7 +43,7 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
   const [regEmail, setRegEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [role, setRole] = useState<RadiologyUser['role']>('Chief Radiologist');
-  const [facilityName, setFacilityName] = useState('Prancura Central Imaging Pavilion & Diagnostic Wing');
+  const [facilityName, setFacilityName] = useState('Setu247 Central Imaging Pavilion & Diagnostic Wing');
   const [regLicense, setRegLicense] = useState('');
   const [aerbCode, setAerbCode] = useState('');
 
@@ -62,7 +62,7 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
     }
 
     login({
-      email: loginMethod === 'email' ? email : 'radiology.head@prancura.health',
+      email: loginMethod === 'email' ? email : 'radiology.head@setu247.health',
       licenseNo: loginMethod === 'license' ? licenseNo : 'MCI-RAD-2009-4821',
       role: 'Chief Radiologist'
     });
@@ -73,20 +73,20 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
 
   const handleQuickDemo = (roleChoice: 'radiologist' | 'technologist' | 'sonologist' | 'billing') => {
     let r: RadiologyUser['role'] = 'Chief Radiologist';
-    let mail = 'radiology.head@prancura.health';
+    let mail = 'radiology.head@setu247.health';
     let lic = 'MCI-RAD-2009-4821';
 
     if (roleChoice === 'technologist') {
       r = 'CT/MRI Lead Technologist';
-      mail = 'mri.lead@prancura.health';
+      mail = 'mri.lead@setu247.health';
       lic = 'AERB-RT-2015-9921';
     } else if (roleChoice === 'sonologist') {
       r = 'Ultrasound Sonologist';
-      mail = 'usg.lead@prancura.health';
+      mail = 'usg.lead@setu247.health';
       lic = 'MCI-DMRD-2012-7714';
     } else if (roleChoice === 'billing') {
       r = 'Imaging Receptionist & Billing';
-      mail = 'billing.imaging@prancura.health';
+      mail = 'billing.imaging@setu247.health';
       lic = 'STAFF-ADM-2022-019';
     }
 
@@ -297,7 +297,7 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
                       type="email"
                       value={email}
                       onChange={e => setEmail(e.target.value)}
-                      placeholder="e.g. radiology.head@prancura.health"
+                      placeholder="e.g. radiology.head@setu247.health"
                       className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
                     />
                   </div>
@@ -385,7 +385,7 @@ export const RadiologyAuth: React.FC<RadiologyAuthProps> = ({ onSuccess }) => {
                     required
                     value={regEmail}
                     onChange={e => setRegEmail(e.target.value)}
-                    placeholder="e.g. r.varma@prancura.health"
+                    placeholder="e.g. r.varma@setu247.health"
                     className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
                   />
                 </div>

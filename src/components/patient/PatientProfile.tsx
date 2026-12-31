@@ -84,7 +84,7 @@ export const PatientProfile: React.FC = () => {
               {patientAuth.user?.name || 'Arjun Sharma'}
             </h3>
             <p className="text-[11px] text-slate-500">
-              {patientAuth.user?.email || 'arjun.sharma@prancura.in'}
+              {patientAuth.user?.email || 'arjun.sharma@setu247.in'}
             </p>
             <div className="flex items-center gap-2 mt-1">
               <span className="text-[10px] font-bold text-red-700 bg-red-50 px-2 py-0.5 rounded border border-red-200">

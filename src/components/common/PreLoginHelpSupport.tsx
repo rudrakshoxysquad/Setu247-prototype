@@ -238,7 +238,7 @@ export const PreLoginHelpSupport: React.FC<PreLoginHelpSupportProps> = ({
             title="Call 24/7 Toll-Free Support"
           >
             <PhoneCall className="w-3.5 h-3.5 text-emerald-600" />
-            <span>1800-889-PRAN</span>
+            <span>1800-889-SETU</span>
           </a>
 
           <button
@@ -342,7 +342,7 @@ export const PreLoginHelpSupport: React.FC<PreLoginHelpSupportProps> = ({
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Helpline Backup:</span>
-                    <span className="font-semibold text-sky-700">1800-889-PRAN (Toll-Free)</span>
+                    <span className="font-semibold text-sky-700">1800-889-SETU (Toll-Free)</span>
                   </div>
                 </div>
 

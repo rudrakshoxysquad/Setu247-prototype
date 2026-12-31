@@ -109,7 +109,7 @@ export const LabReportPreview: React.FC<LabReportPreviewProps> = ({ order, onClo
               Accreditation Certificate No: <strong className="font-mono text-slate-700">{order.accreditationNumber}</strong> • ISO 15189:2022 Certified
             </p>
             <p className="text-[10px] text-slate-400">
-              Department of Pathology, Clinical Biochemistry & Hematology • Prancura Health Network
+              Department of Pathology, Clinical Biochemistry & Hematology • Setu247 Health Network
             </p>
           </div>
 
@@ -274,7 +274,7 @@ export const LabReportPreview: React.FC<LabReportPreviewProps> = ({ order, onClo
                 <span>Digitally Verified & Electronically Signed</span>
               </div>
               <span className="text-[10px] text-sky-700 block font-mono">
-                {order.verifiedTime || '2026-10-21 11:30 AM'} • Server Signature Token #PRAN-NABL-0914
+                {order.verifiedTime || '2026-10-21 11:30 AM'} • Server Signature Token #SETU-NABL-0914
               </span>
             </div>
             <strong className="text-sm font-black text-slate-900 block">

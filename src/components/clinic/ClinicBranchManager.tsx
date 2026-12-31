@@ -72,7 +72,7 @@ export const ClinicBranchManager: React.FC<ClinicBranchManagerProps> = ({
     setBranchAddress('');
     setBranchCity('Mumbai');
     setBranchPhone('+91 (022) 4892-110' + (branches.length + 1));
-    setBranchEmail(`branch${branches.length + 1}@careplusclinics.prancura.com`);
+    setBranchEmail(`branch${branches.length + 1}@careplusclinics.setu247.com`);
     setBranchHours('08:30 AM - 08:30 PM');
     setSelectedDoctorIds(['cldoc-1', 'cldoc-2']);
     setIsAddModalOpen(true);

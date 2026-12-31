@@ -26,7 +26,7 @@ export const ClinicAuth: React.FC = () => {
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
 
   // Login form state
-  const [loginIdentifier, setLoginIdentifier] = useState('director@careplusclinics.prancura.com');
+  const [loginIdentifier, setLoginIdentifier] = useState('director@careplusclinics.setu247.com');
   const [loginPassword, setLoginPassword] = useState('CarePlus#2026');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
@@ -35,7 +35,7 @@ export const ClinicAuth: React.FC = () => {
   const [regName, setRegName] = useState('CarePlus Multi-Specialty Clinics & Polyclinics');
   const [regType, setRegType] = useState('Multi-Specialty Polyclinic');
   const [regContactPerson, setRegContactPerson] = useState('Dr. Arvind Mehta');
-  const [regEmail, setRegEmail] = useState('director@careplusclinics.prancura.com');
+  const [regEmail, setRegEmail] = useState('director@careplusclinics.setu247.com');
   const [regPhone, setRegPhone] = useState('+91 (022) 4892-1100');
   const [regAddress, setRegAddress] = useState('CarePlus Central Tower, 4th Floor, BKC, Mumbai 400051');
   const [regLicense, setRegLicense] = useState('CLN-2024-MH-8921');
@@ -76,7 +76,7 @@ export const ClinicAuth: React.FC = () => {
   };
 
   const handleFillDemo = () => {
-    setLoginIdentifier('director@careplusclinics.prancura.com');
+    setLoginIdentifier('director@careplusclinics.setu247.com');
     setLoginPassword('CarePlus#2026');
     showToast('info', 'Demo Credentials Loaded', 'Click Sign In to access CarePlus Clinic Management Portal.');
   };
@@ -90,7 +90,7 @@ export const ClinicAuth: React.FC = () => {
   const handleRegisterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!termsAccepted) {
-      showToast('warning', 'Terms Required', 'Please accept the Prancura Clinic Network Healthcare Provider agreement.');
+      showToast('warning', 'Terms Required', 'Please accept the Setu247 Clinic Network Healthcare Provider agreement.');
       return;
     }
     setIsSubmitted(true);
@@ -114,12 +114,18 @@ export const ClinicAuth: React.FC = () => {
         
         {/* Top Header Banner */}
         <div className="bg-gradient-to-r from-sky-700 via-sky-600 to-teal-600 p-6 text-white text-center relative overflow-hidden">
-          <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mx-auto mb-3 shadow-sm">
-            <Building className="w-7 h-7 text-white" />
+          <div className="inline-flex items-center justify-center bg-white rounded-2xl px-4 py-2 mx-auto mb-3 shadow-md">
+            <img
+              src="/setu247-logo.png"
+              alt="Setu 247 — Connecting Healthcare | 24*7"
+              className="h-10 sm:h-12 w-auto object-contain"
+            />
           </div>
-          <span className="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white/20 text-white border border-white/20">
-            Prancura Clinic Suite
-          </span>
+          <div>
+            <span className="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white/20 text-white border border-white/20">
+              Clinic Suite
+            </span>
+          </div>
           <h2 className="text-xl sm:text-2xl font-black mt-2 tracking-tight">
             Clinic Management Portal
           </h2>
@@ -181,7 +187,7 @@ export const ClinicAuth: React.FC = () => {
                     type="text"
                     value={loginIdentifier}
                     onChange={(e) => setLoginIdentifier(e.target.value)}
-                    placeholder="e.g. director@careplusclinics.prancura.com"
+                    placeholder="e.g. director@careplusclinics.setu247.com"
                     className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
                     required
                   />
@@ -465,7 +471,7 @@ export const ClinicAuth: React.FC = () => {
                   Clinic Application Submitted Successfully!
                 </h3>
                 <p className="text-xs text-slate-600 mt-1 max-w-sm mx-auto">
-                  Your organization <strong>{regName}</strong> has been enrolled in the Prancura Network with temporary Demo ID <strong>CLN-DEMO-2026</strong>.
+                  Your organization <strong>{regName}</strong> has been enrolled in the Setu247 Network with temporary Demo ID <strong>CLN-DEMO-2026</strong>.
                 </p>
               </div>
 

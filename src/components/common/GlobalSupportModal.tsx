@@ -55,7 +55,7 @@ export const GlobalSupportModal: React.FC<GlobalSupportModalProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-sm font-bold tracking-tight">
-                  Prancura Support & Help Desk
+                  Setu247 Support & Help Desk
                 </h3>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
                   24/7 Active
@@ -106,7 +106,7 @@ export const GlobalSupportModal: React.FC<GlobalSupportModalProps> = ({
 
           <div className="flex items-center gap-1.5">
             <span>Toll-Free Helpline:</span>
-            <strong className="text-slate-800">1800-889-PRAN (7726)</strong>
+            <strong className="text-slate-800">1800-889-SETU (7388)</strong>
           </div>
         </div>
 

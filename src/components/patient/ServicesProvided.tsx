@@ -140,7 +140,7 @@ export const ServicesProvided: React.FC = () => {
       description: 'One-click prescription fulfillment directly from your telehealth consults. Transparent pricing, temperature-controlled transit, and affordable generic alternatives.',
       keyFeatures: [
         '100% authentic medicines sourced from licensed distributors',
-        'Automatic prescription sync from your Prancura doctor appointments',
+        'Automatic prescription sync from your Setu247 doctor appointments',
         'Affordable Jan Aushadhi generic alternatives saving up to 70%',
         'Temperature-controlled safe delivery with real-time tracking'
       ],
@@ -277,7 +277,7 @@ export const ServicesProvided: React.FC = () => {
     },
     {
       id: 'srv-ai-navigator',
-      title: 'Prancura AI Clinical Navigator',
+      title: 'Setu247 AI Clinical Navigator',
       category: 'consultations',
       categoryLabel: 'AI Healthcare Guide',
       badge: 'AI Powered',
@@ -293,7 +293,7 @@ export const ServicesProvided: React.FC = () => {
       ],
       pricingText: 'Free for All Patients',
       availability: 'Instant 24/7 Assistant',
-      actionText: 'Ask Prancura AI',
+      actionText: 'Ask Setu247 AI',
       onAction: () => setIsAiDrawerOpen(true)
     }
   ];
@@ -360,7 +360,7 @@ export const ServicesProvided: React.FC = () => {
                 Services Provided by Us
               </h1>
               <p className="text-xs text-slate-500">
-                Prancura's unified 24/7 digital and physical healthcare ecosystem
+                Setu247's unified 24/7 digital and physical healthcare ecosystem
               </p>
             </div>
           </div>
@@ -411,7 +411,7 @@ export const ServicesProvided: React.FC = () => {
 
       {/* Services Count Banner */}
       <div className="flex items-center justify-between px-2 text-xs text-slate-600 font-semibold">
-        <span>Showing {filteredServices.length} {filteredServices.length === 1 ? 'service' : 'services'} provided by Prancura</span>
+        <span>Showing {filteredServices.length} {filteredServices.length === 1 ? 'service' : 'services'} provided by Setu247</span>
         {searchQuery && (
           <span className="text-sky-600">Matching "{searchQuery}"</span>
         )}
@@ -519,10 +519,10 @@ export const ServicesProvided: React.FC = () => {
       <div className="bg-gradient-to-r from-sky-50 to-teal-50 rounded-3xl p-4 border border-sky-200/80 space-y-2">
         <div className="flex items-center gap-2 text-sky-900 font-bold text-xs">
           <Award className="w-4 h-4 text-sky-600" />
-          <span>Prancura Standard of Care Guarantee</span>
+          <span>Setu247 Standard of Care Guarantee</span>
         </div>
         <p className="text-[11px] text-slate-600 leading-relaxed">
-          All healthcare services, clinicians, and laboratories on Prancura are verified under national medical registration standards and adhere to strict ABDM data privacy protocols.
+          All healthcare services, clinicians, and laboratories on Setu247 are verified under national medical registration standards and adhere to strict ABDM data privacy protocols.
         </p>
         <div className="pt-2 border-t border-sky-100 flex items-center justify-between text-[11px]">
           <span className="text-slate-500">Need help selecting a service?</span>
@@ -531,7 +531,7 @@ export const ServicesProvided: React.FC = () => {
             className="text-sky-700 font-bold hover:underline flex items-center gap-1 cursor-pointer"
           >
             <Sparkles className="w-3 h-3 text-sky-600" />
-            <span>Consult Prancura AI</span>
+            <span>Consult Setu247 AI</span>
           </button>
         </div>
       </div>

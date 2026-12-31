@@ -140,12 +140,12 @@ export const EmergencyHub: React.FC<EmergencyHubProps> = ({ initialTab = 'ambula
       modeText = 'Outright Purchase & Delivery';
     }
 
-    const orderId = `PRAN-EQ-${Math.floor(100000 + Math.random() * 900000)}`;
+    const orderId = `SETU-EQ-${Math.floor(100000 + Math.random() * 900000)}`;
 
     addPaymentRecord({
       category: 'Medical Equipment',
       serviceTitle: `${selectedEquipment.name} (${modeText})`,
-      providerName: 'Prancura MedEquip Express Logistics',
+      providerName: 'Setu247 MedEquip Express Logistics',
       date: new Date().toISOString().split('T')[0],
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       amount: total,
@@ -162,7 +162,7 @@ export const EmergencyHub: React.FC<EmergencyHubProps> = ({ initialTab = 'ambula
       category: 'equipment',
       categoryTitle: 'Medical Equipment',
       title: `${selectedEquipment.name} (${modeText})`,
-      providerName: 'Prancura MedEquip Express Hub',
+      providerName: 'Setu247 MedEquip Express Hub',
       date: new Date().toISOString().split('T')[0],
       timeSlot: '24x7 Active Unit',
       status: 'in-progress',
@@ -830,7 +830,7 @@ export const EmergencyHub: React.FC<EmergencyHubProps> = ({ initialTab = 'ambula
               <div>
                 <h3 className="text-base font-extrabold text-white">{patientAuth.user?.name || 'Arjun Sharma'}</h3>
                 <p className="text-xs text-rose-100 mt-0.5">Blood Type: {patientAuth.user?.bloodGroup || 'O+'} Universal Red Blood Cell Donor</p>
-                <p className="text-[11px] text-rose-200 mt-0.5">Donor ID: PRAN-DONOR-8821 • ABHA Linked</p>
+                <p className="text-[11px] text-rose-200 mt-0.5">Donor ID: SETU-DONOR-8821 • ABHA Linked</p>
               </div>
 
               <div className="flex items-center gap-2 pt-1">

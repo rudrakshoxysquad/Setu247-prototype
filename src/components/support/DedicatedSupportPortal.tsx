@@ -559,7 +559,7 @@ export const DedicatedSupportPortal: React.FC = () => {
                 <LifeBuoy className="w-5 h-5 stroke-[2.2]" />
               </div>
               <div className="min-w-0">
-                <h3 className="text-xs font-bold text-slate-900 truncate">Prancura Support Desk</h3>
+                <h3 className="text-xs font-bold text-slate-900 truncate">Setu247 Support Desk</h3>
                 <p className="text-[11px] text-sky-700 font-semibold truncate">Omnichannel Helpdesk & SLA</p>
                 <div className="flex items-center gap-1 text-[10px] text-emerald-600 font-bold mt-0.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />

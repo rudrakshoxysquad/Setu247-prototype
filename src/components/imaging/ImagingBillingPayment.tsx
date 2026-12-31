@@ -501,7 +501,7 @@ export const ImagingBillingPayment: React.FC = () => {
                   <span className="text-xs text-slate-400">GSTIN: 07AAAAP1234F1Z8</span>
                 </div>
                 <h3 className="text-xl font-bold text-white tracking-tight">
-                  Prancura Diagnostic Imaging Pavilion
+                  Setu247 Diagnostic Imaging Pavilion
                 </h3>
                 <p className="text-xs text-slate-300">
                   AERB & NABH Certified • Metro Medical Campus, Suite 104

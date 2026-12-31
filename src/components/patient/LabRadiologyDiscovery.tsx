@@ -472,7 +472,7 @@ export const LabRadiologyDiscovery: React.FC = () => {
                 </div>
                 <h3 className="text-sm font-bold text-slate-900">Diagnostic Booking Confirmed!</h3>
                 <p className="text-xs text-slate-500">
-                  A certified phlebotomist from {selectedTest.labName} has been assigned for tomorrow morning. Digital reports will be delivered in {selectedTest.tatHours} hours to your Prancura health locker.
+                  A certified phlebotomist from {selectedTest.labName} has been assigned for tomorrow morning. Digital reports will be delivered in {selectedTest.tatHours} hours to your Setu247 health locker.
                 </p>
                 <div className="flex gap-2 mt-2">
                   <button

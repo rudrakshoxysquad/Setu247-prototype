@@ -13,7 +13,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     reviewCount: 342,
     consultationFee: 850,
     hospitalAffiliation: 'Apollo Heart & Vascular Institute',
-    clinicAddress: 'Suite 402, Prancura Medical Center, Metro Avenue',
+    clinicAddress: 'Suite 402, Setu247 Medical Center, Metro Avenue',
     languages: ['English', 'Hindi', 'Punjabi'],
     bio: 'Senior Interventional Cardiologist specializing in cardiovascular risk reduction, arrhythmia management, hypertension, and post-angioplasty recovery with over 14 years of clinical excellence.',
     availability: {
@@ -169,7 +169,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     reviewCount: 420,
     consultationFee: 800,
     hospitalAffiliation: 'Cloudnine Maternity Hospital',
-    clinicAddress: 'Prancura Women Care Wing, Sector 21',
+    clinicAddress: 'Setu247 Women Care Wing, Sector 21',
     languages: ['English', 'Bengali', 'Hindi'],
     bio: 'Dedicated obstetrician providing gentle, evidence-based antenatal supervision, high-risk pregnancy protocols, PCOS/PCOD holistic management, and fertility guidance.',
     availability: {
@@ -501,7 +501,7 @@ export const INITIAL_APPOINTMENTS: Appointment[] = [
 export const INITIAL_SERVICE_BOOKINGS: PatientServiceBooking[] = [
   {
     id: 's-book-1',
-    bookingRef: 'PRAN-LAB-301',
+    bookingRef: 'SETU-LAB-301',
     category: 'laboratory',
     categoryTitle: 'Diagnostic Lab',
     title: 'Full Body Wellness Screening (78 Tests)',
@@ -520,7 +520,7 @@ export const INITIAL_SERVICE_BOOKINGS: PatientServiceBooking[] = [
   },
   {
     id: 's-book-2',
-    bookingRef: 'PRAN-CARE-108',
+    bookingRef: 'SETU-CARE-108',
     category: 'paramedical',
     categoryTitle: 'Home Care / Paramedic',
     title: 'Post-Surgical Nursing & Physiotherapy Session',
@@ -539,7 +539,7 @@ export const INITIAL_SERVICE_BOOKINGS: PatientServiceBooking[] = [
   },
   {
     id: 's-book-3',
-    bookingRef: 'PRAN-EQ-442',
+    bookingRef: 'SETU-EQ-442',
     category: 'equipment',
     categoryTitle: 'Emergency Equipment',
     title: 'Portable 5L Medical Oxygen Concentrator (Rental)',
@@ -558,7 +558,7 @@ export const INITIAL_SERVICE_BOOKINGS: PatientServiceBooking[] = [
   },
   {
     id: 's-book-4',
-    bookingRef: 'PRAN-LAB-208',
+    bookingRef: 'SETU-LAB-208',
     category: 'laboratory',
     categoryTitle: 'Diagnostic Lab',
     title: 'Lipid Profile & HbA1c Diabetes Monitoring',
@@ -704,7 +704,7 @@ export const MOCK_LAB_TESTS: LabTest[] = [
     id: 'lab-urine-3',
     title: 'Rapid Urine Pregnancy Test (hCG Immunochromatography)',
     category: 'Urine tests',
-    labName: 'Prancura Certified Clinical Labs',
+    labName: 'Setu247 Certified Clinical Labs',
     rating: 4.95,
     price: 149,
     originalPrice: 300,
@@ -863,7 +863,7 @@ export const MOCK_LAB_TESTS: LabTest[] = [
     id: 'lab-routine-1',
     title: 'Comprehensive Full Body Wellness Screening (78 Tests)',
     category: 'Routine',
-    labName: 'Prancura Diagnostics & Metropolis Labs',
+    labName: 'Setu247 Diagnostics & Metropolis Labs',
     rating: 4.9,
     price: 1499,
     originalPrice: 2999,
@@ -925,7 +925,7 @@ export const MOCK_MEDICINES: Medicine[] = [
   {
     id: 'med-3',
     name: 'Omega 3 Triple Strength Fish Oil (1000mg)',
-    manufacturer: 'Prancura Wellness Lab',
+    manufacturer: 'Setu247 Wellness Lab',
     dosage: '1000 mg softgels',
     packageSize: 'Bottle of 60 capsules',
     price: 649,
@@ -1037,7 +1037,7 @@ export const MOCK_AMBULANCES: Ambulance[] = [
     id: 'amb-1',
     vehicleNumber: 'DL-01-EA-9912',
     type: 'Advanced Cardiac Life Support (ACLS)',
-    provider: 'Prancura Rapid Response Fleet',
+    provider: 'Setu247 Rapid Response Fleet',
     driverName: 'Harpreet Singh (Paramedic Trained)',
     driverPhone: '+91 98112-44210',
     currentLocation: 'Sector 18 Hub (2.1 km away)',
@@ -1062,7 +1062,7 @@ export const MOCK_AMBULANCES: Ambulance[] = [
 export const MOCK_SUPPORT_TICKETS: SupportTicket[] = [
   {
     id: 'tick-301',
-    ticketNumber: 'PRAN-TK-8821',
+    ticketNumber: 'SETU-TK-8821',
     userName: 'Kavita Sundaram',
     userRole: 'patient',
     userAvatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=120',
@@ -1077,7 +1077,7 @@ export const MOCK_SUPPORT_TICKETS: SupportTicket[] = [
   },
   {
     id: 'tick-302',
-    ticketNumber: 'PRAN-TK-8819',
+    ticketNumber: 'SETU-TK-8819',
     userName: 'Dr. Vikramaditya Rao',
     userRole: 'doctor',
     userAvatar: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=120',
@@ -1092,7 +1092,7 @@ export const MOCK_SUPPORT_TICKETS: SupportTicket[] = [
   },
   {
     id: 'tick-303',
-    ticketNumber: 'PRAN-TK-8810',
+    ticketNumber: 'SETU-TK-8810',
     userName: 'City Diagnostics Labs',
     userRole: 'clinic',
     userAvatar: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=120',
@@ -1200,7 +1200,7 @@ export const INITIAL_NOTIFICATIONS: NotificationItem[] = [
 export const INITIAL_PAYMENT_RECORDS: PaymentRecord[] = [
   {
     id: 'pay-rec-1',
-    transactionRef: 'TXN-PRAN-889201',
+    transactionRef: 'TXN-SETU-889201',
     invoiceNo: 'INV-2026-08819',
     category: 'Doctor Consultation',
     serviceTitle: 'Cardiology Telehealth Consultation',
@@ -1219,7 +1219,7 @@ export const INITIAL_PAYMENT_RECORDS: PaymentRecord[] = [
   },
   {
     id: 'pay-rec-2',
-    transactionRef: 'TXN-PRAN-884102',
+    transactionRef: 'TXN-SETU-884102',
     invoiceNo: 'INV-2026-08754',
     category: 'Doctor Consultation',
     serviceTitle: 'In-Clinic Dermatology Consultation',
@@ -1237,7 +1237,7 @@ export const INITIAL_PAYMENT_RECORDS: PaymentRecord[] = [
   },
   {
     id: 'pay-rec-3',
-    transactionRef: 'TXN-PRAN-879410',
+    transactionRef: 'TXN-SETU-879410',
     invoiceNo: 'INV-2026-08492',
     category: 'Diagnostic Labs',
     serviceTitle: 'Comprehensive Full Body Wellness Screening (78 Tests)',
@@ -1255,7 +1255,7 @@ export const INITIAL_PAYMENT_RECORDS: PaymentRecord[] = [
   },
   {
     id: 'pay-rec-4',
-    transactionRef: 'TXN-PRAN-868190',
+    transactionRef: 'TXN-SETU-868190',
     invoiceNo: 'INV-2026-08104',
     category: 'Doctor Consultation',
     serviceTitle: 'General Medicine Video Consultation',
@@ -1273,11 +1273,11 @@ export const INITIAL_PAYMENT_RECORDS: PaymentRecord[] = [
   },
   {
     id: 'pay-rec-5',
-    transactionRef: 'TXN-PRAN-854201',
+    transactionRef: 'TXN-SETU-854201',
     invoiceNo: 'INV-2026-07920',
     category: 'Pharmacy Order',
     serviceTitle: 'Prescription Medicine Delivery (Atorva + Telma)',
-    providerName: 'Prancura Express E-Pharmacy',
+    providerName: 'Setu247 Express E-Pharmacy',
     date: '2026-09-25',
     time: '04:12 PM',
     amount: 458,
@@ -1291,11 +1291,11 @@ export const INITIAL_PAYMENT_RECORDS: PaymentRecord[] = [
   },
   {
     id: 'pay-rec-6',
-    transactionRef: 'TXN-PRAN-841920',
+    transactionRef: 'TXN-SETU-841920',
     invoiceNo: 'CRN-2026-00412',
     category: 'Refund',
     serviceTitle: 'Reschedule Difference Refund (Apt #apt-092)',
-    providerName: 'Prancura Payment Gateway',
+    providerName: 'Setu247 Payment Gateway',
     date: '2026-09-18',
     time: '02:05 PM',
     amount: 150,
@@ -1309,11 +1309,11 @@ export const INITIAL_PAYMENT_RECORDS: PaymentRecord[] = [
   },
   {
     id: 'pay-rec-7',
-    transactionRef: 'TXN-PRAN-839102',
+    transactionRef: 'TXN-SETU-839102',
     invoiceNo: 'INV-2026-07412',
     category: 'Ambulance SOS',
     serviceTitle: 'ACLS Emergency Rapid Response Ambulance Dispatch',
-    providerName: 'Prancura Rapid Response Fleet (Harpreet Singh)',
+    providerName: 'Setu247 Rapid Response Fleet (Harpreet Singh)',
     date: '2026-10-14',
     time: '11:42 PM',
     amount: 1200,
@@ -1328,7 +1328,7 @@ export const INITIAL_PAYMENT_RECORDS: PaymentRecord[] = [
   },
   {
     id: 'pay-rec-8',
-    transactionRef: 'TXN-PRAN-831902',
+    transactionRef: 'TXN-SETU-831902',
     invoiceNo: 'INV-2026-07119',
     category: 'Doctor Consultation',
     serviceTitle: 'Pediatric Pulmonology Clinic Consultation',
@@ -1346,11 +1346,11 @@ export const INITIAL_PAYMENT_RECORDS: PaymentRecord[] = [
   },
   {
     id: 'pay-rec-9',
-    transactionRef: 'TXN-PRAN-820194',
+    transactionRef: 'TXN-SETU-820194',
     invoiceNo: 'INV-2026-06810',
     category: 'Medical Equipment',
     serviceTitle: 'Philips 10L High-Flow Oxygen Concentrator (1-Month Rental)',
-    providerName: 'Prancura Home Care Mobility & ICU Equipment',
+    providerName: 'Setu247 Home Care Mobility & ICU Equipment',
     date: '2026-10-08',
     time: '10:00 AM',
     amount: 4500,
@@ -1364,7 +1364,7 @@ export const INITIAL_PAYMENT_RECORDS: PaymentRecord[] = [
   },
   {
     id: 'pay-rec-10',
-    transactionRef: 'TXN-PRAN-811902',
+    transactionRef: 'TXN-SETU-811902',
     invoiceNo: 'INV-2026-06401',
     category: 'Doctor Consultation',
     serviceTitle: 'Orthopedic Spine & Arthroscopy Consultation',
@@ -1631,7 +1631,7 @@ export const INITIAL_REVIEWS: ReviewItem[] = [
     rating: 5,
     date: '2026-09-18',
     consultationType: 'In-Clinic Visit',
-    comment: 'Minimal clinic waiting time (under 10 mins). The prescription and blood test requisition was instantly synced to my Prancura health locker.',
+    comment: 'Minimal clinic waiting time (under 10 mins). The prescription and blood test requisition was instantly synced to my Setu247 health locker.',
     tags: ['Minimal Wait Time', 'Modern Clinic', 'Digital Prescription'],
     helpfulCount: 18,
     isVerifiedPatient: true
@@ -1817,7 +1817,7 @@ export const INITIAL_REVIEWS: ReviewItem[] = [
 export const DEFAULT_PATIENT_USER: PatientUser = {
   id: 'pat-101',
   name: 'Arjun Sharma',
-  email: 'arjun.sharma@prancura.in',
+  email: 'arjun.sharma@setu247.in',
   phone: '+91 98765 43210',
   bloodGroup: 'O+',
   abhaId: '91-8849-2011-4029',
@@ -1829,7 +1829,7 @@ export const DEFAULT_PATIENT_USER: PatientUser = {
 export const DEFAULT_DOCTOR_USER: DoctorUser = {
   id: 'doc-1',
   name: 'Dr. Priya Sharma',
-  email: 'dr.priyasharma@prancura.health',
+  email: 'dr.priyasharma@setu247.health',
   phone: '+91 98112 34567',
   specialty: 'Cardiology',
   registrationNo: 'MCI-2010-89421',
@@ -1841,7 +1841,7 @@ export const DEFAULT_DOCTOR_USER: DoctorUser = {
 export const DEFAULT_ADMIN_USER: AdminUser = {
   id: 'adm-001',
   name: 'Vikram Malhotra',
-  email: 'compliance@prancura.health',
+  email: 'compliance@setu247.health',
   roleTitle: 'Chief Compliance & Governance Officer',
   accessLevel: 'Super Admin',
   lastLogin: 'Today, 09:12 AM IST',
@@ -1852,7 +1852,7 @@ export const INITIAL_PATIENT_USERS: PatientUser[] = [
   {
     id: 'pat-101',
     name: 'Arjun Sharma',
-    email: 'arjun.sharma@prancura.in',
+    email: 'arjun.sharma@setu247.in',
     phone: '+91 98765 43210',
     bloodGroup: 'O+',
     abhaId: '91-8849-2011-4029',
@@ -1868,7 +1868,7 @@ export const INITIAL_PATIENT_USERS: PatientUser[] = [
   {
     id: 'pat-102',
     name: 'Pooja Sharma',
-    email: 'pooja.sharma@prancura.in',
+    email: 'pooja.sharma@setu247.in',
     phone: '+91 98765 43211',
     bloodGroup: 'B+',
     abhaId: '91-8849-2011-4030',
@@ -2001,7 +2001,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = [
     name: 'Dr. Priya Sharma',
     role: 'Doctor',
     department: 'Cardiology & Intensive Care',
-    email: 'dr.priyasharma@prancura.health',
+    email: 'dr.priyasharma@setu247.health',
     phone: '+91 98112 34567',
     qualification: 'MD, DM (Cardiology), FACC',
     licenseNo: 'MCI-2010-89421',
@@ -2016,7 +2016,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = [
     name: 'Dr. Rajesh Mehta',
     role: 'Doctor',
     department: 'Dermatology & Trichology',
-    email: 'dr.mehta@prancura.health',
+    email: 'dr.mehta@setu247.health',
     phone: '+91 98220 99412',
     qualification: 'MBBS, MD (DVL)',
     licenseNo: 'DMC-2013-55421',
@@ -2031,7 +2031,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = [
     name: 'Dr. Anjali Deshmukh',
     role: 'Doctor',
     department: 'Pediatrics & Neonatology',
-    email: 'dr.anjali@prancura.health',
+    email: 'dr.anjali@setu247.health',
     phone: '+91 98330 11928',
     qualification: 'MBBS, DCH, DNB (Pediatrics)',
     licenseNo: 'PMC-2015-32104',
@@ -2046,7 +2046,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = [
     name: 'Dr. Sameer Kulkarni',
     role: 'Doctor',
     department: 'Orthopedics & Joint Arthroplasty',
-    email: 'dr.kulkarni@prancura.health',
+    email: 'dr.kulkarni@setu247.health',
     phone: '+91 98440 66102',
     qualification: 'MS (Orthopedics), MCh (Ortho, UK)',
     licenseNo: 'MMC-2008-11209',
@@ -2061,7 +2061,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = [
     name: 'Dr. Ayesha Siddiqui',
     role: 'Doctor',
     department: 'General Medicine & Diabetology',
-    email: 'dr.ayesha@prancura.health',
+    email: 'dr.ayesha@setu247.health',
     phone: '+91 98550 77410',
     qualification: 'MBBS, MD (Internal Medicine)',
     licenseNo: 'KMC-2016-77812',
@@ -2076,7 +2076,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = [
     name: 'Dr. Vikramaditya Rao',
     role: 'Doctor',
     department: 'Neurology & Neurophysiology',
-    email: 'dr.rao@prancura.health',
+    email: 'dr.rao@setu247.health',
     phone: '+91 98660 88201',
     qualification: 'MBBS, MD, DM (Neurology)',
     licenseNo: 'KMC-2012-90184',
@@ -2091,7 +2091,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = [
     name: 'Sunita Nambiar, RN',
     role: 'Nurse / Paramedic',
     department: 'Critical Care & Home ICU',
-    email: 'sunita.nambiar@prancura.health',
+    email: 'sunita.nambiar@setu247.health',
     phone: '+91 97410 88219',
     qualification: 'B.Sc Nursing, Critical Care Post-Cert',
     licenseNo: 'KNC-2017-48190',
@@ -2099,14 +2099,14 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = [
     avatar: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&q=80&w=400',
     rating: 4.95,
     shiftHours: '07:00 AM - 07:00 PM (12h Day Shift)',
-    hospitalAffiliation: 'Prancura Home Healthcare Division'
+    hospitalAffiliation: 'Setu247 Home Healthcare Division'
   },
   {
     id: 'stf-8',
     name: 'Rohan Deshmukh, MPT',
     role: 'Nurse / Paramedic',
     department: 'Physical Therapy & Rehab',
-    email: 'rohan.physio@prancura.health',
+    email: 'rohan.physio@setu247.health',
     phone: '+91 98200 44901',
     qualification: 'Master of Physiotherapy (MPT Ortho)',
     licenseNo: 'OTPTC-2018-9901',
@@ -2114,14 +2114,14 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = [
     avatar: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=400',
     rating: 4.9,
     shiftHours: '08:00 AM - 04:00 PM',
-    hospitalAffiliation: 'Prancura Mobility & Neuro Rehab'
+    hospitalAffiliation: 'Setu247 Mobility & Neuro Rehab'
   },
   {
     id: 'stf-9',
     name: 'Harpreet Singh',
     role: 'Ambulance Paramedic',
     department: 'ACLS Emergency Fleet',
-    email: 'harpreet.paramedic@prancura.health',
+    email: 'harpreet.paramedic@setu247.health',
     phone: '+91 98112 44210',
     qualification: 'ACLS / BCLS Certified Paramedic Driver',
     licenseNo: 'DL-RTO-2016-8819',
@@ -2129,14 +2129,14 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = [
     avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=400',
     rating: 4.98,
     shiftHours: '24x7 Emergency Rapid SOS (Unit DL-01-EA-9912)',
-    hospitalAffiliation: 'Prancura Rapid Response Fleet'
+    hospitalAffiliation: 'Setu247 Rapid Response Fleet'
   },
   {
     id: 'stf-10',
     name: 'Sanjay Rawat',
     role: 'Ambulance Paramedic',
     department: 'BLS Patient Transport',
-    email: 'sanjay.rawat@prancura.health',
+    email: 'sanjay.rawat@setu247.health',
     phone: '+91 99201 88319',
     qualification: 'EMT Basic & Trauma Care',
     licenseNo: 'DL-RTO-2019-3310',
@@ -2151,7 +2151,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = [
     name: 'Deepa Sen, DMLT',
     role: 'Lab Phlebotomist',
     department: 'Diagnostics & Pathology',
-    email: 'deepa.sen@prancura.health',
+    email: 'deepa.sen@setu247.health',
     phone: '+91 98301 22849',
     qualification: 'Diploma in Medical Lab Technology',
     licenseNo: 'DMLT-2020-4109',
@@ -2159,14 +2159,14 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = [
     avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400',
     rating: 4.92,
     shiftHours: '06:30 AM - 02:30 PM (Home Sample Collection)',
-    hospitalAffiliation: 'Metropolis & Prancura Labs'
+    hospitalAffiliation: 'Metropolis & Setu247 Labs'
   },
   {
     id: 'stf-12',
     name: 'Vikash Sen',
     role: 'Operations / FinOps',
     department: 'Billing, TPA & Settlements',
-    email: 'vikash.finops@prancura.health',
+    email: 'vikash.finops@setu247.health',
     phone: '+91 98110 55001',
     qualification: 'MBA Healthcare Administration',
     licenseNo: 'FIN-ADM-2018',
@@ -2174,7 +2174,7 @@ export const INITIAL_STAFF_MEMBERS: StaffMember[] = [
     avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=400',
     rating: 5.0,
     shiftHours: '09:00 AM - 06:00 PM',
-    hospitalAffiliation: 'Prancura Central Governance Desk'
+    hospitalAffiliation: 'Setu247 Central Governance Desk'
   }
 ];
 
@@ -2249,9 +2249,9 @@ export const INITIAL_PHARMACY_PARTNERS: PharmacyPartner[] = [
   },
   {
     id: 'pharma-5',
-    name: 'Prancura Express Retail Chemists',
-    brand: 'Prancura Health',
-    address: 'Central Atrium, Prancura Super Speciality Campus',
+    name: 'Setu247 Express Retail Chemists',
+    brand: 'Setu247 Health',
+    address: 'Central Atrium, Setu247 Super Speciality Campus',
     city: 'New Delhi / NCR',
     distanceKm: 0.5,
     rating: 4.95,
@@ -2305,7 +2305,7 @@ export const INITIAL_PHARMACY_REFERRALS: PharmacyReferralRecord[] = [
   },
   {
     id: 'ref-ph-4',
-    pharmacyName: 'Prancura Express Retail Chemists',
+    pharmacyName: 'Setu247 Express Retail Chemists',
     patientName: 'Pooja Sharma',
     patientPhone: '+91 98711 44029',
     rxId: 'RX-6602',

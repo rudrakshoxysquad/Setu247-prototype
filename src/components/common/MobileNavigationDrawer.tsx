@@ -494,22 +494,16 @@ export const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({
         {/* Drawer Top Header */}
         <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-gradient-to-r from-slate-900 via-slate-800 to-sky-950 text-white flex-shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-teal-400 text-white flex items-center justify-center shadow-md">
-              <Activity className="w-6 h-6 stroke-[2.2]" />
+            <div className="bg-white rounded-xl px-2.5 py-1.5 shadow-md flex items-center justify-center flex-shrink-0">
+              <img
+                src="/setu247-logo.png"
+                alt="Setu 247 — Connecting Healthcare | 24*7"
+                className="h-7 w-auto object-contain"
+              />
             </div>
-            <div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-extrabold text-base tracking-tight text-white">
-                  Prancura
-                </span>
-                <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.2 rounded-full bg-sky-500/30 text-sky-200 border border-sky-400/30">
-                  Mobile OS
-                </span>
-              </div>
-              <p className="text-[11px] text-slate-300">
-                Integrated Healthcare Ecosystem
-              </p>
-            </div>
+            <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-sky-500/30 text-sky-200 border border-sky-400/30 flex-shrink-0">
+              Mobile OS
+            </span>
           </div>
 
           <button
@@ -776,7 +770,7 @@ export const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({
           </div>
 
           <p className="text-[10px] text-center text-slate-400 font-medium">
-            Prancura Healthcare OS v2.4 • ABDM Compliant Prototype
+            Setu247 Healthcare OS v2.4 • ABDM Compliant Prototype
           </p>
         </div>
 

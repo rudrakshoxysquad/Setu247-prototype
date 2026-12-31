@@ -385,7 +385,7 @@ export const LabPathologistVerification: React.FC<LabPathologistVerificationProp
           <div className="p-3 bg-sky-50 rounded-2xl border border-sky-200 text-xs space-y-1 text-sky-900">
             <div>Sign-Off Authority: <strong>Dr. Meenakshi Iyer, MD (Pathology)</strong></div>
             <div>License: <span className="font-mono">MCI-PATH-2008-3921</span></div>
-            <div>NABL Laboratory: <strong>Prancura Central NABL Diagnostic Facility</strong></div>
+            <div>NABL Laboratory: <strong>Setu247 Central NABL Diagnostic Facility</strong></div>
           </div>
         </ConfirmationModal>
       )}

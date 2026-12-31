@@ -31,7 +31,7 @@ export const LabAuth: React.FC<LabAuthProps> = ({ onSuccess }) => {
   const [loginMethod, setLoginMethod] = useState<'email' | 'license'>('email');
 
   // Sign In inputs
-  const [email, setEmail] = useState('pathology.head@prancura.health');
+  const [email, setEmail] = useState('pathology.head@setu247.health');
   const [password, setPassword] = useState('••••••••');
   const [showPassword, setShowPassword] = useState(false);
   const [licenseNo, setLicenseNo] = useState('MCI-PATH-2008-3921');
@@ -42,7 +42,7 @@ export const LabAuth: React.FC<LabAuthProps> = ({ onSuccess }) => {
   const [regEmail, setRegEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [role, setRole] = useState<LabUser['role']>('Chief Pathologist');
-  const [facilityName, setFacilityName] = useState('Prancura Central NABL Diagnostic Laboratory');
+  const [facilityName, setFacilityName] = useState('Setu247 Central NABL Diagnostic Laboratory');
   const [regLicense, setRegLicense] = useState('');
   const [regNabl, setRegNabl] = useState('');
 
@@ -58,7 +58,7 @@ export const LabAuth: React.FC<LabAuthProps> = ({ onSuccess }) => {
     }
 
     const user = labService.loginLab({
-      email: loginMethod === 'email' ? email : 'pathology.head@prancura.health',
+      email: loginMethod === 'email' ? email : 'pathology.head@setu247.health',
       licenseNo: loginMethod === 'license' ? licenseNo : 'MCI-PATH-2008-3921'
     });
 
@@ -72,21 +72,21 @@ export const LabAuth: React.FC<LabAuthProps> = ({ onSuccess }) => {
       overrides = {
         name: 'Dr. Meenakshi Iyer, MD',
         role: 'Chief Pathologist',
-        email: 'pathology.head@prancura.health',
+        email: 'pathology.head@setu247.health',
         licenseNo: 'MCI-PATH-2008-3921'
       };
     } else if (roleChoice === 'technician') {
       overrides = {
         name: 'Suresh Patil (Senior MLT)',
         role: 'Senior Lab Technician',
-        email: 'suresh.patil@prancura.health',
+        email: 'suresh.patil@setu247.health',
         licenseNo: 'AIMS-TECH-4819'
       };
     } else {
       overrides = {
         name: 'Dr. Anand Sen, PhD',
         role: 'Lab Operations Director',
-        email: 'lab.director@prancura.health',
+        email: 'lab.director@setu247.health',
         licenseNo: 'NABL-DIR-2026-102'
       };
     }
@@ -108,7 +108,7 @@ export const LabAuth: React.FC<LabAuthProps> = ({ onSuccess }) => {
       email: regEmail.trim(),
       phone: phone.trim() || '+91 98000 11223',
       role,
-      facilityName: facilityName.trim() || 'Prancura Central Diagnostic Facility',
+      facilityName: facilityName.trim() || 'Setu247 Central Diagnostic Facility',
       licenseNo: regLicense.trim(),
       nablAccreditationNo: regNabl.trim() || 'NABL-MED-2026-991'
     });
@@ -122,12 +122,16 @@ export const LabAuth: React.FC<LabAuthProps> = ({ onSuccess }) => {
       
       {/* Brand Header */}
       <div className="text-center max-w-md mx-auto mb-6">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-700 via-indigo-700 to-teal-600 text-white shadow-xl shadow-sky-600/20 mb-3 border border-sky-400/30">
-          <FlaskConical className="w-7 h-7 stroke-[2.2]" />
+        <div className="flex items-center justify-center mb-3">
+          <img
+            src="/setu247-logo.png"
+            alt="Setu 247 — Connecting Healthcare | 24*7"
+            className="h-14 sm:h-16 w-auto object-contain"
+          />
         </div>
         <div className="flex items-center justify-center gap-2">
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-            Prancura Diagnostic Laboratory Suite
+          <h1 className="text-xl font-black text-slate-900 tracking-tight">
+            Diagnostic Laboratory Suite
           </h1>
         </div>
         <p className="text-xs text-slate-500 mt-1 font-medium">
@@ -202,7 +206,7 @@ export const LabAuth: React.FC<LabAuthProps> = ({ onSuccess }) => {
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="e.g. pathologist@prancura.health"
+                      placeholder="e.g. pathologist@setu247.health"
                       className="w-full pl-9 pr-3 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 font-medium"
                       required
                     />
@@ -361,7 +365,7 @@ export const LabAuth: React.FC<LabAuthProps> = ({ onSuccess }) => {
                 type="email"
                 value={regEmail}
                 onChange={(e) => setRegEmail(e.target.value)}
-                placeholder="lab@prancura.health"
+                placeholder="lab@setu247.health"
                 className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl font-medium"
                 required
               />

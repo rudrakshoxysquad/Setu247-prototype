@@ -14,11 +14,11 @@ export const DEMO_USERS: Record<string, EquipmentHubUser> = {
   admin: {
     id: 'usr-admin-01',
     name: 'Dr. Aakash Roy',
-    email: 'admin.equipment@prancura.health',
+    email: 'admin.equipment@setu247.health',
     phone: '+91 98111 88220',
     accountType: 'Hub Administrator',
     role: 'admin',
-    organizationName: 'Prancura Medical Equipment Relief Hub',
+    organizationName: 'Setu247 Medical Equipment Relief Hub',
     organizationType: 'Healthcare Equipment Coordinating Trust',
     serviceArea: 'National / Metropolitan & Rural Support',
     city: 'New Delhi',
@@ -923,7 +923,7 @@ export const INITIAL_HANDOVERS: HandoverRecord[] = [
     method: 'Self-Pickup',
     scheduledDate: '2026-10-22',
     scheduledTime: '11:30 AM',
-    locationArea: 'Prancura Dadar Distribution Counter',
+    locationArea: 'Setu247 Dadar Distribution Counter',
     status: 'Ready for Collection',
     contactInstructions: 'Please present Photo ID and Reference REQ-2026-553 at the counter.',
     notes: 'Safety instructions and collapsible latch guide provided with packet.'
